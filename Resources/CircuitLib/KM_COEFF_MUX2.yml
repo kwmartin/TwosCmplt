@@ -51,7 +51,18 @@ decls:
             kind: width
             width:
             -   kind: int
-                value: 15
+                value: 21
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: USIG
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
             -   kind: int
                 value: 0
         length: []
@@ -904,6 +915,46 @@ decls:
         length: []
 behav_blcks:
 -   kind: async
+    name: CMPL0
+    module: KM_CMPL20
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: SIG
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: slice
+            name: SIG
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: USIG
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
     name: MX3
     module: KM_MX_16X24
     params:
@@ -914,7 +965,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: SIG
+            name: USIG
             sgmnts:
             -   kind: int
                 value: 15
@@ -1007,7 +1058,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: SIG
+            name: USIG
             sgmnts:
             -   kind: int
                 value: 11
@@ -1100,7 +1151,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: SIG
+            name: USIG
             sgmnts:
             -   kind: int
                 value: 7
@@ -1193,7 +1244,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: SIG
+            name: USIG
             sgmnts:
             -   kind: int
                 value: 3
@@ -1267,6 +1318,138 @@ behav_blcks:
         node:
             kind: ident
             name: __concat_MX0_17
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_21
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 21
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_20
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 20
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_19
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_18
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 18
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_17
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 17
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_16
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 16
     -   port: None
         node:
             kind: concat
@@ -1638,7 +1821,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: SIG
+            name: USIG
             sgmnts:
             -   kind: int
                 value: 18

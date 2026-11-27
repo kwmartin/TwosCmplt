@@ -1,0 +1,29 @@
+Constants:
+    PER: 1000
+Clock:
+  - clkNm: CLK
+    per: PER
+    initVal: 0
+FinishTime: 64*PER
+TimeSpcs:
+  - tm: 0
+    vls:
+      - [CLK, 0]
+      - [VDD, 1]
+      - [VSS, 0]
+      - [INIT, 1]
+      - [INITK, 0]
+      - [RCOEF, 0]
+      - [QCOEF, 0]
+      - [XR0_, 0]
+      - [RG0, 0]
+  - tm: 0.1*PER
+    vls:
+      - [INIT, 0]
+SaveNds:
+  - name: XR_
+    format: h
+  - name: XQ_
+    format: h
+  - name: RL_
+    format: h

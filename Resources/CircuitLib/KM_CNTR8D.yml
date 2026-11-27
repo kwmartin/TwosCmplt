@@ -120,13 +120,13 @@ behav_blcks:
             name: INIT
     -   port: INIT
         node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: CP
-            -   kind: ident
-                name: CN
+            kind: ident
+            name: CP
     -   port: L
+        node:
+            kind: ident
+            name: CN
+    -   port: QN
         node:
             kind: slice
             name: QP
@@ -135,7 +135,7 @@ behav_blcks:
                 value: 3
             -   kind: int
                 value: 0
-    -   port: QN
+    -   port: QP
         node:
             kind: slice
             name: QN
@@ -144,15 +144,15 @@ behav_blcks:
                 value: 3
             -   kind: int
                 value: 0
-    -   port: QP
+    -   port: None
         node:
             kind: ident
             name: COUT0
-    -   port: QP
+    -   port: VDD
         node:
             kind: ident
             name: VDD
-    -   port: VDD
+    -   port: VSS
         node:
             kind: ident
             name: VSS
@@ -184,13 +184,13 @@ behav_blcks:
             name: INIT
     -   port: INIT
         node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: CP
-            -   kind: ident
-                name: CN
+            kind: ident
+            name: CP
     -   port: L
+        node:
+            kind: ident
+            name: CN
+    -   port: QN
         node:
             kind: slice
             name: QP
@@ -199,7 +199,7 @@ behav_blcks:
                 value: 7
             -   kind: int
                 value: 4
-    -   port: QN
+    -   port: QP
         node:
             kind: slice
             name: QN
@@ -208,15 +208,15 @@ behav_blcks:
                 value: 7
             -   kind: int
                 value: 4
-    -   port: QP
+    -   port: None
         node:
             kind: ident
             name: COUT1
-    -   port: QP
+    -   port: VDD
         node:
             kind: ident
             name: VDD
-    -   port: VDD
+    -   port: VSS
         node:
             kind: ident
             name: VSS

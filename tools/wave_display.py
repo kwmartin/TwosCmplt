@@ -575,7 +575,7 @@ class DisplayWindow(QMainWindow):
         )
         shortcuts.setTextFormat(Qt.RichText)
         shortcuts.setWordWrap(True)
-        shortcuts.setStyleSheet("color:#9fb3c8; font-size:11px;")
+        shortcuts.setStyleSheet("color: palette(window-text); font-size:12px;")
         tv.addWidget(shortcuts)
         self.editor = EditableCanvas()
         self.editor.selection_changed.connect(self._update_repeat_enabled)

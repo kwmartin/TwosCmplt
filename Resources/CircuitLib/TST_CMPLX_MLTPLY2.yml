@@ -9,6 +9,33 @@ params:
     value: sync
 io_ports:
   - kind: Wire
+    name: XR_
+    direct: 'Output:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 19
+      - kind: int
+        value: 0
+  - kind: Wire
+    name: XQ_
+    direct: 'Output:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 19
+      - kind: int
+        value: 0
+  - kind: Wire
+    name: RL_
+    direct: 'Output:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 17
+      - kind: int
+        value: 0
+  - kind: Wire
     name: CLK
     direct: 'Input:'
     signed: 'False'
@@ -50,33 +77,6 @@ io_ports:
   - kind: Wire
     name: RG0
     direct: 'Input:'
-    signed: 'False'
-    width:
-      - kind: int
-        value: 17
-      - kind: int
-        value: 0
-  - kind: Wire
-    name: XR_
-    direct: 'Output:'
-    signed: 'False'
-    width:
-      - kind: int
-        value: 19
-      - kind: int
-        value: 0
-  - kind: Wire
-    name: XQ_
-    direct: 'Output:'
-    signed: 'False'
-    width:
-      - kind: int
-        value: 19
-      - kind: int
-        value: 0
-  - kind: Wire
-    name: RL_
-    direct: 'Output:'
     signed: 'False'
     width:
       - kind: int
