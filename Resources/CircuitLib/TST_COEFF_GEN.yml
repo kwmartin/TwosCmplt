@@ -9,10 +9,6 @@ params:
     value: sync
 io_ports:
   - kind: Wire
-    name: C_24
-    direct: 'Output:'
-    signed: 'False'
-  - kind: Wire
     name: DATA_OUT
     direct: 'Output:'
     signed: 'False'
@@ -21,10 +17,6 @@ io_ports:
         value: 23
       - kind: int
         value: 0
-  - kind: Wire
-    name: G_24
-    direct: 'Output:'
-    signed: 'False'
   - kind: Wire
     name: O
     direct: 'Output:'
@@ -35,11 +27,7 @@ io_ports:
       - kind: int
         value: 0
   - kind: Wire
-    name: P_32
-    direct: 'Output:'
-    signed: 'False'
-  - kind: Wire
-    name: RGN_
+    name: RG_
     direct: 'Output:'
     signed: 'False'
     width:
@@ -83,15 +71,6 @@ io_ports:
     direct: 'Input:'
     signed: 'False'
   - kind: Wire
-    name: K
-    direct: 'Input:'
-    signed: 'False'
-    width:
-      - kind: int
-        value: 3
-      - kind: int
-        value: 0
-  - kind: Wire
     name: SIG
     direct: 'Input:'
     signed: 'False'
@@ -101,7 +80,7 @@ io_ports:
       - kind: int
         value: 0
   - kind: Wire
-    name: SIG19
+    name: UPD
     direct: 'Input:'
     signed: 'False'
   - kind: Wire
@@ -136,7 +115,7 @@ decls:
                 value: 0
         length: []
   -   - kind: Wire
-        name: RG_
+        name: S_
         signed: 'False'
         width:
             kind: width
@@ -147,15 +126,11 @@ decls:
                 value: 0
         length: []
   -   - kind: Wire
-        name: S_
+        name: ONE_SHT
         signed: 'False'
         width:
-            kind: width
-            width:
-              - kind: int
-                value: 23
-              - kind: int
-                value: 0
+          - 0
+          - 0
         length: []
   -   - kind: Wire
         name: CLKB
@@ -176,7 +151,25 @@ decls:
                 value: 0
         length: []
   -   - kind: Wire
-        name: UPD
+        name: G_24
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: RGN_
+        signed: 'False'
+        width:
+            kind: width
+            width:
+              - kind: int
+                value: 23
+              - kind: int
+                value: 0
+        length: []
+  -   - kind: Wire
+        name: P_32
         signed: 'False'
         width:
           - 0
@@ -184,6 +177,13 @@ decls:
         length: []
   -   - kind: Wire
         name: UPDN
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: C_24
         signed: 'False'
         width:
           - 0
@@ -404,7 +404,7 @@ behav_blcks:
       - port: None
         node:
             kind: ident
-            name: UPD
+            name: ONE_SHT
       - port: None
         node:
             kind: ident
@@ -431,8 +431,10 @@ behav_blcks:
     ports:
       - port: None
         node:
-            kind: ident
-            name: SIG19
+            kind: bit
+            name: SIG
+            sgmnts:
+              - 19
       - port: None
         node:
             kind: slice
@@ -500,43 +502,6 @@ behav_blcks:
                 name: VDD
               - kind: ident
                 name: VSS
-  - kind: instance
-    name: X2
-    module: DG_JKER_4X2
-    params: null
-    ports:
-      - port: J
-        node:
-            kind: ident
-            name: VDD
-      - port: K
-        node:
-            kind: ident
-            name: UPD
-      - port: R
-        node:
-            kind: ident
-            name: INIT
-      - port: CP
-        node:
-            kind: ident
-            name: CLK
-      - port: QP
-        node:
-            kind: ident
-            name: UPD
-      - port: QN
-        node:
-            kind: ident
-            name: UPDN
-      - port: VDD
-        node:
-            kind: ident
-            name: VDD
-      - port: VSS
-        node:
-            kind: ident
-            name: VSS
   - kind: async
     name: CKBFR
     module: DG_BUF16_1X1
@@ -553,6 +518,42 @@ behav_blcks:
         node:
             kind: ident
             name: CLKB
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: subcirc
+    name: ONE_SHOT
+    module: KM_CLK_ONE_SHT
+    params:
+      - kind: str
+        value: sync
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: CLK
+      - port: None
+        node:
+            kind: ident
+            name: UPDN
+      - port: None
+        node:
+            kind: ident
+            name: ONE_SHT
+      - port: None
+        node:
+            kind: ident
+            name: INIT
+      - port: None
+        node:
+            kind: ident
+            name: UPD
       - port: None
         node:
             kind: concat

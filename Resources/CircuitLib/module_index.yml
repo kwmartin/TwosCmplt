@@ -1,4 +1,4 @@
-generated: '2026-11-28T02:43:25+00:00'
+generated: '2026-11-28T14:47:28+00:00'
 modules:
     AB_AC_BC:
         directory: verilogParse/ver_lib
@@ -115,7 +115,8 @@ modules:
     CMPLX_FLTR3:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR3.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     CMPLX_FLTR3D:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR3D.v
@@ -146,7 +147,8 @@ modules:
     CMPLX_RSNTR1:
         directory: verilogParse/ver_lib
         file_name: CMPLX_RSNTR1.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     CMPL_A4_INVIN:
         directory: verilogParse/ver_lib
         file_name: CMPL_A4_INVIN.v
@@ -632,8 +634,7 @@ modules:
     DG_JKR_4X2:
         directory: verilogParse/ver_lib
         file_name: DG_JKR_4X2.v
-        clean: false
-        stale_reason: 'verilog step: no fingerprint recorded'
+        clean: true
     DG_JKR_5X2:
         directory: verilogParse/ver_lib
         file_name: DG_JKR_5X2.v
@@ -829,13 +830,11 @@ modules:
     DG_NOR1_2X1:
         directory: verilogParse/ver_lib
         file_name: DG_NOR1_2X1.v
-        clean: false
-        stale_reason: 'verilog step: no fingerprint recorded'
+        clean: true
     DG_NOR1_3X1:
         directory: verilogParse/ver_lib
         file_name: DG_NOR1_3X1.v
-        clean: false
-        stale_reason: 'verilog step: no fingerprint recorded'
+        clean: true
     DG_NOR1_4X1:
         directory: verilogParse/ver_lib
         file_name: DG_NOR1_4X1.v
@@ -1041,11 +1040,12 @@ modules:
         directory: verilogParse/ver_lib
         file_name: FILTER_3E.v
         clean: false
-        stale_reason: 'missing: ast, mod, unl'
+        stale_reason: 'missing: ast, unl'
     FILTER_3E_K8:
         directory: verilogParse/ver_lib
         file_name: FILTER_3E_K8.v
-        clean: true
+        clean: false
+        stale_reason: 'verilog step: input changed'
     HADDRA:
         directory: verilogParse/ver_lib
         file_name: HADDRA.v
@@ -1106,6 +1106,10 @@ modules:
         file_name: KM_CLK_GT.v
         clean: false
         stale_reason: 'verilog step: no fingerprint recorded'
+    KM_CLK_ONE_SHT:
+        directory: verilogParse/ver_lib
+        file_name: KM_CLK_ONE_SHT.v
+        clean: true
     KM_CMPL12:
         directory: verilogParse/ver_lib
         file_name: KM_CMPL12.v
@@ -1118,7 +1122,8 @@ modules:
     KM_CMPLX_MULT4:
         directory: verilogParse/ver_lib
         file_name: KM_CMPLX_MULT4.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:CSA24_A2S1, cell:CSA24_A3 changed'
     KM_CNTR4E:
         directory: verilogParse/ver_lib
         file_name: KM_CNTR4E.v
@@ -1141,7 +1146,8 @@ modules:
     KM_COEFF_GEN3:
         directory: verilogParse/ver_lib
         file_name: KM_COEFF_GEN3.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_RG20, cell:KM_RG24 changed'
     KM_COEFF_GEN5:
         directory: verilogParse/ver_lib
         file_name: KM_COEFF_GEN5.v
@@ -1170,7 +1176,8 @@ modules:
     KM_COEFF_MUX2:
         directory: verilogParse/ver_lib
         file_name: KM_COEFF_MUX2.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_CMPL20, cell:KM_MX_16X24 changed'
     KM_COEFF_MUX3:
         directory: verilogParse/ver_lib
         file_name: KM_COEFF_MUX3.v
@@ -1186,7 +1193,8 @@ modules:
     KM_CS_MULT3:
         directory: verilogParse/ver_lib
         file_name: KM_CS_MULT3.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:CSA24_A3 changed'
     KM_DCDR:
         directory: verilogParse/ver_lib
         file_name: KM_DCDR.v
@@ -1257,7 +1265,8 @@ modules:
     KM_MULTX4BTSC:
         directory: verilogParse/ver_lib
         file_name: KM_MULTX4BTSC.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:CSA24_A3, cell:KM_RG24 changed'
     KM_MXB4_3X1:
         directory: verilogParse/ver_lib
         file_name: KM_MXB4_3X1.v
@@ -1303,7 +1312,8 @@ modules:
     KM_MX_8X1B:
         directory: verilogParse/ver_lib
         file_name: KM_MX_8X1B.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_DEC_2X4 changed'
     KM_MX_8X24:
         directory: verilogParse/ver_lib
         file_name: KM_MX_8X24.v
@@ -1658,11 +1668,12 @@ modules:
         directory: verilogParse/ver_lib
         file_name: TST_COEFF_MLTPLY.v
         clean: false
-        stale_reason: 'mod step: cell:KM_COEFF_GEN2 changed'
+        stale_reason: 'mod step: cell:KM_COEFF_GEN2, cell:KM_REGS24 changed'
     TST_COEFF_MLTPLY2:
         directory: verilogParse/ver_lib
         file_name: TST_COEFF_MLTPLY2.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6, cell:KM_REGS24 changed'
     TST_CSA16_A3:
         directory: verilogParse/ver_lib
         file_name: TST_CSA16_A3.v
@@ -1846,8 +1857,7 @@ modules:
     TST_FILTER_3E:
         directory: verilogParse/ver_lib
         file_name: TST_FILTER_3E.v
-        clean: false
-        stale_reason: 'missing: ast, mod, unl'
+        clean: true
     TST_FILTER_3E_K8:
         directory: verilogParse/ver_lib
         file_name: TST_FILTER_3E_K8.v
@@ -1990,7 +2000,8 @@ modules:
     TST_KM_COEFF_GEN6:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_GEN6.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     TST_KM_COEFF_MULT5:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_MULT5.v
