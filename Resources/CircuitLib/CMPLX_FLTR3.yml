@@ -1,5 +1,5 @@
 kind: verilog
-module: CMPLX_FLTR3G
+module: CMPLX_FLTR3
 params:
 -   kind: str
     name: circuit
@@ -245,10 +245,6 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: CLKB
-    -   port: None
-        node:
             kind: slice
             name: RCOEF
             sgmnts:
@@ -260,6 +256,10 @@ behav_blcks:
         node:
             kind: ident
             name: INITK
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
     -   port: None
         node:
             kind: ident
@@ -282,10 +282,6 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: CLKB
-    -   port: None
-        node:
             kind: slice
             name: QCOEF
             sgmnts:
@@ -300,6 +296,10 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: ident
             name: __concat_GENQ_3
     -   port: None
         node:
@@ -311,7 +311,7 @@ behav_blcks:
                 name: VSS
 -   kind: sync
     name: FLTR
-    module: CMPLX_FLTR3F
+    module: CMPLX_FLTR_CORE3
     params:
     -   kind: str
         value: sync

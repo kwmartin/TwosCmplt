@@ -105,10 +105,6 @@ io_ports:
     direct: 'Input:'
     signed: 'False'
   - kind: Wire
-    name: VDD_
-    direct: 'Input:'
-    signed: 'False'
-  - kind: Wire
     name: VDD
     direct: 'Input:'
     signed: 'False'
@@ -117,6 +113,17 @@ io_ports:
     direct: 'Input:'
     signed: 'False'
 decls:
+  -   - kind: Wire
+        name: CC
+        signed: 'False'
+        width:
+            kind: width
+            width:
+              - kind: int
+                value: 383
+              - kind: int
+                value: 0
+        length: []
   -   - kind: Wire
         name: C
         signed: 'False'
@@ -169,7 +176,21 @@ decls:
                 value: 0
         length: []
   -   - kind: Wire
-        name: __concat_KM_COEFF_GEN2_1_2
+        name: UPD
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: UPDN
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: __concat_KM_COEFF_GEN2_1_3
         signed: 'False'
         width:
             kind: width
@@ -181,6 +202,17 @@ decls:
         length: []
   -   - kind: Wire
         name: __concat_MULT_2
+        signed: 'False'
+        width:
+            kind: width
+            width:
+              - kind: int
+                value: 383
+              - kind: int
+                value: 0
+        length: []
+  -   - kind: Wire
+        name: __concat_X3_3
         signed: 'False'
         width:
             kind: width
@@ -311,57 +343,6 @@ behav_blcks:
               - kind: ident
                 name: VSS
   - kind: sync
-    name: MLT
-    module: KM_MULTX4BTSC
-    params:
-      - kind: str
-        value: sync
-        name: circuit
-    ports:
-      - port: None
-        node:
-            kind: slice
-            name: RG_
-            sgmnts:
-              - kind: int
-                value: 19
-              - kind: int
-                value: 0
-      - port: None
-        node:
-            kind: slice
-            name: K
-            sgmnts:
-              - kind: int
-                value: 3
-              - kind: int
-                value: 0
-      - port: None
-        node:
-            kind: ident
-            name: INIT
-      - port: None
-        node:
-            kind: ident
-            name: CLKB
-      - port: None
-        node:
-            kind: slice
-            name: OUT
-            sgmnts:
-              - kind: int
-                value: 23
-              - kind: int
-                value: 0
-      - port: None
-        node:
-            kind: concat
-            sgmnts:
-              - kind: ident
-                name: VDD_
-              - kind: ident
-                name: VSS
-  - kind: sync
     name: BS24
     module: OUT_BUS24
     params:
@@ -399,46 +380,6 @@ behav_blcks:
                 name: VDD
               - kind: ident
                 name: VSS
-  - kind: instance
-    name: RVDD
-    module: RES
-    params:
-      - kind: float
-        value: 0.001
-        name: VALUE
-    ports:
-      - port: P
-        node:
-            kind: ident
-            name: VDD
-      - port: N
-        node:
-            kind: ident
-            name: VDD_
-  - kind: async
-    name: BUF_0
-    module: DG_BUF20_1X1
-    params:
-      - kind: str
-        value: async
-        name: circuit
-    ports:
-      - port: None
-        node:
-            kind: ident
-            name: CLK
-      - port: None
-        node:
-            kind: ident
-            name: CLKB
-      - port: None
-        node:
-            kind: concat
-            sgmnts:
-              - kind: ident
-                name: VDD
-              - kind: ident
-                name: VSS
   - kind: subcirc
     name: KM_COEFF_GEN2_1
     module: KM_COEFF_GEN2
@@ -463,7 +404,11 @@ behav_blcks:
       - port: None
         node:
             kind: ident
-            name: __concat_KM_COEFF_GEN2_1_2
+            name: UPD
+      - port: None
+        node:
+            kind: ident
+            name: __concat_KM_COEFF_GEN2_1_3
       - port: None
         node:
             kind: ident
@@ -518,10 +463,108 @@ behav_blcks:
                 name: VDD
               - kind: ident
                 name: VSS
+  - kind: sync
+    name: X3
+    module: KM_COEFF_GEN6
+    params:
+      - kind: str
+        value: sync
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: slice
+            name: COEF
+            sgmnts:
+              - kind: int
+                value: 19
+              - kind: int
+                value: 0
+      - port: None
+        node:
+            kind: ident
+            name: INIT
+      - port: None
+        node:
+            kind: ident
+            name: CLKB
+      - port: None
+        node:
+            kind: ident
+            name: __concat_X3_3
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: instance
+    name: X2
+    module: DG_JKER_4X2
+    params: null
+    ports:
+      - port: J
+        node:
+            kind: ident
+            name: VDD
+      - port: K
+        node:
+            kind: ident
+            name: UPD
+      - port: R
+        node:
+            kind: ident
+            name: INIT
+      - port: CP
+        node:
+            kind: ident
+            name: CLK
+      - port: QP
+        node:
+            kind: ident
+            name: UPD
+      - port: QN
+        node:
+            kind: ident
+            name: UPDN
+      - port: VDD
+        node:
+            kind: ident
+            name: VDD
+      - port: VSS
+        node:
+            kind: ident
+            name: VSS
+  - kind: async
+    name: CKBFR
+    module: DG_BUF16_1X1
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: CLK
+      - port: None
+        node:
+            kind: ident
+            name: CLKB
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
   - kind: assign
     lvalue:
         kind: ident
-        name: __concat_KM_COEFF_GEN2_1_2
+        name: __concat_KM_COEFF_GEN2_1_3
     rvalue:
         concats:
           - kind: bit
@@ -3601,6 +3644,1549 @@ behav_blcks:
               - 1
           - kind: bit
             name: C
+            sgmnts:
+              - 0
+    delay: 0
+  - kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_X3_3
+    rvalue:
+        concats:
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 383
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 382
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 381
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 380
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 379
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 378
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 377
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 376
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 375
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 374
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 373
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 372
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 371
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 370
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 369
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 368
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 367
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 366
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 365
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 364
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 363
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 362
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 361
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 360
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 359
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 358
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 357
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 356
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 355
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 354
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 353
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 352
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 351
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 350
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 349
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 348
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 347
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 346
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 345
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 344
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 343
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 342
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 341
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 340
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 339
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 338
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 337
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 336
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 335
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 334
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 333
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 332
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 331
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 330
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 329
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 328
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 327
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 326
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 325
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 324
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 323
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 322
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 321
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 320
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 319
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 318
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 317
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 316
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 315
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 314
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 313
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 312
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 311
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 310
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 309
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 308
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 307
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 306
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 305
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 304
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 303
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 302
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 301
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 300
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 299
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 298
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 297
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 296
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 295
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 294
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 293
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 292
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 291
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 290
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 289
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 288
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 287
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 286
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 285
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 284
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 283
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 282
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 281
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 280
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 279
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 278
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 277
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 276
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 275
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 274
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 273
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 272
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 271
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 270
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 269
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 268
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 267
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 266
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 265
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 264
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 263
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 262
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 261
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 260
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 259
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 258
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 257
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 256
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 255
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 254
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 253
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 252
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 251
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 250
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 249
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 248
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 247
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 246
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 245
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 244
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 243
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 242
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 241
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 240
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 239
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 238
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 237
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 236
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 235
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 234
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 233
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 232
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 231
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 230
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 229
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 228
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 227
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 226
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 225
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 224
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 223
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 222
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 221
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 220
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 219
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 218
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 217
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 216
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 215
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 214
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 213
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 212
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 211
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 210
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 209
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 208
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 207
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 206
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 205
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 204
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 203
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 202
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 201
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 200
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 199
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 198
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 197
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 196
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 195
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 194
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 193
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 192
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 191
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 190
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 189
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 188
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 187
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 186
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 185
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 184
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 183
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 182
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 181
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 180
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 179
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 178
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 177
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 176
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 175
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 174
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 173
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 172
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 171
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 170
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 169
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 168
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 167
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 166
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 165
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 164
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 163
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 162
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 161
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 160
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 159
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 158
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 157
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 156
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 155
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 154
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 153
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 152
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 151
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 150
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 149
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 148
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 147
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 146
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 145
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 144
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 143
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 142
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 141
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 140
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 139
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 138
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 137
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 136
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 135
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 134
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 133
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 132
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 131
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 130
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 129
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 128
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 127
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 126
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 125
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 124
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 123
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 122
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 121
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 120
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 119
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 118
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 117
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 116
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 115
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 114
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 113
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 112
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 111
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 110
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 109
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 108
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 107
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 106
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 105
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 104
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 103
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 102
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 101
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 100
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 99
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 98
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 97
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 96
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 95
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 94
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 93
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 92
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 91
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 90
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 89
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 88
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 87
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 86
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 85
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 84
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 83
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 82
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 81
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 80
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 79
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 78
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 77
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 76
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 75
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 74
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 73
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 72
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 71
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 70
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 69
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 68
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 67
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 66
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 65
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 64
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 63
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 62
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 61
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 60
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 59
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 58
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 57
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 56
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 55
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 54
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 53
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 52
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 51
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 50
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 49
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 48
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 47
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 46
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 45
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 44
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 43
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 42
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 41
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 40
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 39
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 38
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 37
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 36
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 35
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 34
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 33
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 32
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 31
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 30
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 29
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 28
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 27
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 26
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 25
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 24
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 23
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 22
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 21
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 20
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 19
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 18
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 17
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 16
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 15
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 14
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 13
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 12
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 11
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 10
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 9
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 8
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 7
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 6
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 5
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 4
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 3
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 2
+          - kind: bit
+            name: CC
+            sgmnts:
+              - 1
+          - kind: bit
+            name: CC
             sgmnts:
               - 0
     delay: 0

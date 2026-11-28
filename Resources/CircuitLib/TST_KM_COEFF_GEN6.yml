@@ -394,10 +394,6 @@ behav_blcks:
     ports:
       - port: None
         node:
-            kind: ident
-            name: CLK
-      - port: None
-        node:
             kind: slice
             name: COEFF
             sgmnts:
@@ -409,6 +405,10 @@ behav_blcks:
         node:
             kind: ident
             name: INIT
+      - port: None
+        node:
+            kind: ident
+            name: CLK
       - port: None
         node:
             kind: ident

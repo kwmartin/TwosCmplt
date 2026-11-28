@@ -9,14 +9,6 @@ params:
     value: sync
 io_ports:
   - kind: Wire
-    name: CLK
-    direct: 'Input:'
-    signed: 'False'
-  - kind: Wire
-    name: INIT
-    direct: 'Input:'
-    signed: 'False'
-  - kind: Wire
     name: COEF
     direct: 'Input:'
     signed: 'False'
@@ -43,6 +35,14 @@ io_ports:
         value: 23
       - kind: int
         value: 0
+  - kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
   - kind: Wire
     name: RG_
     direct: 'Output:'
@@ -347,10 +347,6 @@ behav_blcks:
     ports:
       - port: None
         node:
-            kind: ident
-            name: CLKB
-      - port: None
-        node:
             kind: slice
             name: COEF
             sgmnts:
@@ -362,6 +358,10 @@ behav_blcks:
         node:
             kind: ident
             name: INIT
+      - port: None
+        node:
+            kind: ident
+            name: CLKB
       - port: None
         node:
             kind: ident
