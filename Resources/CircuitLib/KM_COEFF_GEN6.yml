@@ -928,7 +928,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_3
+    name: BUFFR__0
     module: DG_BUF20_1X1
     params:
     -   kind: str
@@ -952,7 +952,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_2
+    name: BUFFR__1
     module: DG_BUF20_1X1
     params:
     -   kind: str
@@ -976,7 +976,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_1
+    name: BUFFR__2
     module: DG_BUF20_1X1
     params:
     -   kind: str
@@ -1000,7 +1000,31 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_0
+    name: BUFFR__3
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: CLK
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFFR__4
     module: DG_BUF20_1X1
     params:
     -   kind: str

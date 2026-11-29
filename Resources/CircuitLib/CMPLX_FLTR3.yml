@@ -167,7 +167,21 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
-        name: __concat_GENR_3
+        name: UPD_Q
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: UPD_R
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: __concat_GENR_4
         signed: 'False'
         width:
             kind: width
@@ -178,7 +192,7 @@ decls:
                 value: 0
         length: []
 -   -   kind: Wire
-        name: __concat_GENQ_3
+        name: __concat_GENQ_4
         signed: 'False'
         width:
             kind: width
@@ -263,7 +277,11 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: __concat_GENR_3
+            name: UPD_R
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_GENR_4
     -   port: None
         node:
             kind: concat
@@ -300,7 +318,11 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: __concat_GENQ_3
+            name: UPD_Q
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_GENQ_4
     -   port: None
         node:
             kind: concat
@@ -434,7 +456,7 @@ behav_blcks:
 -   kind: assign
     lvalue:
         kind: ident
-        name: __concat_GENR_3
+        name: __concat_GENR_4
     rvalue:
         concats:
         -   kind: bit
@@ -1977,7 +1999,7 @@ behav_blcks:
 -   kind: assign
     lvalue:
         kind: ident
-        name: __concat_GENQ_3
+        name: __concat_GENQ_4
     rvalue:
         concats:
         -   kind: bit

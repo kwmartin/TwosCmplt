@@ -8,429 +8,229 @@ params:
     name: delay
     value: 5
 io_ports:
--   kind: Wire
-    name: U
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: L
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: LI
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: D
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: INIT
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: I_D
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: CLK
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: QP
-    direct: 'Output:'
-    signed: 'False'
--   kind: Wire
-    name: QN
-    direct: 'Output:'
-    signed: 'False'
--   kind: Wire
-    name: VDD
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: VSS
-    direct: 'Input:'
-    signed: 'False'
+-   name: U
+-   name: L
+-   name: LI
+-   name: D
+-   name: INIT
+-   name: I_D
+-   name: CLK
+-   name: QP
+-   name: QN
+-   name: VDD
+-   name: VSS
 decls:
--   -   kind: Wire
-        name: L_0
+-   -   kind: Input
+        name: U
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: L_1
+    -   kind: Input
+        name: L
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: CN
+    -   kind: Input
+        name: LI
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: CP
+    -   kind: Input
+        name: D
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: IN
+    -   kind: Input
+        name: INIT
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: IP
+    -   kind: Input
+        name: I_D
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: SN
+    -   kind: Input
+        name: CLK
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: DIN
+    -   kind: Input
+        name: VDD
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: N439
+    -   kind: Input
+        name: VSS
         signed: 'False'
         width:
         - 0
         - 0
         length: []
--   -   kind: Wire
-        name: N511
+-   -   kind: Output
+        name: QP
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Output
+        name: QN
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Reg
+        name: QP
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Reg
+        name: QN
         signed: 'False'
         width:
         - 0
         - 0
         length: []
 behav_blcks:
--   kind: instance
-    name: S2D
-    module: DG_SNGL2DIFF_1X2
-    params: null
-    ports:
-    -   port: IN
-        node:
-            kind: ident
-            name: L_1
-    -   port: OUTP
-        node:
+-   kind: initial
+    stmnts:
+    -   kind: blckst
+        lvalue:
             kind: ident
             name: QP
-    -   port: OUTN
-        node:
-            kind: ident
-            name: QN
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: INV_0
-    module: DG_INV2_1X1
-    params:
-    -   kind: str
-        value: async
-        name: None
-    ports:
-    -   port: IN
-        node:
-            kind: ident
-            name: CLK
-    -   port: OUT
-        node:
-            kind: ident
-            name: CN
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: INV_1
-    module: DG_INV2_1X1
-    params:
-    -   kind: str
-        value: async
-        name: None
-    ports:
-    -   port: IN
-        node:
-            kind: ident
-            name: CN
-    -   port: OUT
-        node:
-            kind: ident
-            name: CP
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: MX1
-    module: DG_MXN2_3X1
-    params: null
-    ports:
-    -   port: S
-        node:
-            kind: ident
-            name: L
-    -   port: A
-        node:
-            kind: ident
-            name: LI
-    -   port: B
-        node:
-            kind: ident
-            name: D
-    -   port: OUT
-        node:
-            kind: ident
-            name: DIN
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: MX2
-    module: DG_MXN2_3X1
-    params: null
-    ports:
-    -   port: S
-        node:
-            kind: ident
-            name: U
-    -   port: A
-        node:
-            kind: ident
-            name: DIN
-    -   port: B
-        node:
-            kind: ident
-            name: N511
-    -   port: OUT
-        node:
-            kind: ident
-            name: N439
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: INV_2
-    module: DG_INV2_1X1
-    params:
-    -   kind: str
-        value: async
-        name: None
-    ports:
-    -   port: IN
-        node:
-            kind: ident
-            name: L_1
-    -   port: OUT
-        node:
-            kind: ident
-            name: N511
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: LO
-    module: DG_LTCHSN_6X1
-    params: null
-    ports:
-    -   port: D
-        node:
-            kind: ident
-            name: N439
-    -   port: SN
-        node:
-            kind: ident
-            name: SN
-    -   port: INIT
-        node:
-            kind: ident
-            name: IP
-    -   port: INITN
-        node:
-            kind: ident
-            name: IN
-    -   port: CP
-        node:
-            kind: ident
-            name: CP
-    -   port: CN
-        node:
-            kind: ident
-            name: CN
-    -   port: QP
-        node:
-            kind: ident
-            name: L_0
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: INV_3
-    module: DG_INV2_1X1
-    params:
-    -   kind: str
-        value: async
-        name: None
-    ports:
-    -   port: IN
-        node:
-            kind: ident
-            name: INIT
-    -   port: OUT
-        node:
-            kind: ident
-            name: IN
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: INV_4
-    module: DG_INV2_1X1
-    params:
-    -   kind: str
-        value: async
-        name: None
-    ports:
-    -   port: IN
-        node:
-            kind: ident
-            name: IN
-    -   port: OUT
-        node:
-            kind: ident
-            name: IP
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: INV_5
-    module: DG_INV2_1X1
-    params:
-    -   kind: str
-        value: async
-        name: None
-    ports:
-    -   port: IN
-        node:
+        rvalue:
             kind: ident
             name: I_D
-    -   port: OUT
-        node:
+    -   kind: blckst
+        lvalue:
             kind: ident
-            name: SN
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
--   kind: instance
-    name: L1
-    module: DG_LTCHSN_6X1
-    params: null
-    ports:
-    -   port: D
-        node:
-            kind: ident
-            name: L_0
-    -   port: SN
-        node:
-            kind: ident
-            name: SN
-    -   port: INIT
-        node:
-            kind: ident
-            name: IP
-    -   port: INITN
-        node:
-            kind: ident
-            name: IN
-    -   port: CP
-        node:
-            kind: ident
-            name: CN
-    -   port: CN
-        node:
-            kind: ident
-            name: CP
-    -   port: QP
-        node:
-            kind: ident
-            name: L_1
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
+            name: QN
+        rvalue:
+            kind: uexpr
+            oper: 'Unot:'
+            args:
+            -   kind: ident
+                name: I_D
+-   kind: always
+    onlyif:
+    -   edge: negedge
+        node: CLK
+    -   edge: posedge
+        node: INIT
+    stmnts:
+    -   kind: ifst
+        cmpr_expr:
+            kind: cmpr_expr
+            oper: 'BLessThan:'
+            args:
+            -   kind: sys_tm
+                name: time
+            -   kind: float
+                value: 100.0
+        iftrue:
+        -   kind: blckst
+            lvalue:
+                kind: ident
+                name: QP
+            rvalue:
+                kind: ident
+                name: I_D
+        -   kind: blckst
+            lvalue:
+                kind: ident
+                name: QN
+            rvalue:
+                kind: uexpr
+                oper: 'Unot:'
+                args:
+                -   kind: ident
+                    name: I_D
+        ifelse:
+        -   kind: ifst
+            cmpr_expr:
+                kind: cmpr_ident
+                node: INIT
+            iftrue:
+            -   kind: noblckst
+                lvalue:
+                    kind: ident
+                    name: QP
+                rvalue:
+                    kind: ident
+                    name: I_D
+            -   kind: noblckst
+                lvalue:
+                    kind: ident
+                    name: QN
+                rvalue:
+                    kind: uexpr
+                    oper: 'Unot:'
+                    args:
+                    -   kind: ident
+                        name: I_D
+            ifelse:
+            -   kind: noblckst
+                lvalue:
+                    kind: ident
+                    name: QP
+                rvalue:
+                    kind: cndexpr
+                    args:
+                    -   kind: ident
+                        name: U
+                    -   kind: cndexpr
+                        args:
+                        -   kind: ident
+                            name: L
+                        -   kind: ident
+                            name: LI
+                        -   kind: ident
+                            name: D
+                    -   kind: ident
+                        name: QP
+            -   kind: noblckst
+                lvalue:
+                    kind: ident
+                    name: QN
+                rvalue:
+                    kind: cndexpr
+                    args:
+                    -   kind: ident
+                        name: U
+                    -   kind: cndexpr
+                        args:
+                        -   kind: ident
+                            name: L
+                        -   kind: uexpr
+                            oper: 'Unot:'
+                            args:
+                            -   kind: ident
+                                name: LI
+                        -   kind: uexpr
+                            oper: 'Unot:'
+                            args:
+                            -   kind: ident
+                                name: D
+                    -   kind: ident
+                        name: QN
 

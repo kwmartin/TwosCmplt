@@ -129,6 +129,13 @@ decls:
           - 0
         length: []
   -   - kind: Wire
+        name: UPD
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
         name: RGN_
         signed: 'False'
         width:
@@ -172,7 +179,7 @@ decls:
           - 0
         length: []
   -   - kind: Wire
-        name: __concat_GEN_3
+        name: __concat_GEN_4
         signed: 'False'
         width:
             kind: width
@@ -365,7 +372,11 @@ behav_blcks:
       - port: None
         node:
             kind: ident
-            name: __concat_GEN_3
+            name: UPD
+      - port: None
+        node:
+            kind: ident
+            name: __concat_GEN_4
       - port: None
         node:
             kind: concat
@@ -536,7 +547,7 @@ behav_blcks:
   - kind: assign
     lvalue:
         kind: ident
-        name: __concat_GEN_3
+        name: __concat_GEN_4
     rvalue:
         concats:
           - kind: bit

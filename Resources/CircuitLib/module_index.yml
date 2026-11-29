@@ -1,4 +1,4 @@
-generated: '2026-11-29T03:18:38+00:00'
+generated: '2026-11-29T20:40:07+00:00'
 modules:
     AB_AC_BC:
         directory: verilogParse/ver_lib
@@ -116,7 +116,7 @@ modules:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR3.v
         clean: false
-        stale_reason: 'ast step: pins:KM_COEFF_GEN6 changed'
+        stale_reason: 'verilog step: input changed'
     CMPLX_FLTR3D:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR3D.v
@@ -147,8 +147,7 @@ modules:
     CMPLX_RSNTR1:
         directory: verilogParse/ver_lib
         file_name: CMPLX_RSNTR1.v
-        clean: false
-        stale_reason: 'ast step: pins:KM_COEFF_GEN6 changed'
+        clean: true
     CMPL_A4_INVIN:
         directory: verilogParse/ver_lib
         file_name: CMPL_A4_INVIN.v
@@ -650,6 +649,10 @@ modules:
         file_name: DG_JKS_5X2.v
         clean: false
         stale_reason: 'verilog step: no fingerprint recorded'
+    DG_LER_4X2:
+        directory: verilogParse/lib/std28_lib
+        file_name: diglib28_vl.v
+        clean: true
     DG_LR6X2_DIFF:
         directory: verilogParse/ver_lib
         file_name: DG_LR6X2_DIFF.v
@@ -756,7 +759,7 @@ modules:
         directory: verilogParse/ver_lib
         file_name: DG_MX_8X1.v
         clean: false
-        stale_reason: 'missing: ast, mod, unl'
+        stale_reason: 'missing: ast, unl'
     DG_NABC_ABD:
         directory: verilogParse/ver_lib
         file_name: DG_NABC_ABD.v
@@ -862,7 +865,7 @@ modules:
         directory: verilogParse/ver_lib
         file_name: DG_OR2_4X1.v
         clean: false
-        stale_reason: 'missing: ast, mod, circuit_lib, unl'
+        stale_reason: 'missing: ast, unl'
     DG_OR4_2X1:
         directory: verilogParse/ver_lib
         file_name: DG_OR4_2X1.v
@@ -1258,6 +1261,11 @@ modules:
         directory: verilogParse/ver_lib
         file_name: KM_INGAT.v
         clean: true
+    KM_LRG20:
+        directory: verilogParse/ver_lib
+        file_name: KM_LRG20.v
+        clean: false
+        stale_reason: 'ast step: pins:DG_LER_4X2 changed'
     KM_MULTX4BTSC:
         directory: verilogParse/ver_lib
         file_name: KM_MULTX4BTSC.v
@@ -1606,8 +1614,7 @@ modules:
     TST_CMPLX_FLTR3C:
         directory: verilogParse/ver_lib
         file_name: TST_CMPLX_FLTR3C.v
-        clean: false
-        stale_reason: 'ast step: pins:KM_COEFF_GEN6 changed'
+        clean: true
     TST_CMPLX_FLTR3D:
         directory: verilogParse/ver_lib
         file_name: TST_CMPLX_FLTR3D.v
@@ -1641,6 +1648,10 @@ modules:
         file_name: TST_CMPLX_RSNTR1.v
         clean: false
         stale_reason: 'ast step: pins:KM_COEFF_GEN6 changed'
+    TST_CMPLX_RSNTR4:
+        directory: verilogParse/ver_lib
+        file_name: TST_CMPLX_RSNTR4.v
+        clean: true
     TST_CNTR8D:
         directory: verilogParse/ver_lib
         file_name: TST_CNTR8D.v
@@ -1659,7 +1670,8 @@ modules:
     TST_COEFF_GEN:
         directory: verilogParse/ver_lib
         file_name: TST_COEFF_GEN.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     TST_COEFF_MLTPLY:
         directory: verilogParse/ver_lib
         file_name: TST_COEFF_MLTPLY.v
@@ -1668,8 +1680,7 @@ modules:
     TST_COEFF_MLTPLY2:
         directory: verilogParse/ver_lib
         file_name: TST_COEFF_MLTPLY2.v
-        clean: false
-        stale_reason: 'ast step: pins:KM_COEFF_GEN6 changed'
+        clean: true
     TST_CSA16_A3:
         directory: verilogParse/ver_lib
         file_name: TST_CSA16_A3.v

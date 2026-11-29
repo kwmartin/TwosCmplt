@@ -1,0 +1,99 @@
+kind: verilog
+module: DG_OR2_4X1
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   name: A
+    direct: Input
+-   name: B
+    direct: Input
+-   name: C
+    direct: Input
+-   name: D
+    direct: Input
+-   name: OUT
+    direct: Output
+-   name: VDD
+    direct: Input
+-   name: VSS
+    direct: Input
+decls:
+-   -   kind: Input
+        name: A
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: B
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: C
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: D
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: VDD
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: VSS
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Output
+        name: OUT
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+behav_blcks:
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: OUT
+    rvalue:
+        kind: gt_expr
+        oper: 'BOr:'
+        args:
+        -   kind: gt_expr
+            oper: 'BOr:'
+            args:
+            -   kind: gt_expr
+                oper: 'BOr:'
+                args:
+                -   kind: ident
+                    name: A
+                -   kind: ident
+                    name: B
+            -   kind: ident
+                name: C
+        -   kind: ident
+            name: D
+    delay: 36.0
+
