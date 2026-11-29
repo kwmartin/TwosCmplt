@@ -52,14 +52,7 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
-        name: N3
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: N4
+        name: UPDN
         signed: 'False'
         width:
         - 0
@@ -116,7 +109,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: N4
+            name: UPDN
     -   port: None
         node:
             kind: ident
@@ -202,36 +195,8 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: NOR2
-    module: DG_NOR1_2X1
-    params:
-    -   kind: str
-        value: async
-        name: circuit
-    ports:
-    -   port: None
-        node:
-            kind: ident
-            name: N3
-    -   port: None
-        node:
-            kind: ident
-            name: RST
-    -   port: None
-        node:
-            kind: ident
-            name: N4
-    -   port: None
-        node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: VDD
-            -   kind: ident
-                name: VSS
--   kind: async
-    name: NOR3
-    module: DG_NOR1_2X1
+    name: RINV
+    module: DG_INV2_1X1
     params:
     -   kind: str
         value: async
@@ -244,11 +209,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: N4
-    -   port: None
-        node:
-            kind: ident
-            name: N3
+            name: UPDN
     -   port: None
         node:
             kind: concat

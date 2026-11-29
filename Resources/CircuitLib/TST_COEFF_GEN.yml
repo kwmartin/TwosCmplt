@@ -140,17 +140,6 @@ decls:
           - 0
         length: []
   -   - kind: Wire
-        name: OUT
-        signed: 'False'
-        width:
-            kind: width
-            width:
-              - kind: int
-                value: 23
-              - kind: int
-                value: 0
-        length: []
-  -   - kind: Wire
         name: G_24
         signed: 'False'
         width:
@@ -170,6 +159,13 @@ decls:
         length: []
   -   - kind: Wire
         name: P_32
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: UPD3
         signed: 'False'
         width:
           - 0
@@ -212,7 +208,7 @@ decls:
                 value: 0
         length: []
   -   - kind: Wire
-        name: __concat_X3_3
+        name: __concat_GEN3_4
         signed: 'False'
         width:
             kind: width
@@ -353,7 +349,7 @@ behav_blcks:
       - port: None
         node:
             kind: slice
-            name: OUT
+            name: O
             sgmnts:
               - kind: int
                 value: 23
@@ -466,7 +462,7 @@ behav_blcks:
               - kind: ident
                 name: VSS
   - kind: sync
-    name: X3
+    name: GEN3
     module: KM_COEFF_GEN6
     params:
       - kind: str
@@ -493,7 +489,11 @@ behav_blcks:
       - port: None
         node:
             kind: ident
-            name: __concat_X3_3
+            name: UPD3
+      - port: None
+        node:
+            kind: ident
+            name: __concat_GEN3_4
       - port: None
         node:
             kind: concat
@@ -3651,7 +3651,7 @@ behav_blcks:
   - kind: assign
     lvalue:
         kind: ident
-        name: __concat_X3_3
+        name: __concat_GEN3_4
     rvalue:
         concats:
           - kind: bit

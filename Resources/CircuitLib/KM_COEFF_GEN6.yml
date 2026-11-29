@@ -9,10 +9,6 @@ params:
     value: 5
 io_ports:
 -   kind: Wire
-    name: CLK
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
     name: COEFF
     direct: 'Input:'
     signed: 'False'
@@ -24,6 +20,14 @@ io_ports:
 -   kind: Wire
     name: INIT
     direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: UPD
+    direct: 'Output:'
     signed: 'False'
 -   kind: Wire
     name: C
@@ -71,13 +75,6 @@ decls:
                 value: 23
             -   kind: int
                 value: 0
-        length: []
--   -   kind: Wire
-        name: UPD
-        signed: 'False'
-        width:
-        - 0
-        - 0
         length: []
 -   -   kind: Wire
         name: CN
@@ -372,8 +369,12 @@ behav_blcks:
             - 23
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_22
     module: DG_TILO
@@ -390,8 +391,12 @@ behav_blcks:
             - 22
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_21
     module: DG_TILO
@@ -408,8 +413,12 @@ behav_blcks:
             - 21
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_20
     module: DG_TILO
@@ -426,8 +435,12 @@ behav_blcks:
             - 20
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_19
     module: DG_TILO
@@ -444,8 +457,12 @@ behav_blcks:
             - 19
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_18
     module: DG_TILO
@@ -462,8 +479,12 @@ behav_blcks:
             - 18
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_17
     module: DG_TILO
@@ -480,8 +501,12 @@ behav_blcks:
             - 17
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_16
     module: DG_TILO
@@ -498,8 +523,12 @@ behav_blcks:
             - 16
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_15
     module: DG_TILO
@@ -516,8 +545,12 @@ behav_blcks:
             - 15
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_14
     module: DG_TILO
@@ -534,8 +567,12 @@ behav_blcks:
             - 14
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_13
     module: DG_TILO
@@ -552,8 +589,12 @@ behav_blcks:
             - 13
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_12
     module: DG_TILO
@@ -570,8 +611,12 @@ behav_blcks:
             - 12
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_11
     module: DG_TILO
@@ -588,8 +633,12 @@ behav_blcks:
             - 11
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_10
     module: DG_TILO
@@ -606,8 +655,12 @@ behav_blcks:
             - 10
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_9
     module: DG_TILO
@@ -624,8 +677,12 @@ behav_blcks:
             - 9
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_8
     module: DG_TILO
@@ -642,8 +699,12 @@ behav_blcks:
             - 8
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_7
     module: DG_TILO
@@ -660,8 +721,12 @@ behav_blcks:
             - 7
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_6
     module: DG_TILO
@@ -678,8 +743,12 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_5
     module: DG_TILO
@@ -696,8 +765,12 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_4
     module: DG_TILO
@@ -714,8 +787,12 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_3
     module: DG_TILO
@@ -732,8 +809,12 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_2
     module: DG_TILO
@@ -750,8 +831,12 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_1
     module: DG_TILO
@@ -768,8 +853,12 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: VDD
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_0
     module: DG_TILO
@@ -786,8 +875,12 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: VSS
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
 -   kind: async
     name: TILO_Z
     module: DG_TILO
@@ -835,7 +928,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_24
+    name: BUF_3
     module: DG_BUF20_1X1
     params:
     -   kind: str
@@ -859,7 +952,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_25
+    name: BUF_2
     module: DG_BUF20_1X1
     params:
     -   kind: str
@@ -883,7 +976,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_26
+    name: BUF_1
     module: DG_BUF20_1X1
     params:
     -   kind: str
@@ -907,7 +1000,7 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: BUF_27
+    name: BUF_0
     module: DG_BUF20_1X1
     params:
     -   kind: str
