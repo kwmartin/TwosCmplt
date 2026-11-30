@@ -18,7 +18,7 @@ io_ports:
     -   kind: int
         value: 0
 -   kind: Wire
-    name: V10
+    name: O0_ST
     direct: 'Input:'
     signed: 'False'
     width:
@@ -27,7 +27,7 @@ io_ports:
     -   kind: int
         value: 0
 -   kind: Wire
-    name: W0
+    name: O1_ST
     direct: 'Input:'
     signed: 'False'
     width:
@@ -48,7 +48,7 @@ io_ports:
     direct: 'Input:'
     signed: 'False'
 -   kind: Wire
-    name: V1
+    name: O0_
     direct: 'Output:'
     signed: 'False'
     width:
@@ -57,7 +57,7 @@ io_ports:
     -   kind: int
         value: 0
 -   kind: Wire
-    name: W
+    name: O1_
     direct: 'Output:'
     signed: 'False'
     width:
@@ -148,6 +148,28 @@ decls:
                 value: 0
         length: []
 -   -   kind: Wire
+        name: O0N
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: O1N_
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
         name: S2_24
         signed: 'False'
         width:
@@ -178,17 +200,6 @@ decls:
         width:
         - 0
         - 0
-        length: []
--   -   kind: Wire
-        name: V1N
-        signed: 'False'
-        width:
-            kind: width
-            width:
-            -   kind: int
-                value: 19
-            -   kind: int
-                value: 0
         length: []
 -   -   kind: Wire
         name: KCFF
@@ -255,17 +266,6 @@ decls:
             width:
             -   kind: int
                 value: 23
-            -   kind: int
-                value: 0
-        length: []
--   -   kind: Wire
-        name: WN_
-        signed: 'False'
-        width:
-            kind: width
-            width:
-            -   kind: int
-                value: 19
             -   kind: int
                 value: 0
         length: []
@@ -581,7 +581,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: V1N
+            name: O0N
             sgmnts:
             -   kind: int
                 value: 19
@@ -750,7 +750,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: WN_
+            name: O1N_
             sgmnts:
             -   kind: int
                 value: 19
@@ -759,7 +759,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: W
+            name: O1_
             sgmnts:
             -   kind: int
                 value: 19
@@ -768,7 +768,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: W0
+            name: O1_ST
             sgmnts:
             -   kind: int
                 value: 19
@@ -962,7 +962,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: V1N
+            name: O0N
             sgmnts:
             -   kind: int
                 value: 19
@@ -971,7 +971,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: V1
+            name: O0_
             sgmnts:
             -   kind: int
                 value: 19
@@ -980,7 +980,7 @@ behav_blcks:
     -   port: None
         node:
             kind: slice
-            name: V10
+            name: O0_ST
             sgmnts:
             -   kind: int
                 value: 19
@@ -4192,87 +4192,87 @@ behav_blcks:
     rvalue:
         concats:
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 19
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 19
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 18
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 17
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 16
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 15
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 14
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 13
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 12
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 11
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 10
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 9
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 8
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 7
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 6
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 5
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 4
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 3
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 2
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 1
         -   kind: bit
-            name: W
+            name: O1_
             sgmnts:
             - 0
         -   kind: ident
@@ -6042,87 +6042,87 @@ behav_blcks:
     rvalue:
         concats:
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 19
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 19
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 18
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 17
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 16
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 15
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 14
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 13
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 12
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 11
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 10
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 9
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 8
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 7
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 6
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 5
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 4
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 3
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 2
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 1
         -   kind: bit
-            name: V1
+            name: O0_
             sgmnts:
             - 0
         -   kind: ident
