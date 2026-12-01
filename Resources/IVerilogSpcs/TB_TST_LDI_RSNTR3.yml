@@ -1,0 +1,70 @@
+module: TST_LDI_RSNTR3
+generated: true
+Constants:
+    PER: 1
+Clock:
+  - clkNm: CLK
+    per: PER
+    initVal: 0
+FinishTime: 320*PER
+ResetRelease: 1.1*PER
+TimeSpcs:
+  - tm: 0
+    vls:
+      -   - CLK
+          - 0
+      -   - VDD
+          - 1
+      -   - VSS
+          - 0
+      -   - INIT
+          - 0
+      -   - KCOEF
+          - '0xc8fb'
+      -   - CCOEF
+          - '0x7fd88'
+      -   - O0_ST
+          - '0x40000'
+      -   - O1_ST
+          - 0
+      -   - INITK
+          - 1
+  - tm: 1.1*PER
+    vls:
+      -   - INIT
+          - 0
+  - tm: 1.1*PER
+    vls:
+      -   - INITK
+          - 0
+Signals:
+    CLK: 1
+    INIT: 1
+    KCOEF: 20
+    CCOEF: 20
+    O0_ST: 20
+    O1_ST: 20
+    INITK: 1
+SaveNds:
+  - name: DATA_0
+    format: h
+  - name: DATA_1
+    format: h
+  - name: DATA_2
+    format: h
+  - name: DATA_3
+    format: h
+Classifications:
+    CLK: clocks
+    VDD: power
+    VSS: power
+    INIT: resets
+    KCOEF: data_inputs
+    CCOEF: data_inputs
+    O0_ST: data_inputs
+    O1_ST: data_inputs
+    INITK: data_inputs
+    DATA_0: outputs
+    DATA_1: outputs
+    DATA_2: outputs
+    DATA_3: outputs
