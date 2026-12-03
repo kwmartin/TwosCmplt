@@ -50,6 +50,13 @@ decls:
         - 0
         - 0
         length: []
+-   -   kind: Wire
+        name: INITB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
 behav_blcks:
 -   kind: sync
     name: RG_23
@@ -68,7 +75,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -104,7 +111,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -140,7 +147,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -176,7 +183,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -212,7 +219,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -248,7 +255,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -284,7 +291,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -320,7 +327,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -356,7 +363,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -392,7 +399,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -428,7 +435,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -464,7 +471,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -500,7 +507,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -536,7 +543,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -572,7 +579,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -608,7 +615,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -644,7 +651,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -680,7 +687,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -716,7 +723,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -752,7 +759,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -788,7 +795,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -824,7 +831,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -860,7 +867,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -896,7 +903,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -931,6 +938,30 @@ behav_blcks:
         node:
             kind: ident
             name: CLKB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_1
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: INITB
     -   port: None
         node:
             kind: concat

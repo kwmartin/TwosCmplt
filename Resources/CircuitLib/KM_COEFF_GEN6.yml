@@ -66,6 +66,13 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
+        name: INITB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
         name: RSUM
         signed: 'False'
         width:
@@ -1058,7 +1065,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -1113,7 +1120,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -1209,7 +1216,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1290,7 +1297,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1329,7 +1336,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1368,7 +1375,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1407,7 +1414,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1446,7 +1453,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1485,7 +1492,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1524,7 +1531,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1563,7 +1570,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1602,7 +1609,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1641,7 +1648,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1680,7 +1687,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1719,7 +1726,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1758,7 +1765,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1797,7 +1804,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: bit
@@ -1865,7 +1872,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -1911,7 +1918,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -1957,7 +1964,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -2003,7 +2010,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -2049,7 +2056,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -2095,7 +2102,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -2141,7 +2148,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -2187,7 +2194,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: INIT
+            name: INITB
     -   port: None
         node:
             kind: ident
@@ -2228,6 +2235,54 @@ behav_blcks:
         node:
             kind: ident
             name: H
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFI__0
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: INITB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFI__1
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: INITB
     -   port: None
         node:
             kind: concat

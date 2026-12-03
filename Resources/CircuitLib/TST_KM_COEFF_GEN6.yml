@@ -9,23 +9,6 @@ params:
     value: sync
 io_ports:
   - kind: Wire
-    name: CLK
-    direct: 'Input:'
-    signed: 'False'
-  - kind: Wire
-    name: COEFF
-    direct: 'Input:'
-    signed: 'False'
-    width:
-      - kind: int
-        value: 19
-      - kind: int
-        value: 0
-  - kind: Wire
-    name: INIT
-    direct: 'Input:'
-    signed: 'False'
-  - kind: Wire
     name: DATA_0
     direct: 'Output:'
     signed: 'False'
@@ -170,6 +153,32 @@ io_ports:
       - kind: int
         value: 0
   - kind: Wire
+    name: DATA_16
+    direct: 'Output:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 23
+      - kind: int
+        value: 0
+  - kind: Wire
+    name: COEFF
+    direct: 'Input:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 19
+      - kind: int
+        value: 0
+  - kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
     name: VDD
     direct: 'Input:'
     signed: 'False'
@@ -190,6 +199,13 @@ decls:
                 value: 0
         length: []
   -   - kind: Wire
+        name: UPD
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
         name: Z
         signed: 'False'
         width:
@@ -197,7 +213,7 @@ decls:
           - 0
         length: []
   -   - kind: Wire
-        name: __concat_DUT_3
+        name: __concat_DUT_4
         signed: 'False'
         width:
             kind: width
@@ -412,7 +428,11 @@ behav_blcks:
       - port: None
         node:
             kind: ident
-            name: __concat_DUT_3
+            name: UPD
+      - port: None
+        node:
+            kind: ident
+            name: __concat_DUT_4
       - port: None
         node:
             kind: concat
@@ -1017,10 +1037,138 @@ behav_blcks:
                 name: VDD
               - kind: ident
                 name: VSS
+  - kind: sync
+    name: BS24_16
+    module: OUT_BUS24
+    params:
+      - kind: str
+        value: TST_KM_COEFF_GEN6_16.dat
+        name: FILENAME
+      - kind: str
+        value: sync
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: Z
+      - port: None
+        node:
+            kind: ident
+            name: UPD
+      - port: None
+        node:
+            kind: slice
+            name: DATA_16
+            sgmnts:
+              - kind: int
+                value: 23
+              - kind: int
+                value: 0
+      - port: None
+        node:
+            kind: ident
+            name: CLK
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
   - kind: assign
     lvalue:
         kind: ident
-        name: __concat_DUT_3
+        name: __concat_DUT_4
     rvalue:
         concats:
           - kind: bit

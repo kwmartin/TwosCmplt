@@ -1,4 +1,4 @@
-generated: '2026-12-03T18:53:11+00:00'
+generated: '2026-12-03T20:25:57+00:00'
 modules:
     AB_AC_BC:
         directory: verilogParse/ver_lib
@@ -121,7 +121,7 @@ modules:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR3.v
         clean: false
-        stale_reason: 'missing: ast, mod, unl'
+        stale_reason: 'ast step: pins:CMPLX_FLTR_CORE3 changed'
     CMPLX_FLTR3D:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR3D.v
@@ -133,8 +133,7 @@ modules:
     CMPLX_FLTR_CORE3:
         directory: verilogParse/ver_lib
         file_name: CMPLX_FLTR_CORE3.v
-        clean: false
-        stale_reason: 'missing: ast, mod, unl'
+        clean: true
     CMPLX_REG2:
         directory: verilogParse/ver_lib
         file_name: CMPLX_REG2.v
@@ -151,7 +150,8 @@ modules:
     CMPLX_RSNTR1:
         directory: verilogParse/ver_lib
         file_name: CMPLX_RSNTR1.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     CMPLX_RSNTR2:
         directory: verilogParse/ver_lib
         file_name: CMPLX_RSNTR2.v
@@ -1196,7 +1196,8 @@ modules:
     KM_COEFF_GEN7:
         directory: verilogParse/ver_lib
         file_name: KM_COEFF_GEN7.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_RG24 changed'
     KM_COEFF_MULT3:
         directory: verilogParse/ver_lib
         file_name: KM_COEFF_MULT3.v
@@ -1479,19 +1480,23 @@ modules:
     LDI_RSNTR1:
         directory: verilogParse/ver_lib
         file_name: LDI_RSNTR1.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     LDI_RSNTR2:
         directory: verilogParse/ver_lib
         file_name: LDI_RSNTR2.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     LDI_RSNTR3:
         directory: verilogParse/ver_lib
         file_name: LDI_RSNTR3.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     LDI_RSNTR4:
         directory: verilogParse/ver_lib
         file_name: LDI_RSNTR4.v
-        clean: true
+        clean: false
+        stale_reason: 'mod step: cell:KM_COEFF_GEN6 changed'
     M1M_QDACCUM5:
         directory: verilogParse/ver_lib
         file_name: M1M_QDACCUM5.v
@@ -1689,13 +1694,11 @@ modules:
     TST_CMPLX_FLTR3:
         directory: verilogParse/ver_lib
         file_name: TST_CMPLX_FLTR3.v
-        clean: false
-        stale_reason: 'missing: ast, mod, unl'
+        clean: true
     TST_CMPLX_FLTR3C:
         directory: verilogParse/ver_lib
         file_name: TST_CMPLX_FLTR3C.v
-        clean: false
-        stale_reason: 'verilog step: input changed'
+        clean: true
     TST_CMPLX_FLTR3D:
         directory: verilogParse/ver_lib
         file_name: TST_CMPLX_FLTR3D.v
@@ -1767,8 +1770,7 @@ modules:
     TST_COEFF_MLTPLY2:
         directory: verilogParse/ver_lib
         file_name: TST_COEFF_MLTPLY2.v
-        clean: false
-        stale_reason: 'verilog step: input changed'
+        clean: true
     TST_CSA16_A3:
         directory: verilogParse/ver_lib
         file_name: TST_CSA16_A3.v
@@ -2094,8 +2096,7 @@ modules:
     TST_KM_COEFF_GEN3:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_GEN3.v
-        clean: false
-        stale_reason: 'mod step: cell:OUT_BUS24 changed'
+        clean: true
     TST_KM_COEFF_GEN5:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_GEN5.v
@@ -2104,13 +2105,11 @@ modules:
     TST_KM_COEFF_GEN6:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_GEN6.v
-        clean: false
-        stale_reason: 'verilog step: input changed'
+        clean: true
     TST_KM_COEFF_GEN7:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_GEN7.v
-        clean: false
-        stale_reason: 'mod step: cell:OUT_BUS24 changed'
+        clean: true
     TST_KM_COEFF_MULT5:
         directory: verilogParse/ver_lib
         file_name: TST_KM_COEFF_MULT5.v

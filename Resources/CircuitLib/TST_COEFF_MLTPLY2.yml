@@ -9,6 +9,14 @@ params:
     value: sync
 io_ports:
   - kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
     name: COEF
     direct: 'Input:'
     signed: 'False'
@@ -35,14 +43,6 @@ io_ports:
         value: 23
       - kind: int
         value: 0
-  - kind: Wire
-    name: INIT
-    direct: 'Input:'
-    signed: 'False'
-  - kind: Wire
-    name: CLK
-    direct: 'Input:'
-    signed: 'False'
   - kind: Wire
     name: RG_
     direct: 'Output:'
