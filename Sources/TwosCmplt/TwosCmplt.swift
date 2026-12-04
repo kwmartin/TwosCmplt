@@ -41,8 +41,8 @@ extension TwoCmplt {
         let sum = getSum(a, b, c)
         let carry: Int = getCrry(a, b, c) // getCrry is a closure defined at beginning of file (a|b & a|c & b|c)
         let crry = carry << 1
-        sumOut = TwoCmplt(sum, nbits: csin[0].nbits, prec: csin[0].prec, signed: csin[0].signed || csin[1].signed || csin[2].signed)
-        crryOut = TwoCmplt(crry, nbits: csin[0].nbits, prec: csin[0].prec, signed: csin[0].signed || csin[1].signed || csin[2].signed)
+        sumOut = TwoCmplt(sum, nbits: csin[0].nbits, exp: csin[0].exp, signed: csin[0].signed || csin[1].signed || csin[2].signed)
+        crryOut = TwoCmplt(crry, nbits: csin[0].nbits, exp: csin[0].exp, signed: csin[0].signed || csin[1].signed || csin[2].signed)
         return (sum: sumOut, crry: crryOut)
     }
 
@@ -65,8 +65,8 @@ extension TwoCmplt {
         let sum = getSum(a, b, c) // getSum is a closure at beginning of file implementing a^b^c
         let carry: Int = getCrry(a, b, c) & msk // getCrry is a closure defined at beginning of file (a|b & a|c & b|c)
         let crry = (carry << 1) &  msk
-        sumOut = TwoCmplt(sum, nbits: nbits, prec: 0, signed: true)
-        crryOut = TwoCmplt(crry, nbits: nbits, prec: 0, signed: true)
+        sumOut = TwoCmplt(sum, nbits: nbits, exp: 0, signed: true)
+        crryOut = TwoCmplt(crry, nbits: nbits, exp: 0, signed: true)
         return (sum: sumOut, crry: crryOut)
     }
 
@@ -87,8 +87,8 @@ extension TwoCmplt {
         let crryOut: TwoCmplt
 
         if neg == 0 { // just pass through the first two inputs
-            sumOut = TwoCmplt(csin[0], nbits: nbits, prec: 0, signed: true)
-            crryOut = TwoCmplt(csin[1], nbits: nbits, prec: 0, signed: true)
+            sumOut = TwoCmplt(csin[0], nbits: nbits, exp: 0, signed: true)
+            crryOut = TwoCmplt(csin[1], nbits: nbits, exp: 0, signed: true)
         } else {
             let msk = ((1<<nbits) - 1)
             let a: Int = csin[0] & ((1<<nbits) - 1)
@@ -97,8 +97,8 @@ extension TwoCmplt {
             let sum = getSum(a, b, c)
             let carry: Int = getCrry(a, b, c) & msk // getCrry is a closure defined at beginning of file (a|b & a|c & b|c)
             let crry = (carry << 1) &  msk
-            sumOut = TwoCmplt(sum, nbits: nbits, prec: 0, signed: true)
-            crryOut = TwoCmplt(crry, nbits: nbits, prec: 0, signed: true)
+            sumOut = TwoCmplt(sum, nbits: nbits, exp: 0, signed: true)
+            crryOut = TwoCmplt(crry, nbits: nbits, exp: 0, signed: true)
         }
         return (sum: sumOut, crry: crryOut)
     }
@@ -127,8 +127,8 @@ extension TwoCmplt {
         // let carry: Int = getCrryM(a, b, c) // getCrry is a closure defined at beginning of file (a|b & a|nc & b|nc).
         let carry = ((a & b) | (b & d) | (a & d)) & msk_out
         let crry = ((carry << 1) + 1) & msk_out // Note we add a "1" to the normally empty LSB of crry.
-        sumOut = TwoCmplt(sum, nbits: nbits, prec: 0, signed: true)
-        crryOut = TwoCmplt(crry, nbits: nbits, prec: 0, signed: true)
+        sumOut = TwoCmplt(sum, nbits: nbits, exp: 0, signed: true)
+        crryOut = TwoCmplt(crry, nbits: nbits, exp: 0, signed: true)
         return (sum: sumOut, crry: crryOut)
     }
 
@@ -164,8 +164,8 @@ extension TwoCmplt {
         let sOut = sum | sum0
         let cOut = ((sum0 & neg)<<1) | crry // i.e. when neg == 1, we know c[0] is a "1"
 
-        sumOut = TwoCmplt(sOut, nbits: nbits, prec: 0, signed: true)
-        crryOut = TwoCmplt(cOut, nbits: nbits, prec: 0, signed: true)
+        sumOut = TwoCmplt(sOut, nbits: nbits, exp: 0, signed: true)
+        crryOut = TwoCmplt(cOut, nbits: nbits, exp: 0, signed: true)
 
         return (sum: sumOut, crry: crryOut)
     }
@@ -193,8 +193,8 @@ extension TwoCmplt {
         let sum = (a^b^d) & msk
         let carry = ((a & b) | (b & d) | (a & d)) & msk_out
         let crry = (carry << 1) & msk_out // Note we add a "1" to the normally empty LSB of crry.
-        sumOut = TwoCmplt(sum, nbits: nbits, prec: 0, signed: true)
-        crryOut = TwoCmplt(crry, nbits: nbits, prec: 0, signed: true)
+        sumOut = TwoCmplt(sum, nbits: nbits, exp: 0, signed: true)
+        crryOut = TwoCmplt(crry, nbits: nbits, exp: 0, signed: true)
         return (sum: sumOut, crry: crryOut)
     }
 
@@ -267,7 +267,7 @@ extension TwoCmplt {
         }
         if nbits > self.nbits {
             let val = self.toInt()
-            xout = TwoCmplt(val, nbits: nbits, prec: self.prec, signed: self.signed)
+            xout = TwoCmplt(val, nbits: nbits, exp: self.exp, signed: self.signed)
         } else {
             xout = self >> (nbits - self.nbits)
         }

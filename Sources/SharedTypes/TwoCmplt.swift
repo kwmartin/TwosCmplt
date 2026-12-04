@@ -24,7 +24,7 @@ public func msk_(_ n: Int) -> Int {
  * Contains a two's complement integer.
  * - Parameter value: The exact bits for the integer; might be less than nbits.
  * - Parameter nbits: The number of bits used for the two's complement integer.
- * - Parameter prec: The number of lsbs having weightings less than 1
+ * - Parameter exp: The number of lsbs having weightings less than 1
  * - Parameter signed: true if integer is signed.
  * - Parameter ovflw: true if an ovflw occured.
  * - Parameter crry: true if the operation generated an output crry
@@ -33,7 +33,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
     nonisolated(unsafe) public static var glblStates: States?
     public var value: Int = 0  // always the two's complement value
     public var nbits: Int = 16 // should always be set
-    public var prec: Int = 0 // often defaults to 0
+    public var exp: Int = 0 // often defaults to 0
     public var signed: Bool = false // effects carry extension
     public var ovflw: Bool = false // not necessarily cleared; for now clear if using
     public var crry: Bool = false // not usually set to 0 when no crry
@@ -44,11 +44,11 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      *
      * - Parameter value: the initial value, can be specified in decimal, hex, binary, etc.
      * - Parameter nbits: the size of the two's complement integer
-     * - Parameter prec: the precision of the interger, defaults to 0
+     * - Parameter exp: the precision of the interger, defaults to 0
      * - Parameter signed: defaults to false or unsigned
      * - Returns string: currently in hex format including leading 0's.
      */
-    public init(value: Int, nbits: Int = 16, prec: Int = 0, signed: Bool = false) {
+    public init(value: Int, nbits: Int = 16, exp: Int = 0, signed: Bool = false) {
         /*
             value is always nbits long or less and is the two's complement value
             when value is less than zero, it's msb is a '1' and it is exactly n-bits long
@@ -67,20 +67,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         self.ovflw = false
         self.crry = false
 
-        if !(prec == 0) {
-            self.prec = prec
-        } else {
-            if !(States.precMode == .none) {
-                switch States.precMode {
-                case .oneNbl:
-                    self.prec = 4
-                case .twoNbl:
-                    self.prec = 8
-                default:
-                    print("States.precMode: \(States.precMode)")
-                }
-            }
-        }
+        self.exp = exp  // change 5: States.precMode removed; exp is whatever is given (0 for now)
     }
 
     /**
@@ -89,13 +76,13 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      *
      * - Parameter value: the initial value, allows to be specified using double rounded to int
      * - Parameter nbits: the size of the two's complement integer
-     * - Parameter prec: the precision of the interger, defaults to 0
+     * - Parameter exp: the precision of the interger, defaults to 0
      * - Parameter signed: defaults to false or unsigned
      * - Parameter rnd: if set to false uses truncation, default is true
      * - Returns string: currently in hex format including leading 0's.
      */
-    public init(value: Double, nbits: Int = 16, prec: Int = 0, signed: Bool = false, rnd: Bool = true) {
-        let val1 = value * Double(1<<prec)
+    public init(value: Double, nbits: Int = 16, exp: Int = 0, signed: Bool = false, rnd: Bool = true) {
+        let val1 = value * Double(1<<exp)
         let var1 = (rnd == true) ? Int(val1.rounded()) : Int(val1)
 
         self.signed = signed
@@ -109,20 +96,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         self.nbits = nbits
         self.ovflw = false
         self.crry = false
-        if !(prec == 0) {
-            self.prec = prec
-        } else {
-            if !(States.precMode == .none) {
-                switch States.precMode {
-                case .oneNbl:
-                    self.prec = 4
-                case .twoNbl:
-                    self.prec = 8
-                default:
-                    print("States.precMode: \(States.precMode)")
-                }
-            }
-        }
+        self.exp = exp  // change 5: States.precMode removed; exp is whatever is given (0 for now)
     }
 
     /**
@@ -130,11 +104,11 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      *
      * - Parameter value: allows for specifying value without label
      * - Parameter nbits: is still needed unless default of 16 is okay, specified using a label
-     * - Parameter prec: the number of LSB cosidered to have weighting less than 1
+     * - Parameter exp: the number of LSB cosidered to have weighting less than 1
      * - Parameter signed: true if TwoCmplt.value is considered negative whein it MSB is 1
      */
-    public init(_ value: Int, nbits: Int = 16, prec: Int = 0, signed: Bool = false) {
-        self.init(value: value, nbits: nbits, prec: prec, signed: signed)
+    public init(_ value: Int, nbits: Int = 16, exp: Int = 0, signed: Bool = false) {
+        self.init(value: value, nbits: nbits, exp: exp, signed: signed)
     }
 
     /**
@@ -148,7 +122,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let hex = String(self.value, radix: 16)
         let width = self.nbits
         let newHex = String(repeating: "0", count: ((width + 3)/4 - hex.count)) + hex
-        let strng = "value: 0x\(newHex), nbits: \(self.nbits), prec: \(self.prec), signed: \(self.signed)"
+        let strng = "value: 0x\(newHex), nbits: \(self.nbits), exp: \(self.exp), signed: \(self.signed)"
         return strng
     }
 
@@ -163,7 +137,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let bnry = String(self.value, radix: 2)
         let width = self.nbits
         let newBnry = String(repeating: "0", count: (width - bnry.count)) + bnry
-        let strng = "value: 0b\(newBnry), nbits: \(self.nbits), prec: \(self.prec), signed: \(self.signed)"
+        let strng = "value: 0b\(newBnry), nbits: \(self.nbits), exp: \(self.exp), signed: \(self.signed)"
         return strng
     }
 
@@ -180,21 +154,21 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      */
     public static func multN(lhs: TwoCmplt, rhs: TwoCmplt, rshift: Int) -> TwoCmplt {
         let nbits = lhs.nbits
-        let prec = lhs.prec
+        let exp = lhs.exp
         let rshift = rshift
         let signed = lhs.signed || rhs.signed  // rule 2
         var val = lhs.sval * rhs.sval // change 3: signed values, not bit patterns
         val = (States.roundMode == .round) ? val + (1<<(rshift - 1)) : val
         val = val >> rshift // This extends sign if negative
-        var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, prec: prec, signed: signed)
+        var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, exp: exp, signed: signed)
         ocmplt.ovflw = !fits(val, nbits: nbits, signed: signed)  // change 4
         return ocmplt
     }
 
     /**
-     * The integer the bit pattern stands for, ignoring prec: value, minus 2^nbits when signed and
+     * The integer the bit pattern stands for, ignoring exp: value, minus 2^nbits when signed and
      * the msb is 1 (Python's int(x)). Used by * and multN (change 3, 2026-12-04), where toInt()
-     * would drop prec fraction bits.
+     * would drop exp fraction bits.
      */
     /// Change 4 (designer, 2026-12-04): true when the nbits-bit value is 0; computed, so never stale.
     public var zero: Bool { (value & ((1 << nbits) - 1)) == 0 }
@@ -220,13 +194,13 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * Converts the TwoCmplt to it's Int equivalent.
      * If the TwoCmplt is signed with it's msb a 1, it returns a negative Int
      *
-     * - Returns: the TwoCmplt value as an Int discarding bits when self.prec > 0
+     * - Returns: the TwoCmplt value as an Int discarding bits when self.exp > 0
      */
     public func toInt() -> Int {
         let x = self.value
         let n = self.nbits
         let val: Int
-        val = self.signed ? (x&((1<<(n-1))-1)) - (x&(1<<(n-1))) >> self.prec : x >> self.prec
+        val = self.signed ? (x&((1<<(n-1))-1)) - (x&(1<<(n-1))) >> self.exp : x >> self.exp
         return val
     }
 
@@ -234,13 +208,13 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * Converts the TwoCmplt to it's Double equivalent.
      * If the TwoCmplt is signed with it's msb a 1, it returns a negative Double
      *
-     * - Returns: the TwoCmplt value as an Double with prec bits forming fractional part
+     * - Returns: the TwoCmplt value as an Double with exp bits forming fractional part
      */
     public func toDbl() -> Double {
         let x = self.value
         let n = self.nbits
         let val1 = Double((x&((1<<(n-1))-1)) - (x&(1<<(n-1))))
-        let val2 = val1/pow(2.0, Double(self.prec))
+        let val2 = val1/pow(2.0, Double(self.exp))
         return val2
     }
 
@@ -262,7 +236,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * - Parameter n1: the bit position of the msb
      * - Parameter n2: the bit position of the lsb
      *
-     * - Returns:  TwoCmplt, unsigned and prec=0
+     * - Returns:  TwoCmplt, unsigned and exp=0
      */
     public func selBits(n1: Int, n2: Int) -> TwoCmplt {
         assert(n1 >= n2) // for example selecting 1 bit from right, n1 = 1, n2 = 1
@@ -278,7 +252,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      *
      * - Parameter n1: the position of the bit to be set
      *
-     * - Returns:  TwoCmplt, unsigned and prec=0
+     * - Returns:  TwoCmplt, unsigned and exp=0
      */
     @discardableResult
     public mutating func setBit(_ val: Int, n1: Int) -> TwoCmplt {
@@ -295,7 +269,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * - Parameter n1: the bit position of the msb
      * - Parameter n2: the bit position of the lsb
      *
-     * - Returns:  TwoCmplt, unsigned and prec=0
+     * - Returns:  TwoCmplt, unsigned and exp=0
      */
     @discardableResult
     public mutating func setBits(_ val: Int, n1: Int, n2: Int) -> TwoCmplt {
@@ -310,27 +284,27 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
 
     /**
      * Gets all the bits of a TwoCmplt.
-     * The returned bits are unsigned and have prec=0.
+     * The returned bits are unsigned and have exp=0.
      *
-     * - Returns:  TwoCmplt always unsigned and prec=0
+     * - Returns:  TwoCmplt always unsigned and exp=0
      */
     public func getBts() -> TwoCmplt {
-        let ocmplt = TwoCmplt(value: self.value, nbits: self.nbits, prec: 0, signed: false)
+        let ocmplt = TwoCmplt(value: self.value, nbits: self.nbits, exp: 0, signed: false)
         return ocmplt
     }
 
     /**
-     * change the prec of self
-     * The returned bits are unsigned and have prec=0
+     * change the exp of self
+     * The returned bits are unsigned and have exp=0
      *
-     * - Parameter prec: The new precision
+     * - Parameter exp: The new precision
      *
      * - Returns TwoCmplt: Note: it can be ignored.
      */
     @discardableResult
-    public mutating func setPrec(prec: Int) -> TwoCmplt {
-        self.prec = prec
-        let ocmplt = TwoCmplt(value: self.value, nbits: self.nbits, prec: prec, signed: self.signed)
+    public mutating func setExp(exp: Int) -> TwoCmplt {
+        self.exp = exp
+        let ocmplt = TwoCmplt(value: self.value, nbits: self.nbits, exp: exp, signed: self.signed)
         return ocmplt
     }
 
@@ -362,7 +336,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
     @discardableResult
     public mutating func setNbits(_ nbits: Int) -> TwoCmplt {
         let val = self.toInt()
-        let newCmplt: TwoCmplt = TwoCmplt(value: val, nbits: nbits, prec: self.prec, signed: self.signed)
+        let newCmplt: TwoCmplt = TwoCmplt(value: val, nbits: nbits, exp: self.exp, signed: self.signed)
         self = newCmplt
         return newCmplt
     }
@@ -382,7 +356,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let val1 = self.value<<reg.nbits
         let val2 = val1 | reg.value
         let nbits = self.nbits + reg.nbits
-        let ocmplt = TwoCmplt(value: val2, nbits: nbits, prec: 0, signed: self.signed || reg.signed)  // rule 2
+        let ocmplt = TwoCmplt(value: val2, nbits: nbits, exp: 0, signed: self.signed || reg.signed)  // rule 2
         return ocmplt
     }
 
@@ -396,7 +370,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
     public static func concatSegs(segs: [MixedValue]) -> TwoCmplt {
         /*
         Note: the result is signed if any segment is (rule 2, designer 2026-12-04; a negative
-        Int segment counts as signed), with prec = 0. Was: always unsigned.
+        Int segment counts as signed), with exp = 0. Was: always unsigned.
         Segments are concatanated in the order they appear in the array.
         */
         var ocmplt: TwoCmplt = TwoCmplt(value: 0, nbits:0)
@@ -415,7 +389,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
             }
         }
         ocmplt.signed = anySigned
-        ocmplt.prec = 0
+        ocmplt.exp = 0
         return ocmplt
     }
 

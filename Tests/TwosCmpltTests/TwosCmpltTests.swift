@@ -88,9 +88,9 @@ final class TwosCmpltPackageTests: XCTestCase {
         defer { States.multiplyMode = .full }
         chk(TwoCmplt(value: -64, nbits: 8) * TwoCmplt(value: 64, nbits: 8, signed: true), -16, 8, true,
             "truncating -64 * 64: (-4096) >> 8")
-        // Fixed-point example of Sources/TwosCmpltTestingRunner/main.swift: 4.5 (0x48, prec 4) * 0.5
-        // (0x80, prec 8) = 2.25 = 0x24 with prec 4. Multiply must not drop the prec fraction bits.
-        let p = TwoCmplt(value: 0x48, nbits: 12, prec: 4, signed: true) * TwoCmplt(value: 0x80, nbits: 8, prec: 8)
+        // Fixed-point example of Sources/TwosCmpltTestingRunner/main.swift: 4.5 (0x48, exp 4) * 0.5
+        // (0x80, exp 8) = 2.25 = 0x24 with exp 4. Multiply must not drop the exp fraction bits.
+        let p = TwoCmplt(value: 0x48, nbits: 12, exp: 4, signed: true) * TwoCmplt(value: 0x80, nbits: 8, exp: 8)
         XCTAssertEqual(p.value, 0x24, "truncating 4.5 * 0.5")
     }
 

@@ -39,12 +39,12 @@ public func == (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > rhs.prec {
-        rval = rhs.toInt() << (lhs.prec - rhs.prec)
+    if lhs.exp > rhs.exp {
+        rval = rhs.toInt() << (lhs.exp - rhs.exp)
         lval = lhs.toInt()
-    } else if lhs.prec < rhs.prec {
+    } else if lhs.exp < rhs.exp {
         rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.prec - lhs.prec)
+        lval = lhs.toInt() << (rhs.exp - lhs.exp)
     } else {
         rval = rhs.toInt()
         lval = lhs.toInt()
@@ -65,12 +65,12 @@ public func < (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > rhs.prec {
-        rval = rhs.toInt() << (lhs.prec - rhs.prec)
+    if lhs.exp > rhs.exp {
+        rval = rhs.toInt() << (lhs.exp - rhs.exp)
         lval = lhs.toInt()
-    } else if lhs.prec < rhs.prec {
+    } else if lhs.exp < rhs.exp {
         rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.prec - lhs.prec)
+        lval = lhs.toInt() << (rhs.exp - lhs.exp)
     } else {
         rval = rhs.toInt()
         lval = lhs.toInt()
@@ -93,8 +93,8 @@ public func < (lhs: TwoCmplt, rhs: Int) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > 0 {
-        rval = rhs << lhs.prec
+    if lhs.exp > 0 {
+        rval = rhs << lhs.exp
         lval = lhs.toInt()
     } else {
         rval = rhs
@@ -108,8 +108,8 @@ public func < (lhs: TwoCmplt, rhs: Int) -> Bool {
 
 /**
  * Overload + to add two TwoCmplt values. 
- * The prec is the larger prec of the two arguments. The other prec is adjusted to match.
- * The nbits is the larger nbits of the two arguments after adjusting for prec.
+ * The exp is the larger exp of the two arguments. The other exp is adjusted to match.
+ * The nbits is the larger nbits of the two arguments after adjusting for exp.
  * If either argument is signed, the output is signed
  * The crry and ovflw are set if there is a carry or an overflow.
  * The default for States.addMode is .overflow and allows for overflows.
@@ -124,23 +124,23 @@ public func < (lhs: TwoCmplt, rhs: Int) -> Bool {
 /**
  * Change 4 (designer, 2026-12-04): the one add/subtract behind + - += -= (TwoCmplt or Int rhs),
  * the same rules as _addSub in /home/Dropbox/programming/Python/CarrySave/lib/TwosCmpltLib.py.
- * Width: the wider operand's (after aligning prec); signed if either operand is (rule 2).
+ * Width: the wider operand's (after aligning exp); signed if either operand is (rule 2).
  * Flags: ovflw = the exact result does not fit nbits with the result's signedness;
  * crry = the carry out of bit nbits-1 of the nbits-bit add pa + pb (subtract: pa + ~pb + 1,
  * so crry = 1 means no borrow), pa and pb being the operands' nbits-bit patterns.
  * States.addMode == .saturate clamps an overflowing result to the nearest representable value.
  */
-func addSub(_ lhs: TwoCmplt, _ rval: Int, rnbits: Int, rprec: Int, rsigned: Bool, sub: Bool) -> TwoCmplt {
-    let oprec = max(lhs.prec, rprec)
-    let a = lhs.sval << (oprec - lhs.prec)
-    let b = rval << (oprec - rprec)
-    let nbits = max(lhs.nbits + (oprec - lhs.prec), rnbits + (oprec - rprec))
+func addSub(_ lhs: TwoCmplt, _ rval: Int, rnbits: Int, rexp: Int, rsigned: Bool, sub: Bool) -> TwoCmplt {
+    let oexp = max(lhs.exp, rexp)
+    let a = lhs.sval << (oexp - lhs.exp)
+    let b = rval << (oexp - rexp)
+    let nbits = max(lhs.nbits + (oexp - lhs.exp), rnbits + (oexp - rexp))
     let signed = lhs.signed || rsigned
     let mask = (1 << nbits) - 1
     let exact = sub ? a - b : a + b
     let pa = a & mask, pb = b & mask
     let raw = sub ? pa + ((~pb) & mask) + 1 : pa + pb
-    var ocmplt = TwoCmplt(value: exact & mask, nbits: nbits, prec: oprec, signed: signed)
+    var ocmplt = TwoCmplt(value: exact & mask, nbits: nbits, exp: oexp, signed: signed)
     ocmplt.crry = ((raw >> nbits) & 1) == 1
     ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: nbits, signed: signed)
     if ocmplt.ovflw && States.addMode == .saturate {
@@ -150,12 +150,12 @@ func addSub(_ lhs: TwoCmplt, _ rval: Int, rnbits: Int, rprec: Int, rsigned: Bool
 }
 
 public func + (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    return addSub(lhs, rhs.sval, rnbits: rhs.nbits, rprec: rhs.prec, rsigned: rhs.signed, sub: false)
+    return addSub(lhs, rhs.sval, rnbits: rhs.nbits, rexp: rhs.exp, rsigned: rhs.signed, sub: false)
 }
 
 /**
  * Overload + to add a TwoCmplt variable to an Int.
- * The nbits is equal to lhs.nbits. The prec is equal to lhs.prec.
+ * The nbits is equal to lhs.nbits. The exp is equal to lhs.exp.
  * The crry and ovflw are set if there is a carry or an overflow.
  * The default for States.addMode is .overflow and allows for overflows.
  * If States.addMode = .saturate, then in the case of overflow, the values
@@ -164,26 +164,26 @@ public func + (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Parameter lhs: TwoCmplt
  * - Parameter rhs: Int
  *
- * - Returns: A new TwoCmplt struct having nbits and prec the same as that of lhs.
+ * - Returns: A new TwoCmplt struct having nbits and exp the same as that of lhs.
  */
 public func + (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
-    // The Int is an integer: scaled to lhs.prec; it counts as signed when negative
-    return addSub(lhs, rhs << lhs.prec, rnbits: lhs.nbits, rprec: lhs.prec, rsigned: rhs < 0, sub: false)
+    // The Int is an integer: scaled to lhs.exp; it counts as signed when negative
+    return addSub(lhs, rhs << lhs.exp, rnbits: lhs.nbits, rexp: lhs.exp, rsigned: rhs < 0, sub: false)
 }
 
 /**
  * Overload * function to multiply lhs by rhs. The default when multiplying
  * two TwoCmplt values is to return a product that has nbits equal to the 
- * sum of the nbits of the two arguments; the precision (prec) is also equal
- * to the sum of the prec's of the two arguments. This can be changed later using >>
- * and TwoCmplt.setPrec. However, for filters, sometimes one always wants the prec
- * to be equal to the prec of the lhs argument. This option can be configured by using:
+ * sum of the nbits of the two arguments; the precision (exp) is also equal
+ * to the sum of the exp's of the two arguments. This can be changed later using >>
+ * and TwoCmplt.setExp. However, for filters, sometimes one always wants the exp
+ * to be equal to the exp of the lhs argument. This option can be configured by using:
  * States.multiplyMode = .truncate. To return to default operation, use States.multiplyMode = .full.
  *
  * - Parameter lhs: TwoCmplt argument to be "multiplied"
  * - Parameter rhs: The other TwoCmplt argument to be "multiplied"
  *
- * - Returns TwoCmplt: having nbits = lhs.nbits + rhs.nbits, and prec = lhs.prec + rhs.prec.
+ * - Returns TwoCmplt: having nbits = lhs.nbits + rhs.nbits, and exp = lhs.exp + rhs.exp.
  */
 
 public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
@@ -193,12 +193,12 @@ public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     it is the user's responsibility that Glbls.mltTruncate is set in a thread-safe manner
     Glbls.mltTruncate mode is often used for filters where lhs is signal value, and
     rhs is coefficient. The coefficient would often be specified as having both nbits
-    and prec having the same value. This means the coefficients are necessarilly
+    and exp having the same value. This means the coefficients are necessarilly
     less than 1, and in this case the values should always be set using hex with all bits
     specified for clarity (although the msb's might be 0's) 
     */
     let nbits: Int
-    let prec: Int
+    let exp: Int
     let signed: Bool
     let val: Int
     let shift: Int
@@ -208,23 +208,23 @@ public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     if States.multiplyMode == .truncate {
         shift = rhs.nbits
         nbits = lhs.nbits
-        prec = lhs.prec
+        exp = lhs.exp
         val = (lhs.sval * rhs.sval) >> shift  // change 3: signed values, not bit patterns
     } else {
         nbits = lhs.nbits + rhs.nbits
-        prec = lhs.prec + rhs.prec
+        exp = lhs.exp + rhs.exp
         val = lhs.sval * rhs.sval  // change 3: signed values, not bit patterns
     }
-    var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, prec: prec, signed: signed)
+    var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, exp: exp, signed: signed)
     ocmplt.ovflw = !TwoCmplt.fits(val, nbits: nbits, signed: signed)  // change 4
     return ocmplt
 }
 
 /**
  * Overload += to add two two's complement integers
- * The prec is the larger prec of the two arguments. The other prec is
+ * The exp is the larger exp of the two arguments. The other exp is
  * adjusted to match before doing the addition.
- * The nbits is the larger nbits of the two arguments after adjusting for prec.
+ * The nbits is the larger nbits of the two arguments after adjusting for exp.
  * If either argument is signed, the output is signed
  * The crry and ovflw are set if there is a carry or an overflow.
  * The default for States.addMode is .overflow and allows for overflows.
@@ -241,7 +241,7 @@ public func += (lhs: inout TwoCmplt, rhs: TwoCmplt) {
 
 /**
  * Overload += to add a TwoCmplt variable to an Int.
- * The nbits is equal to lhs.nbits. The prec is equal to lhs.prec.
+ * The nbits is equal to lhs.nbits. The exp is equal to lhs.exp.
  * The crry and ovflw are set if there is a carry or an overflow.
  * The default for States.addMode is .overflow and allows for overflows.
  * If States.addMode = .saturate, then in the case of overflow, the values
@@ -257,7 +257,7 @@ public func += (lhs: inout TwoCmplt, rhs: Int) {
 
 /**
  * Overload - to subract rhs two's complement integer from lhs two's complement integer.
- * The prec is the larger prec of the two arguments. The other prec is adjusted to match.
+ * The exp is the larger exp of the two arguments. The other exp is adjusted to match.
  * The nbits is the larger nbits of the two arguments after adjusting.
  * If either argument is signed, the output is signed.
  * The crry and ovflw are set if there is a carry or an overflow.
@@ -268,12 +268,12 @@ public func += (lhs: inout TwoCmplt, rhs: Int) {
  * - Returns: A new TwoCmplt output.
  */
 public func - (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    return addSub(lhs, rhs.sval, rnbits: rhs.nbits, rprec: rhs.prec, rsigned: rhs.signed, sub: true)
+    return addSub(lhs, rhs.sval, rnbits: rhs.nbits, rexp: rhs.exp, rsigned: rhs.signed, sub: true)
 }
 
 /**
  * Overload - to subtract an Int from a TwoCmplt value. 
- * The prec and signed are inherited from the lhs.
+ * The exp and signed are inherited from the lhs.
  * The nbits is also that of the lhs.
  * The crry and ovflw are set if there is a carry or an overflow.
  * The default for States.addMode is .overflow and allows for overflows.
@@ -286,12 +286,12 @@ public func - (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Returns TwoCmplt: lhs - rhs
 */
 public func - (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
-    return addSub(lhs, rhs << lhs.prec, rnbits: lhs.nbits, rprec: lhs.prec, rsigned: rhs < 0, sub: true)
+    return addSub(lhs, rhs << lhs.exp, rnbits: lhs.nbits, rexp: lhs.exp, rsigned: rhs < 0, sub: true)
 }
 
 /**
  * Overload -= to subract rhs two's complement integer from lhs two's complement integer.
- * The prec is the larger prec of the two arguments. The other prec is adjusted to match.
+ * The exp is the larger exp of the two arguments. The other exp is adjusted to match.
  * The nbits is the larger nbits of the two arguments after adjusting.
  * If either argument is signed, the output is signed.
  * The crry and ovflw are set if there is a carry or an overflow.
@@ -306,7 +306,7 @@ public func -= (lhs: inout TwoCmplt, rhs: TwoCmplt) {
 
 /**
  * Overload - to subtract an Int from a TwoCmplt variable.
- * The nbits is equal to lhs.nbits. The prec is equal to lhs.prec.
+ * The nbits is equal to lhs.nbits. The exp is equal to lhs.exp.
  * The crry and ovflw are set if there is a carry or an overflow.
  * The default for States.addMode is .overflow and allows for overflows.
  * If States.addMode = .saturate, then in the case of overflow, the values
@@ -328,7 +328,7 @@ public func -= (lhs: inout TwoCmplt, rhs: Int) {
 public prefix func - (reg: TwoCmplt) -> TwoCmplt {
     // Result signed; ovflw when -value does not fit (e.g. -(-128) in 8 bits) (change 4)
     let exact = -reg.sval
-    var ocmplt = TwoCmplt(value: exact & ((1 << reg.nbits) - 1), nbits: reg.nbits, prec: reg.prec, signed: true)
+    var ocmplt = TwoCmplt(value: exact & ((1 << reg.nbits) - 1), nbits: reg.nbits, exp: reg.exp, signed: true)
     ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: reg.nbits, signed: true)
     return ocmplt
 }
@@ -346,7 +346,7 @@ public func abs(_ reg: TwoCmplt) -> TwoCmplt {
 
 /**
  * Overload != to check if lhs is not equal to rhs after aligning so 
- * both parameters have the same precision (prec).
+ * both parameters have the same precision (exp).
  *
  * - Returns: false if both have the same value, else true
  */
@@ -355,12 +355,12 @@ public func != (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > rhs.prec {
-        rval = rhs.toInt() << (lhs.prec - rhs.prec)
+    if lhs.exp > rhs.exp {
+        rval = rhs.toInt() << (lhs.exp - rhs.exp)
         lval = lhs.toInt()
-    } else if lhs.prec < rhs.prec {
+    } else if lhs.exp < rhs.exp {
         rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.prec - lhs.prec)
+        lval = lhs.toInt() << (rhs.exp - lhs.exp)
     } else {
         rval = rhs.toInt()
         lval = lhs.toInt()
@@ -380,12 +380,12 @@ public func <= (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > rhs.prec {
-        rval = rhs.toInt() << (lhs.prec - rhs.prec)
+    if lhs.exp > rhs.exp {
+        rval = rhs.toInt() << (lhs.exp - rhs.exp)
         lval = lhs.toInt()
-    } else if lhs.prec < rhs.prec {
+    } else if lhs.exp < rhs.exp {
         rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.prec - lhs.prec)
+        lval = lhs.toInt() << (rhs.exp - lhs.exp)
     } else {
         rval = rhs.toInt()
         lval = lhs.toInt()
@@ -405,8 +405,8 @@ public func <= (lhs: TwoCmplt, rhs: Int) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > 0 {
-        rval = rhs << lhs.prec
+    if lhs.exp > 0 {
+        rval = rhs << lhs.exp
         lval = lhs.toInt()
     } else {
         rval = rhs
@@ -427,12 +427,12 @@ public func > (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > rhs.prec {
-        rval = rhs.toInt() << (lhs.prec - rhs.prec)
+    if lhs.exp > rhs.exp {
+        rval = rhs.toInt() << (lhs.exp - rhs.exp)
         lval = lhs.toInt()
-    } else if lhs.prec < rhs.prec {
+    } else if lhs.exp < rhs.exp {
         rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.prec - lhs.prec)
+        lval = lhs.toInt() << (rhs.exp - lhs.exp)
     } else {
         rval = rhs.toInt()
         lval = lhs.toInt()
@@ -452,8 +452,8 @@ public func > (lhs: TwoCmplt, rhs: Int) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > 0 {
-        rval = rhs << lhs.prec
+    if lhs.exp > 0 {
+        rval = rhs << lhs.exp
         lval = lhs.toInt()
     } else {
         rval = rhs
@@ -474,12 +474,12 @@ public func >= (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > rhs.prec {
-        rval = rhs.toInt() << (lhs.prec - rhs.prec)
+    if lhs.exp > rhs.exp {
+        rval = rhs.toInt() << (lhs.exp - rhs.exp)
         lval = lhs.toInt()
-    } else if lhs.prec < rhs.prec {
+    } else if lhs.exp < rhs.exp {
         rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.prec - lhs.prec)
+        lval = lhs.toInt() << (rhs.exp - lhs.exp)
     } else {
         rval = rhs.toInt()
         lval = lhs.toInt()
@@ -499,8 +499,8 @@ public func >= (lhs: TwoCmplt, rhs: Int) -> Bool {
     First align to equivalent precision, then check comparison
     */
     let lval, rval: Int
-    if lhs.prec > 0 {
-        rval = rhs << lhs.prec
+    if lhs.exp > 0 {
+        rval = rhs << lhs.exp
         lval = lhs.toInt()
     } else {
         rval = rhs
@@ -519,7 +519,7 @@ public func >= (lhs: TwoCmplt, rhs: Int) -> Bool {
 public func << (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
     // Change 4: never widens; ovflw when the exact result value * 2^shift does not fit lhs.nbits
     let exact = lhs.sval << shift
-    var ocmplt = TwoCmplt(value: exact & ((1 << lhs.nbits) - 1), nbits: lhs.nbits, prec: lhs.prec,
+    var ocmplt = TwoCmplt(value: exact & ((1 << lhs.nbits) - 1), nbits: lhs.nbits, exp: lhs.exp,
         signed: lhs.signed)
     ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: lhs.nbits, signed: lhs.signed)
     return ocmplt
@@ -547,19 +547,19 @@ public func >> (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
         // Sign bit not set, upper bits remain zeros
         val = shifted
     }
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed)
     return ocmplt
 }
 
 /**
  * Overload * function to multiply lhs by rhs when the rhs is an Int.
  * The nbits of the returned product will be the same as lhs.nbits.
- * The prec of the product is equal to lhs.prec
+ * The exp of the product is equal to lhs.exp
  *
  * - Parameter lhs: TwoCmplt argument to be "multiplied"
  * - Parameter rhs: The other TwoCmplt argument to be "multiplies"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 
 public func * (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
@@ -572,12 +572,12 @@ public func * (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
 /**
  * Overload / function to divide lhs by rhs when the rhs is an Int.
  * The nbits of the returned product will be the same as lhs.nbits.
- * The prec of the product is equal to lhs.prec
+ * The exp of the product is equal to lhs.exp
  *
  * - Parameter lhs: TwoCmplt argument to be "divided"
  * - Parameter rhs: The other TwoCmplt argument to be the divisor
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 
 public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
@@ -585,7 +585,7 @@ public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let lval = lhs.toInt()
     let rval = rhs.toInt()
     let nbits = lhs.nbits
-    let oprec = lhs.prec
+    let oexp = lhs.exp
     let val: Int
     if rval == 0 {
         if lhs.signed {
@@ -598,7 +598,7 @@ public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     }
     let oval: Int = val&((1<<nbits)-1)
     let signed = lhs.signed || rhs.signed  // rule 2
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
+    var ocmplt = TwoCmplt(value: oval, nbits: nbits, exp: oexp, signed: signed)
     ocmplt.ovflw = !TwoCmplt.fits(val, nbits: nbits, signed: signed)  // change 4
     return ocmplt
 }
@@ -606,12 +606,12 @@ public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
 /**
  * Overload & function to module divide lhs by rhs when the rhs is an Int.
  * The nbits of the returned product will be the same as lhs.nbits.
- * The prec of the product is equal to lhs.prec
+ * The exp of the product is equal to lhs.exp
  *
  * - Parameter lhs: TwoCmplt argument to be the divisor"
  * - Parameter rhs: The other TwoCmplt argument to be "multiplies"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 
 public func % (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
@@ -619,12 +619,12 @@ public func % (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let lval = lhs.toInt()
     let rval = rhs.toInt()
     let nbits = lhs.nbits
-    let oprec = lhs.prec
+    let oexp = lhs.exp
     let val: Int
     val = lval % rval
     let oval: Int = val&((1<<nbits)-1)
     let signed = lhs.signed || rhs.signed  // rule 2
-    let ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
+    let ocmplt = TwoCmplt(value: oval, nbits: nbits, exp: oexp, signed: signed)
     return ocmplt
 }
 
@@ -638,7 +638,7 @@ public func % (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
 public prefix func ~ (reg: TwoCmplt) -> TwoCmplt {
     let msk = (1 << reg.nbits) - 1
     let val = (~reg.value) & msk
-    let ocmplt = TwoCmplt(value: val, nbits: reg.nbits, prec: reg.prec, signed: reg.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: reg.nbits, exp: reg.exp, signed: reg.signed)
     return ocmplt
 }
 
@@ -652,11 +652,11 @@ public prefix func ~ (reg: TwoCmplt) -> TwoCmplt {
  *
  *   Normally, it should be ensured that rhs.nbits == lhs.nbits; not checked
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func & (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lhs.value & rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -666,11 +666,11 @@ public func & (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Parameter lhs: TwoCmplt arguments to "anded"
  * - Parameter rhs: An Int value to be "anded"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func & (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lhs.value & rhs
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs < 0)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs < 0)
     return ocmplt
 }
 
@@ -682,11 +682,11 @@ public func & (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  * - Parameter lhs: TwoCmplt argument to be "ored"
  * - Parameter rhs: The other TwoCmplt value to be "ored"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func | (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lhs.value | rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -696,11 +696,11 @@ public func | (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Parameter lhs: TwoCmplt arguments to "ored"
  * - Parameter rhs: An Int value to be "ored"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func | (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lhs.value | rhs
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs < 0)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs < 0)
     return ocmplt
 }
 
@@ -712,11 +712,11 @@ public func | (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  * - Parameter lhs: TwoCmplt argument to be "exored"
  * - Parameter rhs: The other TwoCmplt argument to be "exored"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func ^ (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lhs.value ^ rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -726,11 +726,11 @@ public func ^ (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Parameter lhs: TwoCmplt arguments to "exored"
  * - Parameter rhs: An Int value to be "exored"
  *
- * - Returns TwoCmplt: having nbits and prec the same as lhs
+ * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func ^ (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lhs.value ^ rhs
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs < 0)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs < 0)
     return ocmplt
 }
 

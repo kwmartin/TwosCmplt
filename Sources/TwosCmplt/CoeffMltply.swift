@@ -150,7 +150,7 @@ public struct CoeffMlt {
         }
         coeffSum += (1<<(shift - 1))
         coeffSum = coeffSum >> shift
-        let Sum: TwoCmplt = TwoCmplt(value: coeffSum, nbits: signal.nbits, prec: signal.prec, signed: signal.signed)
+        let Sum: TwoCmplt = TwoCmplt(value: coeffSum, nbits: signal.nbits, exp: signal.exp, signed: signal.signed)
         let out: TwoCmplt = neg ? -Sum : Sum
         return out
     }
@@ -174,7 +174,7 @@ public struct CoeffMlt {
         }
         coeffSum += (1<<(shift - 1))
         coeffSum = coeffSum >> shift
-        let Sum: TwoCmplt = TwoCmplt(value: coeffSum, nbits: signal.nbits, prec: signal.prec, signed: signal.signed)
+        let Sum: TwoCmplt = TwoCmplt(value: coeffSum, nbits: signal.nbits, exp: signal.exp, signed: signal.signed)
         let out: TwoCmplt = neg ? -Sum : Sum
         return out
     }

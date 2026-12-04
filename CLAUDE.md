@@ -44,7 +44,7 @@ swift build 2>&1 | tee swift-build.log
 
 ### Core types (SharedTypes)
 
-`TwoCmplt` (`Sources/SharedTypes/TwoCmplt.swift`) is the central numeric type. It carries `value: Int`, `nbits`, `prec` (fractional LSBs), `signed`, `ovflw`, and `crry`. Arithmetic operators are defined in `Sources/TwosCmplt/Operators.swift`. Global arithmetic behavior (multiply truncation, add saturation, precision mode, rounding) is controlled via static properties on `States`.
+`TwoCmplt` (`Sources/SharedTypes/TwoCmplt.swift`) is the central numeric type. It carries `value: Int`, `nbits`, `exp` (was `prec`, renamed 2026-12-04; always 0 for now, reserved for quasi-floating-point operations), the computed `zero`, `signed`, `ovflw`, and `crry`. Arithmetic operators are defined in `Sources/TwosCmplt/Operators.swift`. Global arithmetic behavior (multiply truncation, add saturation, rounding) is controlled via static properties on `States`.
 
 ### Circuit simulation model
 
