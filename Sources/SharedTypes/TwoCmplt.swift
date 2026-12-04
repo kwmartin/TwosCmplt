@@ -182,7 +182,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let nbits = lhs.nbits
         let prec = lhs.prec
         let rshift = rshift
-        let signed = lhs.signed
+        let signed = lhs.signed || rhs.signed  // rule 2
         var val = lhs.toInt() * rhs.value // This preserves sign
         val = (States.roundMode == .round) ? val + (1<<(rshift - 1)) : val
         val = val >> rshift // This extends sign if negative
@@ -356,7 +356,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let val1 = self.value<<reg.nbits
         let val2 = val1 | reg.value
         let nbits = self.nbits + reg.nbits
-        let ocmplt = TwoCmplt(value: val2, nbits: nbits, prec: 0, signed: reg.signed)
+        let ocmplt = TwoCmplt(value: val2, nbits: nbits, prec: 0, signed: self.signed || reg.signed)  // rule 2
         return ocmplt
     }
 

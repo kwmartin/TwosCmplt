@@ -183,7 +183,7 @@ public func + (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lval + rval
     let crry = (val&(1<<nbits)) != 0
     var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
     if crry && (States.addMode == .saturate) {
         if signed {
             oval = 1<<(nbits-1)
@@ -323,7 +323,7 @@ public func += (lhs: inout TwoCmplt, rhs: Int) {
     let val = lval + rval
     let crry = (val&(1<<nbits)) != 0
     var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
     if crry && (States.addMode == .saturate) {
         if signed {
             oval = 1<<(nbits-1)
@@ -375,7 +375,7 @@ public func - (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lval - rval
     let crry = (val&(1<<nbits)) != 0
     var oval: Int = val&((1<<nbits)-1)
-    let signed = (lhs.signed || rhs.signed || val < 0) ? true : false
+    let signed = lhs.signed || rhs.signed  // rule 2; unsigned - unsigned stays unsigned (wraps)
     if crry && (States.addMode == .saturate) {
         if signed {
             oval = 1<<(nbits-1)
@@ -416,7 +416,7 @@ public func - (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let nbits = lbts
     let val = lval - rval
     let crry = (val&(1<<nbits)) != 0
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
     var oval: Int
     if crry && (States.addMode == .saturate) {
         if signed {
@@ -467,7 +467,7 @@ public func -= (lhs: inout TwoCmplt, rhs: TwoCmplt) {
     let val = lval - rval
     let crry = (val&(1<<nbits)) != 0
     var oval: Int = val&((1<<nbits)-1)
-    let signed = (lhs.signed || rhs.signed || val < 0) ? true : false
+    let signed = lhs.signed || rhs.signed  // rule 2; unsigned - unsigned stays unsigned (wraps)
     if crry && (States.addMode == .saturate) {
         if signed {
             oval = 1<<(nbits-1)
@@ -504,7 +504,7 @@ public func -= (lhs: inout TwoCmplt, rhs: Int) {
     let val = lval - rval
     let crry = (val&(1<<nbits)) != 0
     var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
     if crry && (States.addMode == .saturate) {
         if signed {
             oval = 1<<(nbits-1)
@@ -775,7 +775,7 @@ public func * (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let oprec = lhs.prec
     let val = lval * rval
     let oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
     let ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
     return ocmplt
 }
@@ -808,7 +808,7 @@ public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
         val = lval / rval
     }
     let oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs.signed  // rule 2
     let ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
     return ocmplt
 }
@@ -833,7 +833,7 @@ public func % (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val: Int
     val = lval % rval
     let oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed
+    let signed = lhs.signed || rhs.signed  // rule 2
     let ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
     return ocmplt
 }
@@ -866,7 +866,7 @@ public prefix func ~ (reg: TwoCmplt) -> TwoCmplt {
  */
 public func & (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lhs.value & rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -880,7 +880,7 @@ public func & (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  */
 public func & (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lhs.value & rhs
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs < 0)
     return ocmplt
 }
 
@@ -896,7 +896,7 @@ public func & (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  */
 public func | (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lhs.value | rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -910,7 +910,7 @@ public func | (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  */
 public func | (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lhs.value | rhs
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs < 0)
     return ocmplt
 }
 
@@ -926,7 +926,7 @@ public func | (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  */
 public func ^ (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let val = lhs.value ^ rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -940,7 +940,7 @@ public func ^ (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  */
 public func ^ (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     let val = lhs.value ^ rhs
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed)
+    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec, signed: lhs.signed || rhs < 0)
     return ocmplt
 }
 

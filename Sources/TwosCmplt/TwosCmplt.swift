@@ -41,8 +41,8 @@ extension TwoCmplt {
         let sum = getSum(a, b, c)
         let carry: Int = getCrry(a, b, c) // getCrry is a closure defined at beginning of file (a|b & a|c & b|c)
         let crry = carry << 1
-        sumOut = TwoCmplt(sum, nbits: csin[0].nbits, prec: csin[0].prec, signed: csin[0].signed)
-        crryOut = TwoCmplt(crry, nbits: csin[0].nbits, prec: csin[0].prec, signed: csin[0].signed)
+        sumOut = TwoCmplt(sum, nbits: csin[0].nbits, prec: csin[0].prec, signed: csin[0].signed || csin[1].signed || csin[2].signed)
+        crryOut = TwoCmplt(crry, nbits: csin[0].nbits, prec: csin[0].prec, signed: csin[0].signed || csin[1].signed || csin[2].signed)
         return (sum: sumOut, crry: crryOut)
     }
 
