@@ -21,9 +21,16 @@ import SharedTypes
 // not in scheduling (QD_DDFS5's and COS_LU5's own evalOrder/cmpRefs counts
 // match exactly — Kahn's algorithm completes cleanly at both levels) and not
 // in fine_mltply's instance-port wiring specifically.
+//
+// Skipped (designer, 2026-12-04): QD_DDFS5 and Sine5 are old schematics, not in use.
+// Sine5's 16-bit complementer CMPL (dig_lib, pins INVRT, IN, OUT) has no logic, and its
+// name now belongs to the 4-bit std28 cell CMPL (A, INVIN, S, INVON), so loading QD_DDFS5
+// stops at Circuit.swift:744. Fix both (rename the complementer, give it a model) only if
+// QD_DDFS5 is needed again; then delete the XCTSkip below.
 final class QDDFS5FineMltplyTests: XCTestCase {
 
     func testFineMltplyOutputTimeline() throws {
+        throw XCTSkip("QD_DDFS5 not in use (designer 2026-12-04): Sine5's 16-bit complementer CMPL clashes with the 4-bit std28 CMPL and has no logic; fix if QD_DDFS5 is needed again")
         guard let circuit = genCirc("QD_DDFS5") else {
             XCTFail("Failed to load QD_DDFS5 circuit via genCirc")
             return
