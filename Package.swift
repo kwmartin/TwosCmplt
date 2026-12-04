@@ -113,6 +113,15 @@ let package = Package(
                 .linkedLibrary("m") // <--- This adds -lm to linker flags
             ]
         ),
+        .executableTarget(
+            // Computes the cases of /home/Dropbox/programming/Python/CarrySave/tools/cmp_swift_twoscmplt.py
+            // with this library, to compare it with the Python TwosCmpltLib (2026-12-04)
+            name: "TwosCmpltCompare",
+            dependencies: ["TwosCmplt"],
+            linkerSettings: [
+                .linkedLibrary("m")
+            ]
+        ),
         .testTarget(
             name: "TwosCmpltTests",
             dependencies: ["TwosCmplt"],
