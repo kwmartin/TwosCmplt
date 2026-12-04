@@ -24,6 +24,15 @@ import SharedTypes
 // clock, and 128 clocks * 16384 = 2^21, an exact multiple of 2^18 (RL_'s
 // width), so RL_ wraps back to exactly 0 (and QD_ back to 0x30000) right
 // at the end of this particular 128-period run.
+//
+// 128011 -> 128048 (2026-12-04): the last update of QD_ is the last clock edge (128000 ps =
+// FinishTime 128*PER, PER = 1000 ps, Resources/SimSpcs/TST_ACCUM3.yml) plus the gate delays from
+// CLK to QD_, each rounded to a whole ps by the simulator (delays from Resources/CircuitLib):
+//   BUF1  (DG_BUF16_1X1, clock buffer in M1M_QDACCUM5)  18.7 -> 19 ps   CLKB    at 128019
+//   CKBFR (DG_BUF8_1X1, clock buffer inside KM_REGS18)   17.3 -> 17 ps   RL_     at 128036
+//   INV1  (DG_INV4_1X1, RL_[16] -> QD_[16])              11.8 -> 12 ps   QD_     at 128048
+// The old 128011 = 128000 + 11.8 (INV1 only), which fits registers switching at the raw clock edge
+// without the two clock-buffer delays (inferred from the numbers, not traced in the old code).
 final class TSTACCUM3RegressionTest: XCTestCase {
     func testTSTACCUM3LoadsAndRuns() throws {
         guard let circuit = genCirc("TST_ACCUM3") else {
@@ -53,7 +62,7 @@ final class TSTACCUM3RegressionTest: XCTestCase {
                        "RL_ never updated — the output-port bit-range wiring bug (Phase 6) may have regressed")
         XCTAssertEqual(qd.node.value, 0x30000,
                        "QD_'s final value changed — see comment above on why 0x30000 is still expected here")
-        XCTAssertEqual(qd.updTm, 128011,
+        XCTAssertEqual(qd.updTm, 128048,
                        "QD_'s final update time changed — investigate before assuming this is fine")
     }
 }
