@@ -191,6 +191,30 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         return (signed && (value & msb) != 0) ? value - (msb << 1) : value
     }
 
+    /// Floor division (designer, 2026-12-04; Python's //): the integer quotient rounded toward
+    /// minus infinity; the wider width; signed if either is. Divide by 0 saturates as / does
+    /// (signed: largest if self > 0, else most negative; unsigned: all ones) and sets ovflw.
+    public func floorDiv(_ rhs: TwoCmplt) -> TwoCmplt {
+        let a = sval, b = rhs.sval
+        let n = Swift.max(nbits, rhs.nbits)
+        let sgn = signed || rhs.signed
+        let q: Int
+        if b == 0 {
+            q = sgn ? (a > 0 ? (1 << (n - 1)) - 1 : -(1 << (n - 1))) : (1 << n) - 1
+        } else {
+            let t = a / b
+            q = (a % b != 0 && ((a < 0) != (b < 0))) ? t - 1 : t
+        }
+        var ocmplt = TwoCmplt(value: q & ((1 << n) - 1), nbits: n, exp: exp, signed: sgn)
+        ocmplt.ovflw = b == 0 || !TwoCmplt.fits(q, nbits: n, signed: sgn)
+        return ocmplt
+    }
+
+    /// floorDiv by an Int: the Int becomes a TwoCmplt of self's width and signedness (as /)
+    public func floorDiv(_ rhs: Int) -> TwoCmplt {
+        floorDiv(TwoCmplt(value: rhs, nbits: nbits, signed: signed))
+    }
+
     // Reductions (as the prefix operators &&, |, ^ in TwosCmplt): 1 or 0
     public func andR() -> Int { (value & ((1 << nbits) - 1)) == (1 << nbits) - 1 ? 1 : 0 }
     public func orR() -> Int { (value & ((1 << nbits) - 1)) != 0 ? 1 : 0 }
@@ -405,7 +429,10 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
             switch seg {
             case .int(let intNmb):
                 anySigned = anySigned || intNmb < 0
-                let segn = intNmb.bitWidth - intNmb.leadingZeroBitCount
+                // 2026-12-04, as Python _intSegBits: n >= 0: its bit length, at least 1 (0 was
+                // 0 bits and vanished); n < 0: the fewest two's-complement bits (was 64)
+                let segn = intNmb >= 0 ? Swift.max(intNmb.bitWidth - intNmb.leadingZeroBitCount, 1)
+                                       : (~intNmb).bitWidth - (~intNmb).leadingZeroBitCount + 1
                 ocmplt.value = (ocmplt.value << segn) | intNmb&((1<<segn) - 1)
                 ocmplt.nbits = ocmplt.nbits + segn
             case .two(let twoVal):

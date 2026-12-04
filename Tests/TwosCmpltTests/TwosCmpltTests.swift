@@ -208,4 +208,27 @@ final class TwosCmpltPackageTests: XCTestCase {
         XCTAssertEqual(TwoCmplt.csAdd2Subt1(csin: [q[3], q[1], q[0]]).toInt(), 5, "csAdd2Subt1")
         XCTAssertEqual(TwoCmplt.csAdd3Subt1(csin: q).toInt(), 2, "csAdd3Subt1")
     }
+
+    /// Floor division and concatSegs with Int segments (designer, 2026-12-04). Same cases as
+    /// test() in /home/Dropbox/programming/Python/CarrySave/lib/TwosCmpltLib.py.
+    func testFloorDivConcat() {
+        func s8(_ v: Int) -> TwoCmplt { TwoCmplt(value: v, nbits: 8, signed: true) }
+        chk(TwoCmplt(value: -7, nbits: 8).floorDiv(s8(2)), -4, 8, true, "-7 floorDiv 2 = -4 (/ gives -3)")
+        chk(floorDiv(TwoCmplt(value: 7, nbits: 8), s8(-2)), -4, 8, true, "floorDiv(7, -2) = -4")
+        chk(TwoCmplt(value: 7, nbits: 8).floorDiv(s8(2)), 3, 8, true, "7 floorDiv 2")
+        chk(TwoCmplt(value: -8, nbits: 8).floorDiv(s8(2)), -4, 8, true, "-8 floorDiv 2 (exact)")
+        chk(TwoCmplt(value: 200, nbits: 8).floorDiv(3), 66, 8, false, "unsigned 200 floorDiv Int 3")
+        chk(TwoCmplt(value: -7, nbits: 4).floorDiv(TwoCmplt(value: 2, nbits: 8)), -4, 8, true,
+            "-7 (4 bits) floorDiv 2 (8 bits) is 8 bits")
+        flg(s8(-5).floorDiv(s8(0)), -128, true, false, "-5 floorDiv 0 saturates as /")
+        flg(s8(-128).floorDiv(s8(-1)), -128, true, false, "-128 floorDiv -1 overflows")
+        chk(TwoCmplt.concatSegs(segs: [.two(TwoCmplt(value: 3, nbits: 4)), .int(5)]), 0b0011101, 7, false,
+            "concat 4-bit 3, Int 5 (3 bits)")
+        chk(TwoCmplt.concatSegs(segs: [.two(TwoCmplt(value: 1, nbits: 2)), .int(-1)]), 3, 3, true,
+            "concat 2-bit 1, Int -1 (1 bit): 011, signed")
+        chk(TwoCmplt.concatSegs(segs: [.int(-3), .two(TwoCmplt(value: 0, nbits: 2))]), -12, 5, true,
+            "concat Int -3 (3 bits 101), 2-bit 0: 10100")
+        chk(TwoCmplt.concatSegs(segs: [.two(TwoCmplt(value: 1, nbits: 1)), .int(0)]), 2, 2, false,
+            "concat 1-bit 1, Int 0 (one 0 bit)")
+    }
 }

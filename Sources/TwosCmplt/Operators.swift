@@ -792,3 +792,13 @@ public prefix func ^ (reg: TwoCmplt) -> Int {
 }
 
 
+
+/// Floor division as a free function (designer, 2026-12-04): floorDiv(a, b) == a.floorDiv(b),
+/// Python's a // b. Swift cannot spell it //, which starts a comment.
+public func floorDiv(_ lhs: TwoCmplt, _ rhs: TwoCmplt) -> TwoCmplt {
+    return lhs.floorDiv(rhs)
+}
+
+public func floorDiv(_ lhs: TwoCmplt, _ rhs: Int) -> TwoCmplt {
+    return lhs.floorDiv(rhs)
+}
