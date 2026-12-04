@@ -144,7 +144,7 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
     /**
      * Multiply a two's complement integers and then rshifts by the nbits
      * specified by rshift. This is a convenience function for not requiring
-     * States.multiplyMode = .truncate and then back to States.multiplyMode = .full.
+     * Glbls.mltTruncate = true and then back to Glbls.mltTruncate = false.
      *
      * - Parameter lhs: a TwoCmplt value
      * - Parameter rhs: a TwoCmplt value
@@ -153,12 +153,13 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * - Returns: new TwoCmplt value
      */
     public static func multN(lhs: TwoCmplt, rhs: TwoCmplt, rshift: Int) -> TwoCmplt {
-        let nbits = lhs.nbits
+        // Change 6 (designer, 2026-12-04): width lhs.nbits + rhs.nbits - rshift (was lhs.nbits), as
+        // Python; rounds when States.roundMode == .round and rshift > 0 (1 << -1 traps).
+        let nbits = lhs.nbits + rhs.nbits - rshift
         let exp = lhs.exp
-        let rshift = rshift
         let signed = lhs.signed || rhs.signed  // rule 2
         var val = lhs.sval * rhs.sval // change 3: signed values, not bit patterns
-        val = (States.roundMode == .round) ? val + (1<<(rshift - 1)) : val
+        val = (States.roundMode == .round && rshift > 0) ? val + (1<<(rshift - 1)) : val
         val = val >> rshift // This extends sign if negative
         var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, exp: exp, signed: signed)
         ocmplt.ovflw = !fits(val, nbits: nbits, signed: signed)  // change 4

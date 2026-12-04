@@ -83,9 +83,10 @@ final class TwosCmpltPackageTests: XCTestCase {
         chk(TwoCmplt(value: -11, nbits: 8) * TwoCmplt(value: 16, nbits: 6, signed: true), -176, 14, true,
             "-11 * 16 (6 bits)")
         let s3 = TwoCmplt(value: -3, nbits: 8), s5 = TwoCmplt(value: -5, nbits: 8)
-        chk(TwoCmplt.multN(lhs: s3, rhs: s5, rshift: 1), 8, 8, true, "multN(-3, -5, rshift 1), rounded: (15 + 1) >> 1")
-        States.multiplyMode = .truncate
-        defer { States.multiplyMode = .full }
+        chk(TwoCmplt.multN(lhs: s3, rhs: s5, rshift: 1), 8, 15, true,
+            "multN(-3, -5, rshift 1), rounded: (15 + 1) >> 1; 8 + 8 - 1 bits (change 6)")
+        Glbls.mltTruncate = true
+        defer { Glbls.mltTruncate = false }
         chk(TwoCmplt(value: -64, nbits: 8) * TwoCmplt(value: 64, nbits: 8, signed: true), -16, 8, true,
             "truncating -64 * 64: (-4096) >> 8")
         // Fixed-point example of Sources/TwosCmpltTestingRunner/main.swift: 4.5 (0x48, exp 4) * 0.5
@@ -124,5 +125,28 @@ final class TwosCmpltPackageTests: XCTestCase {
         flg(u200 << 1, 144, true, false, "unsigned 200 << 1 = 400 does not fit")
         flg(-TwoCmplt(value: -128, nbits: 8), -128, true, false, "-(-128)")
         flg(u200 * 3, 600, false, false, "unsigned 200 * 3 (full width fits)")
+    }
+
+    /// Change 6 (designer, 2026-12-04): result width the wider operand's; multiply the sum, or with
+    /// Glbls.mltTruncate the wider width keeping the top bits; multN na + nb - rshift, rounded.
+    func testWidths() {
+        chk(TwoCmplt(value: 15, nbits: 4) & TwoCmplt(value: 0x0F0, nbits: 12), 0, 12, false,
+            "unsigned 4-bit & 12-bit is 12 bits")
+        chk(TwoCmplt(value: -1, nbits: 4) & TwoCmplt(value: 0x0F0, nbits: 12, signed: true), 0x0F0, 12, true,
+            "signed -1 (4 bits) sign-extends to 12 bits")
+        chk(TwoCmplt.multN(lhs: TwoCmplt(value: -11, nbits: 8), rhs: TwoCmplt(value: 16, nbits: 6, signed: true),
+            rshift: 6), -3, 8, true, "multN(-11, 16, 6): (-176 + 32) >> 6")
+        chk(TwoCmplt.multN(lhs: TwoCmplt(value: -11, nbits: 8), rhs: TwoCmplt(value: 3, nbits: 8, signed: true),
+            rshift: 2), -8, 14, true, "multN(-11, 3, 2), rounded: (-33 + 2) >> 2")
+        chk(TwoCmplt(value: -7, nbits: 4) / TwoCmplt(value: 2, nbits: 8), -3, 8, true, "-7 / 2 is 8 bits")
+        Glbls.mltTruncate = true
+        defer { Glbls.mltTruncate = false }
+        chk(TwoCmplt(value: -64, nbits: 8) * TwoCmplt(value: 64, nbits: 12, signed: true), -16, 12, true,
+            "truncating 8-bit -64 * 12-bit 64: -4096 >> 8")
+        chk(TwoCmplt(value: 1024, nbits: 12, signed: true) * TwoCmplt(value: 64, nbits: 8, signed: true), 256, 12, true,
+            "truncating 1024 * 64: 65536 >> 8")
+        Glbls.mltTruncate = false
+        chk(TwoCmplt(value: -64, nbits: 8) * TwoCmplt(value: 64, nbits: 12, signed: true), -4096, 20, true,
+            "full 8-bit * 12-bit is 20 bits")
     }
 }

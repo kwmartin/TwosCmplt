@@ -87,7 +87,7 @@ var var21 =  var19 * var20
 print ("var21: \(var21)", "var21: ", var20 * 4)
 
 
-States.multiplyMode = .truncate
+Glbls.mltTruncate = true
 var19 = TwoCmplt(value: 0x48, nbits: 12, exp: 4, signed: true)
 // var19 represents 4.5
 var20 = TwoCmplt(value: 0x80, nbits: 8, exp: 8)
@@ -95,7 +95,7 @@ var20 = TwoCmplt(value: 0x80, nbits: 8, exp: 8)
 let var22 =  var19 * var20
 // we expect 4.5*0.5 = 2.25 = 0x24 in 8.4 representation
 print ("var22: \(var22)")
-States.multiplyMode = .full
+Glbls.mltTruncate = false
 
 var1.setExp(exp: 4)
 print ("var1: \(var1)")

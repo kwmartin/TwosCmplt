@@ -178,7 +178,9 @@ public func + (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  * to the sum of the exp's of the two arguments. This can be changed later using >>
  * and TwoCmplt.setExp. However, for filters, sometimes one always wants the exp
  * to be equal to the exp of the lhs argument. This option can be configured by using:
- * States.multiplyMode = .truncate. To return to default operation, use States.multiplyMode = .full.
+ * Glbls.mltTruncate = true. To return to default operation, use Glbls.mltTruncate = false.
+ * Change 6 (designer, 2026-12-04): truncating, the result has max(lhs.nbits, rhs.nbits) bits, the top
+ * bits of the full product: (a * b) >> min(lhs.nbits, rhs.nbits) (was lhs.nbits, >> rhs.nbits).
  *
  * - Parameter lhs: TwoCmplt argument to be "multiplied"
  * - Parameter rhs: The other TwoCmplt argument to be "multiplied"
@@ -205,9 +207,9 @@ public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
 
     signed = (lhs.signed || rhs.signed) ? true: false
 
-    if States.multiplyMode == .truncate {
-        shift = rhs.nbits
-        nbits = lhs.nbits
+    if Glbls.mltTruncate {
+        shift = min(lhs.nbits, rhs.nbits)
+        nbits = max(lhs.nbits, rhs.nbits)
         exp = lhs.exp
         val = (lhs.sval * rhs.sval) >> shift  // change 3: signed values, not bit patterns
     } else {
@@ -582,16 +584,16 @@ public func * (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
 
 public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     // Perform two’s complement addition
-    let lval = lhs.toInt()
-    let rval = rhs.toInt()
-    let nbits = lhs.nbits
+    let lval = lhs.sval
+    let rval = rhs.sval
+    let nbits = max(lhs.nbits, rhs.nbits)  // change 6
     let oexp = lhs.exp
     let val: Int
     if rval == 0 {
         if lhs.signed {
-            val = lhs > 0 ? (1<<(lhs.nbits - 1)) - 1 : -(1<<(lhs.nbits - 1))
+            val = lhs > 0 ? (1<<(nbits - 1)) - 1 : -(1<<(nbits - 1))
         } else {
-            val = (1<<lhs.nbits) - 1
+            val = (1<<nbits) - 1
         }
     } else {
         val = lval / rval
@@ -616,9 +618,9 @@ public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
 
 public func % (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     // Perform two’s complement addition
-    let lval = lhs.toInt()
-    let rval = rhs.toInt()
-    let nbits = lhs.nbits
+    let lval = lhs.sval
+    let rval = rhs.sval
+    let nbits = max(lhs.nbits, rhs.nbits)  // change 6
     let oexp = lhs.exp
     let val: Int
     val = lval % rval
@@ -655,8 +657,10 @@ public prefix func ~ (reg: TwoCmplt) -> TwoCmplt {
  * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func & (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    let val = lhs.value & rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
+    // Change 6: the wider operand's width; a narrower signed operand is sign-extended first (as Python)
+    let nbits = max(lhs.nbits, rhs.nbits)
+    let val = (lhs.sval & rhs.sval) & ((1 << nbits) - 1)
+    let ocmplt = TwoCmplt(value: val, nbits: nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -685,8 +689,10 @@ public func & (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func | (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    let val = lhs.value | rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
+    // Change 6: the wider operand's width; a narrower signed operand is sign-extended first (as Python)
+    let nbits = max(lhs.nbits, rhs.nbits)
+    let val = (lhs.sval | rhs.sval) & ((1 << nbits) - 1)
+    let ocmplt = TwoCmplt(value: val, nbits: nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
@@ -715,8 +721,10 @@ public func | (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  * - Returns TwoCmplt: having nbits and exp the same as lhs
  */
 public func ^ (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    let val = lhs.value ^ rhs.value
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
+    // Change 6: the wider operand's width; a narrower signed operand is sign-extended first (as Python)
+    let nbits = max(lhs.nbits, rhs.nbits)
+    let val = (lhs.sval ^ rhs.sval) & ((1 << nbits) - 1)
+    let ocmplt = TwoCmplt(value: val, nbits: nbits, exp: lhs.exp, signed: lhs.signed || rhs.signed)
     return ocmplt
 }
 
