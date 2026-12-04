@@ -210,6 +210,22 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         return ocmplt
     }
 
+    /// Remainder with the sign of the divisor, a - b * floor(a / b) (designer, 2026-12-04; Python's
+    /// % on ints), so (a.floorDiv(b)) * b + a.floorMod(b) == a; the wider width, signed if either is.
+    /// % keeps the sign of the dividend and pairs with /. floorMod 0 is a precondition failure.
+    public func floorMod(_ rhs: TwoCmplt) -> TwoCmplt {
+        let a = sval, b = rhs.sval
+        precondition(b != 0, "TwoCmplt floorMod 0")
+        let n = Swift.max(nbits, rhs.nbits)
+        let r0 = a % b
+        let r = (r0 != 0 && ((r0 < 0) != (b < 0))) ? r0 + b : r0
+        return TwoCmplt(value: r & ((1 << n) - 1), nbits: n, exp: exp, signed: signed || rhs.signed)
+    }
+
+    public func floorMod(_ rhs: Int) -> TwoCmplt {
+        floorMod(TwoCmplt(value: rhs, nbits: nbits, signed: signed))
+    }
+
     /// floorDiv by an Int: the Int becomes a TwoCmplt of self's width and signedness (as /)
     public func floorDiv(_ rhs: Int) -> TwoCmplt {
         floorDiv(TwoCmplt(value: rhs, nbits: nbits, signed: signed))

@@ -802,3 +802,12 @@ public func floorDiv(_ lhs: TwoCmplt, _ rhs: TwoCmplt) -> TwoCmplt {
 public func floorDiv(_ lhs: TwoCmplt, _ rhs: Int) -> TwoCmplt {
     return lhs.floorDiv(rhs)
 }
+
+/// Floor remainder as a free function: floorMod(a, b) == a.floorMod(b) (sign of the divisor)
+public func floorMod(_ lhs: TwoCmplt, _ rhs: TwoCmplt) -> TwoCmplt {
+    return lhs.floorMod(rhs)
+}
+
+public func floorMod(_ lhs: TwoCmplt, _ rhs: Int) -> TwoCmplt {
+    return lhs.floorMod(rhs)
+}

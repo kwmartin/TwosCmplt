@@ -222,6 +222,13 @@ final class TwosCmpltPackageTests: XCTestCase {
             "-7 (4 bits) floorDiv 2 (8 bits) is 8 bits")
         flg(s8(-5).floorDiv(s8(0)), -128, true, false, "-5 floorDiv 0 saturates as /")
         flg(s8(-128).floorDiv(s8(-1)), -128, true, false, "-128 floorDiv -1 overflows")
+        chk(TwoCmplt(value: -7, nbits: 8).floorMod(s8(2)), 1, 8, true, "-7 floorMod 2 = 1 (% gives -1)")
+        chk(floorMod(TwoCmplt(value: 7, nbits: 8), s8(-2)), -1, 8, true, "floorMod(7, -2) = -1")
+        chk(TwoCmplt(value: 200, nbits: 8).floorMod(3), 2, 8, false, "unsigned 200 floorMod Int 3")
+        for (av, bv) in [(-7, 2), (7, -2), (-7, -2), (7, 2), (-128, 3)] {
+            let q = s8(av).floorDiv(s8(bv)), r = s8(av).floorMod(s8(bv))
+            XCTAssertEqual(q.toInt() * bv + r.toInt(), av, "(a floorDiv b) * b + floorMod(a, b) == a for \(av), \(bv)")
+        }
         chk(TwoCmplt.concatSegs(segs: [.two(TwoCmplt(value: 3, nbits: 4)), .int(5)]), 0b0011101, 7, false,
             "concat 4-bit 3, Int 5 (3 bits)")
         chk(TwoCmplt.concatSegs(segs: [.two(TwoCmplt(value: 1, nbits: 2)), .int(-1)]), 3, 3, true,
