@@ -121,44 +121,36 @@ public func < (lhs: TwoCmplt, rhs: Int) -> Bool {
  *
  * - Returns Bool: true if lhs < rhs, else false
 */
-public func + (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    // Perform two’s complement addition
-    var lval = lhs.toInt()
-    var rval = rhs.toInt()
-    var oprec, rbts, lbts: Int
-    if lhs.prec > rhs.prec {
-        oprec = lhs.prec
-        rval = rval << (lhs.prec - rhs.prec)
-        rbts = rhs.nbits + (lhs.prec - rhs.prec)
-        lbts = lhs.nbits
-    } else if lhs.prec < rhs.prec {
-        oprec = rhs.prec
-        lval = lval << (rhs.prec - lhs.prec)
-        lbts = lhs.nbits + (rhs.prec - lhs.prec)
-        rbts = rhs.nbits
-    } else {
-        lbts = lhs.nbits
-        rbts = rhs.nbits
-        oprec = lhs.prec
+/**
+ * Change 4 (designer, 2026-12-04): the one add/subtract behind + - += -= (TwoCmplt or Int rhs),
+ * the same rules as _addSub in /home/Dropbox/programming/Python/CarrySave/lib/TwosCmpltLib.py.
+ * Width: the wider operand's (after aligning prec); signed if either operand is (rule 2).
+ * Flags: ovflw = the exact result does not fit nbits with the result's signedness;
+ * crry = the carry out of bit nbits-1 of the nbits-bit add pa + pb (subtract: pa + ~pb + 1,
+ * so crry = 1 means no borrow), pa and pb being the operands' nbits-bit patterns.
+ * States.addMode == .saturate clamps an overflowing result to the nearest representable value.
+ */
+func addSub(_ lhs: TwoCmplt, _ rval: Int, rnbits: Int, rprec: Int, rsigned: Bool, sub: Bool) -> TwoCmplt {
+    let oprec = max(lhs.prec, rprec)
+    let a = lhs.sval << (oprec - lhs.prec)
+    let b = rval << (oprec - rprec)
+    let nbits = max(lhs.nbits + (oprec - lhs.prec), rnbits + (oprec - rprec))
+    let signed = lhs.signed || rsigned
+    let mask = (1 << nbits) - 1
+    let exact = sub ? a - b : a + b
+    let pa = a & mask, pb = b & mask
+    let raw = sub ? pa + ((~pb) & mask) + 1 : pa + pb
+    var ocmplt = TwoCmplt(value: exact & mask, nbits: nbits, prec: oprec, signed: signed)
+    ocmplt.crry = ((raw >> nbits) & 1) == 1
+    ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: nbits, signed: signed)
+    if ocmplt.ovflw && States.addMode == .saturate {
+        ocmplt.value = TwoCmplt.clamp(exact, nbits: nbits, signed: signed) & mask
     }
-    let nbits = (lbts < rbts) ? rbts : lbts
-    let val = lval + rval
-    let crry = (val&(1<<nbits)) != 0
-    let signed = (lhs.signed || rhs.signed) ? true : false
-    var oval: Int
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = (1<<nbits)-1
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
     return ocmplt
+}
+
+public func + (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
+    return addSub(lhs, rhs.sval, rnbits: rhs.nbits, rprec: rhs.prec, rsigned: rhs.signed, sub: false)
 }
 
 /**
@@ -175,28 +167,8 @@ public func + (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Returns: A new TwoCmplt struct having nbits and prec the same as that of lhs.
  */
 public func + (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
-    // Perform two’s complement addition
-    let lval = lhs.toInt()
-    let oprec: Int = lhs.prec // match lhs.prec in case it's not 0
-    let nbits = lhs.nbits
-    let rval = rhs << lhs.prec
-    let val = lval + rval
-    let crry = (val&(1<<nbits)) != 0
-    var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    return ocmplt
+    // The Int is an integer: scaled to lhs.prec; it counts as signed when negative
+    return addSub(lhs, rhs << lhs.prec, rnbits: lhs.nbits, rprec: lhs.prec, rsigned: rhs < 0, sub: false)
 }
 
 /**
@@ -243,7 +215,8 @@ public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
         prec = lhs.prec + rhs.prec
         val = lhs.sval * rhs.sval  // change 3: signed values, not bit patterns
     }
-    let ocmplt = TwoCmplt(value: val, nbits: nbits, prec: prec, signed: signed)
+    var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, prec: prec, signed: signed)
+    ocmplt.ovflw = !TwoCmplt.fits(val, nbits: nbits, signed: signed)  // change 4
     return ocmplt
 }
 
@@ -263,43 +236,7 @@ public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  *
  */
 public func += (lhs: inout TwoCmplt, rhs: TwoCmplt) {
-    // Perform two’s complement addition
-    var lval = lhs.toInt()
-    var rval = rhs.toInt()
-    var oprec, rbts, lbts: Int
-    if lhs.prec > rhs.prec {
-        oprec = lhs.prec
-        rval = rval << (lhs.prec - rhs.prec)
-        rbts = rhs.nbits + (lhs.prec - rhs.prec)
-        lbts = lhs.nbits
-    } else if lhs.prec < rhs.prec {
-        oprec = rhs.prec
-        lval = lval << (rhs.prec - lhs.prec)
-        lbts = lhs.nbits + (rhs.prec - lhs.prec)
-        rbts = rhs.nbits
-    } else {
-        lbts = lhs.nbits
-        rbts = rhs.nbits
-        oprec = lhs.prec
-    }
-    let nbits = (lbts < rbts) ? rbts : lbts
-    let val = lval + rval
-    let crry = (val&(1<<nbits)) != 0
-    var oval: Int = val&((1<<nbits)-1)
-    let signed = (lhs.signed || rhs.signed) ? true : false
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    lhs = ocmplt
+    lhs = lhs + rhs
 }
 
 /**
@@ -315,28 +252,7 @@ public func += (lhs: inout TwoCmplt, rhs: TwoCmplt) {
  *
  */
 public func += (lhs: inout TwoCmplt, rhs: Int) {
-    // Perform two’s complement addition
-    let lval = lhs.toInt()
-    let oprec: Int = lhs.prec // match lhs.prec in case it's not 0
-    let nbits = lhs.nbits
-    let rval = rhs << lhs.prec
-    let val = lval + rval
-    let crry = (val&(1<<nbits)) != 0
-    var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    lhs = ocmplt
+    lhs = lhs + rhs
 }
 
 /**
@@ -352,43 +268,7 @@ public func += (lhs: inout TwoCmplt, rhs: Int) {
  * - Returns: A new TwoCmplt output.
  */
 public func - (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    // Perform two’s complement subtraction
-    var lval = lhs.toInt()
-    var rval = rhs.toInt()
-    var oprec, rbts, lbts: Int
-    if lhs.prec > rhs.prec {
-        oprec = lhs.prec
-        rval = rval << (lhs.prec - rhs.prec)
-        rbts = rhs.nbits + (lhs.prec - rhs.prec)
-        lbts = lhs.nbits
-    } else if lhs.prec < rhs.prec {
-        oprec = rhs.prec
-        lval = lval << (rhs.prec - lhs.prec)
-        lbts = lhs.nbits + (rhs.prec - lhs.prec)
-        rbts = rhs.nbits
-    } else {
-        lbts = lhs.nbits
-        rbts = rhs.nbits
-        oprec = lhs.prec
-    }
-    let nbits = (lbts < rbts) ? rbts : lbts
-    let val = lval - rval
-    let crry = (val&(1<<nbits)) != 0
-    var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs.signed  // rule 2; unsigned - unsigned stays unsigned (wraps)
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    return ocmplt
+    return addSub(lhs, rhs.sval, rnbits: rhs.nbits, rprec: rhs.prec, rsigned: rhs.signed, sub: true)
 }
 
 /**
@@ -406,31 +286,7 @@ public func - (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Returns TwoCmplt: lhs - rhs
 */
 public func - (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
-    // Perform two’s complement addition with rhs being Int
-    let lval = lhs.toInt()
-    let rval = rhs << lhs.prec
-    var oprec, lbts: Int
-    lbts = lhs.nbits
-    oprec = lhs.prec
-
-    let nbits = lbts
-    let val = lval - rval
-    let crry = (val&(1<<nbits)) != 0
-    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
-    var oval: Int
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    return ocmplt
+    return addSub(lhs, rhs << lhs.prec, rnbits: lhs.nbits, rprec: lhs.prec, rsigned: rhs < 0, sub: true)
 }
 
 /**
@@ -445,42 +301,7 @@ public func - (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  *
  */
 public func -= (lhs: inout TwoCmplt, rhs: TwoCmplt) {
-    var lval = lhs.toInt()
-    var rval = rhs.toInt()
-    var oprec, rbts, lbts: Int
-    if lhs.prec > rhs.prec {
-        oprec = lhs.prec
-        rval = rval << (lhs.prec - rhs.prec)
-        rbts = rhs.nbits + (lhs.prec - rhs.prec)
-        lbts = lhs.nbits
-    } else if lhs.prec < rhs.prec {
-        oprec = rhs.prec
-        lval = lval << (rhs.prec - lhs.prec)
-        lbts = lhs.nbits + (rhs.prec - lhs.prec)
-        rbts = rhs.nbits
-    } else {
-        lbts = lhs.nbits
-        rbts = rhs.nbits
-        oprec = lhs.prec
-    }
-    let nbits = (lbts < rbts) ? rbts : lbts
-    let val = lval - rval
-    let crry = (val&(1<<nbits)) != 0
-    var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs.signed  // rule 2; unsigned - unsigned stays unsigned (wraps)
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    lhs = ocmplt
+    lhs = lhs - rhs
 }
 
 /**
@@ -496,28 +317,7 @@ public func -= (lhs: inout TwoCmplt, rhs: TwoCmplt) {
  *
  */
 public func -= (lhs: inout TwoCmplt, rhs: Int) {
-    // Perform two’s complement addition
-    let lval = lhs.toInt()
-    let oprec: Int = lhs.prec
-    let rval = rhs << lhs.prec
-    let nbits = lhs.nbits
-    let val = lval - rval
-    let crry = (val&(1<<nbits)) != 0
-    var oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
-    if crry && (States.addMode == .saturate) {
-        if signed {
-            oval = 1<<(nbits-1)
-        } else {
-            oval = 1<<((nbits-1)-1)
-        }
-    } else {
-        oval = val&((1<<nbits)-1)
-    }
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    ocmplt.crry = crry
-    ocmplt.ovflw = (oval < val) ? true : false
-    lhs = ocmplt
+    lhs = lhs - rhs
 }
 
 /**
@@ -526,8 +326,10 @@ public func -= (lhs: inout TwoCmplt, rhs: Int) {
  * - Returns: A new TwoCmplt struct.
  */
 public prefix func - (reg: TwoCmplt) -> TwoCmplt {
-    let val = -reg.value
-    let ocmplt = TwoCmplt(value: val, nbits: reg.nbits, prec: reg.prec, signed: true)
+    // Result signed; ovflw when -value does not fit (e.g. -(-128) in 8 bits) (change 4)
+    let exact = -reg.sval
+    var ocmplt = TwoCmplt(value: exact & ((1 << reg.nbits) - 1), nbits: reg.nbits, prec: reg.prec, signed: true)
+    ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: reg.nbits, signed: true)
     return ocmplt
 }
 
@@ -715,19 +517,13 @@ public func >= (lhs: TwoCmplt, rhs: Int) -> Bool {
  * - Returns new: TwoCmplt after shift
  */
 public func << (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
-    let mask = (1 << lhs.nbits) - 1
-    let masked = lhs.value & mask
-    let shifted = masked << shift
-    let shftMsk = ((1<<shift)-1)<<lhs.nbits
-    let overFlow = (lhs.signed && ((shftMsk & shifted) != shftMsk))
-        || (!lhs.signed && ((shftMsk & shifted) != 0))
-        ? true : false
-    let val = shifted & mask  // truncate to lhs.nbits
-    var ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, prec: lhs.prec,
+    // Change 4: never widens; ovflw when the exact result value * 2^shift does not fit lhs.nbits
+    let exact = lhs.sval << shift
+    var ocmplt = TwoCmplt(value: exact & ((1 << lhs.nbits) - 1), nbits: lhs.nbits, prec: lhs.prec,
         signed: lhs.signed)
-    if overFlow { ocmplt.ovflw = true }
+    ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: lhs.nbits, signed: lhs.signed)
     return ocmplt
-    }
+}
 
 /**
  * Overloads >> arithmetic shift right.
@@ -802,7 +598,8 @@ public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     }
     let oval: Int = val&((1<<nbits)-1)
     let signed = lhs.signed || rhs.signed  // rule 2
-    let ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
+    var ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
+    ocmplt.ovflw = !TwoCmplt.fits(val, nbits: nbits, signed: signed)  // change 4
     return ocmplt
 }
 

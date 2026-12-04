@@ -186,7 +186,8 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         var val = lhs.sval * rhs.sval // change 3: signed values, not bit patterns
         val = (States.roundMode == .round) ? val + (1<<(rshift - 1)) : val
         val = val >> rshift // This extends sign if negative
-        let ocmplt = TwoCmplt(value: val, nbits: nbits, prec: prec, signed: signed)
+        var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, prec: prec, signed: signed)
+        ocmplt.ovflw = !fits(val, nbits: nbits, signed: signed)  // change 4
         return ocmplt
     }
 
@@ -195,6 +196,21 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * the msb is 1 (Python's int(x)). Used by * and multN (change 3, 2026-12-04), where toInt()
      * would drop prec fraction bits.
      */
+    /// Change 4 (designer, 2026-12-04): true when the nbits-bit value is 0; computed, so never stale.
+    public var zero: Bool { (value & ((1 << nbits) - 1)) == 0 }
+
+    /// Change 4: whether the integer x can be held in nbits with the given signedness.
+    public static func fits(_ x: Int, nbits: Int, signed: Bool) -> Bool {
+        return signed ? (x >= -(1 << (nbits - 1)) && x < (1 << (nbits - 1))) : (x >= 0 && x < (1 << nbits))
+    }
+
+    /// The representable value nearest to x (for saturating arithmetic).
+    public static func clamp(_ x: Int, nbits: Int, signed: Bool) -> Int {
+        let lo = signed ? -(1 << (nbits - 1)) : 0
+        let hi = signed ? (1 << (nbits - 1)) - 1 : (1 << nbits) - 1
+        return Swift.min(Swift.max(x, lo), hi)
+    }
+
     public var sval: Int {
         let msb = 1 << (nbits - 1)
         return (signed && (value & msb) != 0) ? value - (msb << 1) : value

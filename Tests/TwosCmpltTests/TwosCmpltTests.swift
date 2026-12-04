@@ -93,4 +93,36 @@ final class TwosCmpltPackageTests: XCTestCase {
         let p = TwoCmplt(value: 0x48, nbits: 12, prec: 4, signed: true) * TwoCmplt(value: 0x80, nbits: 8, prec: 8)
         XCTAssertEqual(p.value, 0x24, "truncating 4.5 * 0.5")
     }
+
+    private func flg(_ r: TwoCmplt, _ v: Int, _ ov: Bool, _ cy: Bool, _ nm: String,
+                     file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(r.toInt(), v, "\(nm): value", file: file, line: line)
+        XCTAssertEqual(r.ovflw, ov, "\(nm): ovflw", file: file, line: line)
+        XCTAssertEqual(r.crry, cy, "\(nm): crry", file: file, line: line)
+    }
+
+    /// Change 4 (designer, 2026-12-04): ovflw = the exact result does not fit; crry = carry out of
+    /// the top bit (subtract: 1 = no borrow); zero computed; << never widens.
+    func testFlags() {
+        let s127 = TwoCmplt(value: 127, nbits: 8, signed: true), sm1 = TwoCmplt(value: -1, nbits: 8)
+        flg(s127 + 1, -128, true, false, "signed 127 + 1")
+        flg(sm1 + sm1, -2, false, true, "signed -1 + -1")
+        let u255 = TwoCmplt(value: 255, nbits: 8)
+        flg(u255 + 1, 0, true, true, "unsigned 255 + 1")
+        XCTAssertTrue((u255 + 1).zero && !u255.zero, "zero flag")
+        flg(TwoCmplt(value: 3, nbits: 8) - TwoCmplt(value: 5, nbits: 8), 254, true, false, "unsigned 3 - 5 (borrow)")
+        flg(TwoCmplt(value: 5, nbits: 8) - TwoCmplt(value: 3, nbits: 8), 2, false, true, "unsigned 5 - 3 (no borrow)")
+        let u200 = TwoCmplt(value: 200, nbits: 8), s1 = TwoCmplt(value: 1, nbits: 8, signed: true)
+        flg(u200 + s1, -55, true, false, "unsigned 200 + signed 1 (201 does not fit signed 8 bits)")
+        var xx = s127; xx += 1
+        flg(xx, -128, true, false, "signed 127 += 1")
+        let a = TwoCmplt(value: -11, nbits: 8)
+        flg(a << 2, -44, false, false, "-11 << 2")
+        flg(a << 4, 80, true, false, "-11 << 4 = -176 does not fit")
+        flg(a << 10, 0, true, false, "-11 << 10: never widens")
+        XCTAssertEqual((a << 10).nbits, 8, "<< keeps nbits")
+        flg(u200 << 1, 144, true, false, "unsigned 200 << 1 = 400 does not fit")
+        flg(-TwoCmplt(value: -128, nbits: 8), -128, true, false, "-(-128)")
+        flg(u200 * 3, 600, false, false, "unsigned 200 * 3 (full width fits)")
+    }
 }
