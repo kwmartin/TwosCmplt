@@ -746,8 +746,19 @@ public func getCircYmlStr(named fileName: String) throws -> String {
         .appendingPathComponent(fileName)
         .appendingPathExtension("yml")
 
-    return try String(contentsOf: url, encoding: .utf8)
+    if let s = circYmlCache[fileName] { return s }
+    // buses over 62 bits become chunk nodes (WideNodes.swift), assigns of output port groups are turned the
+    // right way round (PortGroups.swift), tri-state assign groups merged (TriState.swift); circuits needing none
+    // of these are returned unchanged
+    let raw = try String(contentsOf: url, encoding: .utf8)
+    let s = TriState.merge(PortGroups.fixOutputs(WideNodes.split(raw, module: fileName), module: fileName),
+                           module: fileName)
+    circYmlCache[fileName] = s
+    return s
 }
+
+/// getCircYmlStr's results (a file is read and rewritten once per run)
+nonisolated(unsafe) var circYmlCache: [String: String] = [:]
 
 public func GetCircDict(_ circModule: String) -> Circuit? {
     let ymlStr = try! getCircYmlStr(named: circModule)

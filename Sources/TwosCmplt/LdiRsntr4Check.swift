@@ -14,7 +14,7 @@ extension LdiRsntr4 {
     /// arch_vectors.spec(tb, s, vs) for a clocked bench with vs = nRun empty vectors: the init pins high at time 0
     /// (released at 1.1*PER), the fixed inputs held throughout, preamble period n (and run period n) at (n + 1.5)*PER.
     /// Returns the decoded spec and the preamble length P.
-    public static func benchSpec(_ cell: [String: Any], nRun: Int) -> (spec: SpecStruct, P: Int) {
+    public static func benchSpec(_ cell: [String: Any], nRun: Int, per: Int = benchPer) -> (spec: SpecStruct, P: Int) {
         let b = cell["bench"] as! [String: Any]
         let inputs = (cell["inputs"] as! [[String: Any]]).map { ($0["name"] as! String, $0["width"] as! Int) }
         let width = Dictionary(uniqueKeysWithValues: inputs)
@@ -40,7 +40,7 @@ extension LdiRsntr4 {
             let keep: (String) -> Bool = n <= P ? { data.contains($0) } : { data.contains($0) && !ini.contains($0) }
             ts.append(["tm": "\(Double(n) + 1.5)*PER", "vls": keys.filter(keep).map { [$0, val($0, v[$0] ?? 0)] }])
         }
-        let sp: [String: Any] = ["module": b["name"] as! String, "Constants": ["PER": benchPer],
+        let sp: [String: Any] = ["module": b["name"] as! String, "Constants": ["PER": per],
                                  "Clock": [["clkNm": "CLK", "per": "PER"]], "FinishTime": "\(P + nRun + 3)*PER",
                                  "ResetRelease": "1.1*PER", "TimeSpcs": ts, "generated": true]
         do {
@@ -82,7 +82,9 @@ extension LdiRsntr4 {
         let cell = loadYaml(simlib.appendingPathComponent("dsp/cmplx/ldi_rsntr4.yml"))
         let b = cell["bench"] as! [String: Any]
         let fx = b["fixed"] as! [String: Int]
-        let (spec, P) = benchSpec(cell, nRun: n)
+        // LDI_PER=ps: another clock period than benchPer (2500 ps), e.g. to check whether the logic settles
+        let per = Int(ProcessInfo.processInfo.environment["LDI_PER"] ?? "") ?? benchPer
+        let (spec, P) = benchSpec(cell, nRun: n, per: per)
         // The cell itself, as Python's Struct runs it (not the bench TST_LDI_RSNTR4: its recorders OUT_BUS24 use
         // Verilog `disable`, which CircDef cannot decode yet; they only write files, which the VM ignores anyway).
         let name = "LDI_RSNTR4"
@@ -91,7 +93,13 @@ extension LdiRsntr4 {
         Glbls.topCircuit = circ
         let xr = circ.nodeLU["XR"]!, xq = circ.nodeLU["XQ"]!
         var res: [(Int, Int)] = []
-        _ = simCircuit(circ, per: benchPer, finishTm: spec.finishTm, tmSpcs: tmSpcs(spec), onPeriod: { _ in
+        // LDI_TRACE=A,B,...: print these top-level nodes (hex) once per period, for debugging
+        let trace = (ProcessInfo.processInfo.environment["LDI_TRACE"] ?? "").split(separator: ",").map(String.init)
+        _ = simCircuit(circ, per: per, finishTm: spec.finishTm, tmSpcs: tmSpcs(spec), onPeriod: { p in
+            if !trace.isEmpty {
+                print("period \(p): " + trace.map { nm in
+                    circ.nodeLU[nm].map { "\(nm)=\(String(circ.nodes[$0].node.value, radix: 16))@\(circ.nodes[$0].updTm - p * per)" } ?? "\(nm)=?" }.joined(separator: " "))
+            }
             res.append((sx(circ.nodes[xr].node.value, 24), sx(circ.nodes[xq].node.value, 24)))
             Glbls.nodeChngs.removeAll(keepingCapacity: true)   // not needed here: keep memory flat
             Glbls.allChngs.removeAll(keepingCapacity: true)
@@ -105,6 +113,63 @@ extension LdiRsntr4 {
         print("first 4 ref \((0..<min(4, got.count)).map { "(\(r.XR[$0]), \(r.XQ[$0]))" }.joined(separator: ", "))")
         return bad.count
     }
+    /// The chunk values (WideNodes) of a 16-entry, 24-bit table as one 384-bit bus: entry j at bits 24j+23..24j
+    public static func tableChunks(_ e: [Int]) -> [Int] {
+        let W = WideNodes.chunkWidth(384)
+        return (0..<(384 / W)).map { q in
+            var v = 0
+            for b in 0..<W { let f = q * W + b; v |= ((e[f / 24] & M24) >> (f % 24) & 1) << b }
+            return v
+        }
+    }
+
+    /// Plan ~/.claude/plans/wide-nodes-swift-sim-2026-12-04.md step 4: the gate-level KM_CS_MULT4 alone, with
+    /// D = table(K) and n random SIG (seeded), against the model: sx(S + C, 28) == mult24(table(K), SIG, 4).
+    /// SIG i applied at (i hold + 1/2) periods of 2500 ps, S and C sampled at the end of period (i + 1) hold - 1
+    /// (half a period before the next SIG). Returns the differences.
+    public static func checkMult(K: Int, n: Int, seed: UInt64 = 1, hold: Int = 1) -> Int {
+        let name = "KM_CS_MULT4"
+        guard let circ = genCirc(name) else { preconditionFailure("cannot build \(name)") }
+        circ.name = name
+        Glbls.topCircuit = circ
+        let e = table(K)
+        var rng = SplitMix64(seed: seed)
+        let sigs = (0..<n).map { i in i == 0 ? 1 << 22 : Int(rng.next() & UInt64(M24)) }
+        let dv = tableChunks(e).enumerated().map { SignalValue(name: "D" + WideNodes.infix + "\($0.offset)", value: $0.element) }
+        var specs = [TimeSpec(tm: 0, vls: [SignalValue(name: "VDD", value: 1), SignalValue(name: "VSS", value: 0),
+                                           SignalValue(name: "SIG", value: sigs[0])] + dv)]
+        for i in 1..<n { specs.append(TimeSpec(tm: i * hold * benchPer + benchPer / 2, vls: [SignalValue(name: "SIG", value: sigs[i])])) }
+        let s = circ.nodeLU["S"]!, c = circ.nodeLU["C"]!
+        var got: [Int] = []
+        _ = simCircuit(circ, per: benchPer, finishTm: n * hold * benchPer, tmSpcs: specs, onPeriod: { p in
+            if (p + 1) % hold == 0 { got.append(sx(circ.nodes[s].node.value + circ.nodes[c].node.value, 28)) }
+            Glbls.nodeChngs.removeAll(keepingCapacity: true)
+            Glbls.allChngs.removeAll(keepingCapacity: true)
+        })
+        if let mux = findChild(circ, "COEFFMUX") {       // the multiplexer's view, after the last SIG
+            let sig = sigs[n - 1] & M24
+            print("last SIG \(String(sig, radix: 16)), COEFFMUX nodes: " + mux.nodes.filter { !$0.name.hasPrefix("__") || $0.name.hasSuffix("_1") }
+                .map { "\($0.name)=\(String($0.node.value, radix: 16))" }.joined(separator: " "))
+            print("expected V_i = D[nibble i] >> (16 - 4i), i = 0..4: " + (0..<5).map {
+                String((e[(sig >> (4 * $0)) & 15] & M24) >> (16 - 4 * $0), radix: 16) }.joined(separator: " ")
+                + ", V5 = D[SIG[22:20]]: " + String(e[(sig >> 20) & 7] & M24, radix: 16))
+        }
+        if let mx = findChild(circ, ProcessInfo.processInfo.environment["LDI_CHILD"] ?? "MX0_0") {
+            print("child kind \(mx.kind) nodes: " + mx.nodes.map { "\($0.name)=\(String($0.node.value, radix: 16))" }.joined(separator: " "))
+            print("child oPrts: " + mx.oPrts.map { "\($0.port)->\($0.node) bit \($0.extlBitIndex.map(String.init) ?? "-")" }.joined(separator: ", "))
+        }
+        var bad = 0
+        for i in 0..<min(n, got.count) {
+            let ref = mult24(e, sigs[i], 4)
+            if got[i] != ref {
+                bad += 1
+                if bad <= 8 { print("SIG \(String(sigs[i], radix: 16)): S+C \(got[i]) model \(ref) diff \(got[i] - ref) (\(String(got[i] - ref, radix: 16)))") }
+            }
+        }
+        print("\(name) K \(K): \(got.count) of \(n) SIG, differences \(bad)")
+        return bad
+    }
+
     /// Step 3 of the plan: v2g against the dump of Python's v2g (a scratch run of the plan's dump script: per case and
     /// sweep point a file of XR XQ for all n + skip periods, and meta.yaml with K4, C, wraps and measure()). Compares
     /// K4, C, every sample and the wraps, and prints Swift's measure() beside Python's. Returns the differences.
@@ -158,3 +223,12 @@ extension LdiRsntr4 {
     }
 }
 
+
+/// The sub-circuit instance `name` anywhere below `circ` (depth first), for debugging
+func findChild(_ circ: Circuit, _ name: String) -> Circuit? {
+    for c in circ.vCircs + circ.cCircs {
+        if c.name == name { return c }
+        if let f = findChild(c, name) { return f }
+    }
+    return nil
+}

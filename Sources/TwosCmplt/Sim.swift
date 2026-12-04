@@ -1421,6 +1421,12 @@ public func run(ctx: inout Context) {
             for arg in args {
                 guard case let .twoCmplt(vl) = arg
                 else { preconditionFailure("Arg: \(arg) in concat not SmallNod")}
+                // TwoCmplt holds at most 62 bits (its mask is (1 << nbits) - 1 in an Int)
+                guard result.nbits + vl.node.nbits <= 62 else {
+                    let parts = args.map { a -> String in
+                        if case let .twoCmplt(s) = a { return "\(s.name)(\(s.node.nbits))" }; return "\(a)" }
+                    fatalError("concat wider than 62 bits in \(ctx.circDef.module): \(parts.joined(separator: ", "))")
+                }
                 result = result.joinBts(reg: vl.node)
                 if vl.updTm > tm { tm = vl.updTm} 
             }
@@ -1631,6 +1637,38 @@ public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSp
     PortDeps.launching = false
     circ.eval(async: true, tm: updTm)
 
+    // SIM_PASSCHECK (debug, plan phase 1 of the one-pass evaluation, 2026-12-04): at the end of every half
+    // window, 1 = run the combinational pass once more, 2 = run a register pass and a combinational pass once
+    // more, 3 = repeat the combinational pass until nothing changes, 4 = repeat both until nothing changes; count the node changes they make (0 if one pass had settled everything). Changes the run
+    // (it settles further); a summary is printed at the end.
+    let passCheck = Int(ProcessInfo.processInfo.environment["SIM_PASSCHECK"] ?? "") ?? 0
+    var pcWindows = 0, pcBadWindows = 0, pcChanges = 0, pcMaxPasses = 0
+    var pcNodes: [String: Int] = [:]
+    func passCheckWindow() {
+        guard passCheck > 0 else { return }
+        let n0 = Glbls.allChngs.count, c0 = Glbls.chngCount
+        if passCheck >= 3 {                 // 3, 4: repeat until nothing changes (at most 200 passes)
+            var k = 0
+            repeat {
+                let c = Glbls.chngCount
+                if passCheck == 4 { circ.eval(async: false, tm: updTm) }
+                circ.eval(async: true, tm: updTm)
+                k += 1
+                if Glbls.chngCount == c { break }
+            } while k < 200
+            pcMaxPasses = max(pcMaxPasses, k)
+        } else {
+            if passCheck == 2 { circ.eval(async: false, tm: updTm) }
+            circ.eval(async: true, tm: updTm)
+        }
+        let d = Glbls.chngCount - c0
+        pcWindows += 1
+        if d > 0 {
+            pcBadWindows += 1; pcChanges += d
+            if Glbls.allChngs.count > n0 { for c in Glbls.allChngs[n0...] { pcNodes[c.0, default: 0] += 1 } }
+        }
+    }
+
     while tm <= finishTm {
         // inputSpcs = tmSpcs.filter { $0.tm >= tm && $0.tm <= tm2  && $0.vl.0 != "CLK"}
         inputSpcs = tmSpcs.filter { $0.tm > tm && $0.tm <= tm2}
@@ -1645,6 +1683,7 @@ public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSp
         setInputs(circ, tmSpcs: inputSpcs)
         circ.eval(async: true, tm: updTm)
         circ.eval(async: false, tm: updTm)
+        passCheckWindow()
         tm += per/2
         tm2 += per/2
         // inputSpcs = tmSpcs.filter { $0.tm > tm && $0.tm <= tm2 && $0.vl.0 == "CLK"}
@@ -1660,9 +1699,16 @@ public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSp
         setInputs(circ, tmSpcs: inputSpcs)
         circ.eval(async: false, tm: updTm)
         circ.eval(async: true, tm: updTm)  // for async after regs to outputs
+        passCheckWindow()
         tm += per/2
         tm2 += per/2
         onPeriod?(tm / per - 1)
+    }
+    if passCheck > 0 {
+        print("SIM_PASSCHECK=\(passCheck): \(pcBadWindows) of \(pcWindows) half windows changed in the extra pass, \(pcChanges) node changes, most passes in a window \(pcMaxPasses) (modes 3, 4)")
+        for (nm, k) in pcNodes.sorted(by: { $0.value > $1.value || ($0.value == $1.value && $0.key < $1.key) }).prefix(25) {
+            print("    \(k)  \(nm)")
+        }
     }
     if Glbls.saveChngs == true {
         saveNodeChngs()
