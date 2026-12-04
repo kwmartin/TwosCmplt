@@ -237,11 +237,11 @@ public func * (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
         shift = rhs.nbits
         nbits = lhs.nbits
         prec = lhs.prec
-        val = (lhs.value * rhs.value) >> shift
+        val = (lhs.sval * rhs.sval) >> shift  // change 3: signed values, not bit patterns
     } else {
         nbits = lhs.nbits + rhs.nbits
         prec = lhs.prec + rhs.prec
-        val = lhs.value * rhs.value
+        val = lhs.sval * rhs.sval  // change 3: signed values, not bit patterns
     }
     let ocmplt = TwoCmplt(value: val, nbits: nbits, prec: prec, signed: signed)
     return ocmplt
@@ -767,17 +767,10 @@ public func >> (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
  */
 
 public func * (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
-    // Perform two’s complement addition
-    let lval = lhs.toInt()
-    let rval = rhs
-    let rbitcnt = rhs.bitWidth - rhs.leadingZeroBitCount
-    let nbits = lhs.nbits + rbitcnt
-    let oprec = lhs.prec
-    let val = lval * rval
-    let oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs < 0  // rule 2: a negative Int counts as signed
-    let ocmplt = TwoCmplt(value: oval, nbits: nbits, prec: oprec, signed: signed)
-    return ocmplt
+    // Change 3 (2026-12-04), as the Python library: the Int becomes a TwoCmplt of lhs's width and
+    // signedness (a negative Int is signed), then the TwoCmplt product applies. The old width,
+    // lhs.nbits + rhs's bit count, was lhs.nbits + 64 for a negative Int and overflowed 1 << nbits.
+    return lhs * TwoCmplt(value: rhs, nbits: lhs.nbits, signed: lhs.signed)
 }
 
 /**

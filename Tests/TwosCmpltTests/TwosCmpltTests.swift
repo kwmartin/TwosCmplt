@@ -65,5 +65,32 @@ final class TwosCmpltPackageTests: XCTestCase {
         XCTAssertTrue(u200.joinBts(reg: s1).signed, "unsigned joinBts signed")
         let cs = TwoCmplt.csAdd(csin: [u200, s1, TwoCmplt(value: 0, nbits: 8)])
         XCTAssertTrue(cs.sum.signed && cs.crry.signed, "csAdd with a signed input")
+        let u3 = TwoCmplt(value: 3, nbits: 4)
+        XCTAssertTrue(TwoCmplt.concatSegs(segs: [.two(u3), .two(s1)]).signed, "concatSegs unsigned, signed")
+        XCTAssertFalse(TwoCmplt.concatSegs(segs: [.two(u3), .two(u3)]).signed, "concatSegs unsigned, unsigned")
+    }
+
+    /// Change 3 (designer, 2026-12-04): multiply uses the signed values int(a)*int(b),
+    /// signed if either operand is.
+    func testMultiplySignedValues() {
+        let m1 = TwoCmplt(value: -1, nbits: 4, signed: true)
+        chk(m1 * m1, 1, 8, true, "-1 * -1 (4 bits)")
+        let u200 = TwoCmplt(value: 200, nbits: 8)
+        chk(u200 * TwoCmplt(value: -1, nbits: 8), -200, 16, true, "unsigned 200 * signed -1")
+        chk(u200 * TwoCmplt(value: 3, nbits: 8), 600, 16, false, "unsigned 200 * unsigned 3")
+        chk(u200 * -1, -200, 16, true, "unsigned 200 * Int -1")
+        chk(u200 * 3, 600, 16, false, "unsigned 200 * Int 3")
+        chk(TwoCmplt(value: -11, nbits: 8) * TwoCmplt(value: 16, nbits: 6, signed: true), -176, 14, true,
+            "-11 * 16 (6 bits)")
+        let s3 = TwoCmplt(value: -3, nbits: 8), s5 = TwoCmplt(value: -5, nbits: 8)
+        chk(TwoCmplt.multN(lhs: s3, rhs: s5, rshift: 1), 8, 8, true, "multN(-3, -5, rshift 1), rounded: (15 + 1) >> 1")
+        States.multiplyMode = .truncate
+        defer { States.multiplyMode = .full }
+        chk(TwoCmplt(value: -64, nbits: 8) * TwoCmplt(value: 64, nbits: 8, signed: true), -16, 8, true,
+            "truncating -64 * 64: (-4096) >> 8")
+        // Fixed-point example of Sources/TwosCmpltTestingRunner/main.swift: 4.5 (0x48, prec 4) * 0.5
+        // (0x80, prec 8) = 2.25 = 0x24 with prec 4. Multiply must not drop the prec fraction bits.
+        let p = TwoCmplt(value: 0x48, nbits: 12, prec: 4, signed: true) * TwoCmplt(value: 0x80, nbits: 8, prec: 8)
+        XCTAssertEqual(p.value, 0x24, "truncating 4.5 * 0.5")
     }
 }

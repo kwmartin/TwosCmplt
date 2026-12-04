@@ -183,11 +183,21 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let prec = lhs.prec
         let rshift = rshift
         let signed = lhs.signed || rhs.signed  // rule 2
-        var val = lhs.toInt() * rhs.value // This preserves sign
+        var val = lhs.sval * rhs.sval // change 3: signed values, not bit patterns
         val = (States.roundMode == .round) ? val + (1<<(rshift - 1)) : val
         val = val >> rshift // This extends sign if negative
         let ocmplt = TwoCmplt(value: val, nbits: nbits, prec: prec, signed: signed)
         return ocmplt
+    }
+
+    /**
+     * The integer the bit pattern stands for, ignoring prec: value, minus 2^nbits when signed and
+     * the msb is 1 (Python's int(x)). Used by * and multN (change 3, 2026-12-04), where toInt()
+     * would drop prec fraction bits.
+     */
+    public var sval: Int {
+        let msb = 1 << (nbits - 1)
+        return (signed && (value & msb) != 0) ? value - (msb << 1) : value
     }
 
     /**
@@ -369,23 +379,26 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      */
     public static func concatSegs(segs: [MixedValue]) -> TwoCmplt {
         /*
-        Note: when concatanating segments, the result is alway unsigned with prec = 0.
-        This can be modified seperately if required.
+        Note: the result is signed if any segment is (rule 2, designer 2026-12-04; a negative
+        Int segment counts as signed), with prec = 0. Was: always unsigned.
         Segments are concatanated in the order they appear in the array.
         */
         var ocmplt: TwoCmplt = TwoCmplt(value: 0, nbits:0)
+        var anySigned = false
         for seg in segs {
             switch seg {
             case .int(let intNmb):
+                anySigned = anySigned || intNmb < 0
                 let segn = intNmb.bitWidth - intNmb.leadingZeroBitCount
                 ocmplt.value = (ocmplt.value << segn) | intNmb&((1<<segn) - 1)
                 ocmplt.nbits = ocmplt.nbits + segn
             case .two(let twoVal):
+                anySigned = anySigned || twoVal.signed
                 ocmplt.value = (ocmplt.value << twoVal.nbits) | twoVal.value
                 ocmplt.nbits = ocmplt.nbits + twoVal.nbits
             }
         }
-        ocmplt.signed = false
+        ocmplt.signed = anySigned
         ocmplt.prec = 0
         return ocmplt
     }
