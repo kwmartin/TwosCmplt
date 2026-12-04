@@ -191,6 +191,32 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         return (signed && (value & msb) != 0) ? value - (msb << 1) : value
     }
 
+    // Reductions (as the prefix operators &&, |, ^ in TwosCmplt): 1 or 0
+    public func andR() -> Int { (value & ((1 << nbits) - 1)) == (1 << nbits) - 1 ? 1 : 0 }
+    public func orR() -> Int { (value & ((1 << nbits) - 1)) != 0 ? 1 : 0 }
+    public func xorR() -> Int { (value & ((1 << nbits) - 1)).nonzeroBitCount & 1 }
+
+    // Python-named methods (2026-12-04), same behaviour as in
+    // /home/Dropbox/programming/Python/CarrySave/lib/TwosCmpltLib.py
+    public func sgnd() -> TwoCmplt { TwoCmplt(value: value, nbits: nbits, exp: exp, signed: true) }
+    public func unsgnd() -> TwoCmplt { TwoCmplt(value: value, nbits: nbits, exp: exp, signed: false) }
+    /// Bits n1..n2 as an (n1-n2+1)-bit value, unsigned unless signed is true
+    public func slctBts(_ n1: Int, _ n2: Int, signed: Bool = false) -> TwoCmplt {
+        precondition(n1 >= n2, "first arg \(n1) must be >= second arg \(n2)")
+        let sz = n1 - n2 + 1
+        return TwoCmplt(value: (value >> n2) & ((1 << sz) - 1), nbits: sz, signed: signed)
+    }
+    /// The same value in n bits (sign-extended, or wrapped when narrower); a new TwoCmplt
+    public func resize(_ n: Int) -> TwoCmplt {
+        TwoCmplt(value: sval & ((1 << n) - 1), nbits: n, exp: exp, signed: signed)
+    }
+    /// The low n bits, same signedness
+    public func trunc(_ n: Int) -> TwoCmplt {
+        TwoCmplt(value: value & ((1 << n) - 1), nbits: n, exp: exp, signed: signed)
+    }
+    /// The bit pattern padded to nbits (as bin())
+    public func bts() -> String { bin() }
+
     /**
      * Converts the TwoCmplt to it's Int equivalent.
      * If the TwoCmplt is signed with it's msb a 1, it returns a negative Int
@@ -212,9 +238,8 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * - Returns: the TwoCmplt value as an Double with exp bits forming fractional part
      */
     public func toDbl() -> Double {
-        let x = self.value
-        let n = self.nbits
-        let val1 = Double((x&((1<<(n-1))-1)) - (x&(1<<(n-1))))
+        // 2026-12-04: sval, so an unsigned value is not read as signed (8-bit unsigned 200 gave -56)
+        let val1 = Double(self.sval)
         let val2 = val1/pow(2.0, Double(self.exp))
         return val2
     }
@@ -259,8 +284,8 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
     public mutating func setBit(_ val: Int, n1: Int) -> TwoCmplt {
         let msk = 1
         let bt = val&msk
-        let newVal = self.toInt()&(~(msk<<n1)) | (bt<<n1)
-        self.value = newVal
+        // 2026-12-04: on the bit pattern, masked (toInt() could store a negative value)
+        self.value = ((self.value & ~(msk<<n1)) | (bt<<n1)) & ((1 << self.nbits) - 1)
         return self
     }
 
@@ -278,8 +303,8 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let sz = n1 - n2 + 1
         let msk = msk_(sz)
         let bts = val&msk
-        let newVal = self.toInt()&(~(msk<<n2)) | (bts<<n2)
-        self.value = newVal
+        // 2026-12-04: on the bit pattern, masked (toInt() could store a negative value)
+        self.value = ((self.value & ~(msk<<n2)) | (bts<<n2)) & ((1 << self.nbits) - 1)
         return self
     }
 
@@ -400,9 +425,11 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
      * - Returns:  TwoCmplt were value is always positive
      */
     public func abs() -> TwoCmplt {
-        var val: Int = self.toInt()
-        val = val < 0 ? -val : val
-        let ocmplt: TwoCmplt = TwoCmplt(value: val, nbits: self.nbits)
+        // 2026-12-04, as abs(_:) and Python: keeps nbits, exp and signedness (was: unsigned, exp 0);
+        // ovflw when |value| does not fit (abs(-128) in 8 bits)
+        let val = Swift.abs(self.sval)
+        var ocmplt = TwoCmplt(value: val & ((1 << nbits) - 1), nbits: nbits, exp: exp, signed: signed)
+        ocmplt.ovflw = !TwoCmplt.fits(val, nbits: nbits, signed: signed)
         return ocmplt
     }
 

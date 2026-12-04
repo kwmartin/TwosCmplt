@@ -135,7 +135,11 @@ func addSub(_ lhs: TwoCmplt, _ rval: Int, rnbits: Int, rexp: Int, rsigned: Bool,
     let a = lhs.sval << (oexp - lhs.exp)
     let b = rval << (oexp - rexp)
     let nbits = max(lhs.nbits + (oexp - lhs.exp), rnbits + (oexp - rexp))
-    let signed = lhs.signed || rsigned
+    return addSubVals(a, b, nbits: nbits, exp: oexp, signed: lhs.signed || rsigned, sub: sub)
+}
+
+/// The add/subtract on aligned values a, b (a - b when sub), with addSub's flags and saturation.
+func addSubVals(_ a: Int, _ b: Int, nbits: Int, exp oexp: Int, signed: Bool, sub: Bool) -> TwoCmplt {
     let mask = (1 << nbits) - 1
     let exact = sub ? a - b : a + b
     let pa = a & mask, pb = b & mask
@@ -353,22 +357,31 @@ public func abs(_ reg: TwoCmplt) -> TwoCmplt {
  * - Returns: false if both have the same value, else true
  */
 public func != (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
-    /*
-    First align to equivalent precision, then check comparison
-    */
-    let lval, rval: Int
-    if lhs.exp > rhs.exp {
-        rval = rhs.toInt() << (lhs.exp - rhs.exp)
-        lval = lhs.toInt()
-    } else if lhs.exp < rhs.exp {
-        rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.exp - lhs.exp)
-    } else {
-        rval = rhs.toInt()
-        lval = lhs.toInt()
-    }
-    let rtrn = lval != rval ? true : false
-    return rtrn
+    // 2026-12-04: exactly not == (it ignored nbits, which == compares)
+    return !(lhs == rhs)
+}
+
+/// == with an Int compares the value only (as Python), like < with an Int
+public func == (lhs: TwoCmplt, rhs: Int) -> Bool {
+    return lhs.toInt() == rhs
+}
+
+public func != (lhs: TwoCmplt, rhs: Int) -> Bool {
+    return !(lhs == rhs)
+}
+
+/// Int on the left (as Python): + and * commute; Int - TwoCmplt has rhs's width
+public func + (lhs: Int, rhs: TwoCmplt) -> TwoCmplt {
+    return rhs + lhs
+}
+
+public func * (lhs: Int, rhs: TwoCmplt) -> TwoCmplt {
+    return rhs * lhs
+}
+
+public func - (lhs: Int, rhs: TwoCmplt) -> TwoCmplt {
+    return addSubVals(lhs << rhs.exp, rhs.sval, nbits: rhs.nbits, exp: rhs.exp,
+                      signed: rhs.signed || lhs < 0, sub: true)
 }
 
 /**
@@ -520,10 +533,12 @@ public func >= (lhs: TwoCmplt, rhs: Int) -> Bool {
  */
 public func << (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
     // Change 4: never widens; ovflw when the exact result value * 2^shift does not fit lhs.nbits
-    let exact = lhs.sval << shift
+    // A shift of nbits or more leaves 0 and overflows unless the value is 0 (sval << 64 would be 0)
+    let big = shift >= lhs.nbits
+    let exact = big ? 0 : lhs.sval << shift
     var ocmplt = TwoCmplt(value: exact & ((1 << lhs.nbits) - 1), nbits: lhs.nbits, exp: lhs.exp,
         signed: lhs.signed)
-    ocmplt.ovflw = !TwoCmplt.fits(exact, nbits: lhs.nbits, signed: lhs.signed)
+    ocmplt.ovflw = big ? lhs.sval != 0 : !TwoCmplt.fits(exact, nbits: lhs.nbits, signed: lhs.signed)
     return ocmplt
 }
 
@@ -535,24 +550,11 @@ public func << (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
  * - Returns new: TwoCmplt after shift
  */
 public func >> (lhs: TwoCmplt, shift: Int) -> TwoCmplt {
-    // Perform right shift with sign extensio if signed and MSB==1
-    let mask = (1 << lhs.nbits) - 1
-    let signBit = 1 << (lhs.nbits - 1)
-    let masked = lhs.value & mask
-    let shifted = masked >> shift
-    let val: Int
-    if lhs.signed && ((masked & signBit) != 0) {
-        // Sign bit was set, so fill the upper 'shift' bits with ones
-        let fill = ((1 << shift) - 1) << (lhs.nbits - shift)
-        val = (shifted | fill) & mask
-    } else {
-        // Sign bit not set, upper bits remain zeros
-        val = shifted
-    }
-    let ocmplt = TwoCmplt(value: val, nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed)
-    return ocmplt
+    // Arithmetic shift of the signed value (an unsigned value fills with 0s), as Python.
+    // 2026-12-04: on sval; a shift of 63 or more gives 0 or -1 (was: wrong fill for shift > nbits)
+    let val = lhs.sval >> Swift.min(shift, 63)
+    return TwoCmplt(value: val & ((1 << lhs.nbits) - 1), nbits: lhs.nbits, exp: lhs.exp, signed: lhs.signed)
 }
-
 /**
  * Overload * function to multiply lhs by rhs when the rhs is an Int.
  * The nbits of the returned product will be the same as lhs.nbits.
@@ -583,28 +585,32 @@ public func * (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
  */
 
 public func / (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
-    // Perform two’s complement addition
+    // Integer quotient truncated toward zero; the wider width; signed if either is.
+    // Divide by 0 saturates (signed: the largest value if lhs > 0, else the most negative;
+    // unsigned: all ones) and sets ovflw. Same as Python __truediv__ (2026-12-04).
     let lval = lhs.sval
     let rval = rhs.sval
     let nbits = max(lhs.nbits, rhs.nbits)  // change 6
-    let oexp = lhs.exp
+    let signed = lhs.signed || rhs.signed  // rule 2
     let val: Int
     if rval == 0 {
-        if lhs.signed {
-            val = lhs > 0 ? (1<<(nbits - 1)) - 1 : -(1<<(nbits - 1))
-        } else {
-            val = (1<<nbits) - 1
-        }
+        val = signed ? (lval > 0 ? (1<<(nbits - 1)) - 1 : -(1<<(nbits - 1))) : (1<<nbits) - 1
     } else {
         val = lval / rval
     }
-    let oval: Int = val&((1<<nbits)-1)
-    let signed = lhs.signed || rhs.signed  // rule 2
-    var ocmplt = TwoCmplt(value: oval, nbits: nbits, exp: oexp, signed: signed)
-    ocmplt.ovflw = !TwoCmplt.fits(val, nbits: nbits, signed: signed)  // change 4
+    var ocmplt = TwoCmplt(value: val & ((1<<nbits)-1), nbits: nbits, exp: lhs.exp, signed: signed)
+    ocmplt.ovflw = rval == 0 || !TwoCmplt.fits(val, nbits: nbits, signed: signed)  // change 4
     return ocmplt
 }
 
+/// / and % with an Int: the Int becomes a TwoCmplt of lhs's width and signedness (as * and Python)
+public func / (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
+    return lhs / TwoCmplt(value: rhs, nbits: lhs.nbits, signed: lhs.signed)
+}
+
+public func % (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
+    return lhs % TwoCmplt(value: rhs, nbits: lhs.nbits, signed: lhs.signed)
+}
 /**
  * Overload & function to module divide lhs by rhs when the rhs is an Int.
  * The nbits of the returned product will be the same as lhs.nbits.
@@ -622,8 +628,9 @@ public func % (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
     let rval = rhs.sval
     let nbits = max(lhs.nbits, rhs.nbits)  // change 6
     let oexp = lhs.exp
+    precondition(rval != 0, "TwoCmplt % 0")  // as Python's ZeroDivisionError
     let val: Int
-    val = lval % rval
+    val = lval % rval  // sign of lhs, as Python __mod__
     let oval: Int = val&((1<<nbits)-1)
     let signed = lhs.signed || rhs.signed  // rule 2
     let ocmplt = TwoCmplt(value: oval, nbits: nbits, exp: oexp, signed: signed)

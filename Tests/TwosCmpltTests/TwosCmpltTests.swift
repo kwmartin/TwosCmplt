@@ -149,4 +149,63 @@ final class TwosCmpltPackageTests: XCTestCase {
         chk(TwoCmplt(value: -64, nbits: 8) * TwoCmplt(value: 64, nbits: 12, signed: true), -4096, 20, true,
             "full 8-bit * 12-bit is 20 bits")
     }
+
+    /// Parity with Python (2026-12-04): /, %, saturating add, reductions, comparisons, Python-named
+    /// methods. Same cases as test() in /home/Dropbox/programming/Python/CarrySave/lib/TwosCmpltLib.py.
+    func testParity() {
+        func s8(_ v: Int) -> TwoCmplt { TwoCmplt(value: v, nbits: 8, signed: true) }
+        let u200 = TwoCmplt(value: 200, nbits: 8)
+        chk(TwoCmplt(value: -7, nbits: 8) / s8(2), -3, 8, true, "-7 / 2 truncates toward 0")
+        chk(TwoCmplt(value: -7, nbits: 8) % s8(2), -1, 8, true, "-7 % 2 has the sign of -7")
+        chk(TwoCmplt(value: 7, nbits: 8) % s8(-2), 1, 8, true, "7 % -2")
+        flg(u200 / TwoCmplt(value: 0, nbits: 8), 255, true, false, "unsigned 200 / 0 saturates to all ones")
+        flg(s8(-5) / s8(0), -128, true, false, "-5 / 0 saturates to the most negative")
+        flg(s8(5) / s8(0), 127, true, false, "5 / 0 saturates to the largest")
+        flg(s8(-128) / s8(-1), -128, true, false, "-128 / -1 overflows")
+        chk(u200 / 3, 66, 8, false, "unsigned 200 / Int 3")
+        States.addMode = .saturate
+        defer { States.addMode = .overflow }
+        flg(s8(127) + 1, 127, true, false, "saturating 127 + 1")
+        flg(s8(-128) - 1, -128, true, true, "saturating -128 - 1")
+        flg(TwoCmplt(value: 255, nbits: 8) + 1, 255, true, true, "saturating unsigned 255 + 1")
+        flg(TwoCmplt(value: 3, nbits: 8) - TwoCmplt(value: 5, nbits: 8), 0, true, false, "saturating unsigned 3 - 5")
+        States.addMode = .overflow
+        XCTAssertEqual([TwoCmplt(value: 0xFF, nbits: 8).andR(), TwoCmplt(value: 0xFE, nbits: 8).andR(),
+                        TwoCmplt(value: 0, nbits: 8).orR(), TwoCmplt(value: 0b1011, nbits: 4).xorR()], [1, 0, 0, 1],
+                       "reductions")
+        XCTAssertEqual(&&TwoCmplt(value: 0xFF, nbits: 8), 1, "prefix && equals andR()")
+        var x = TwoCmplt(value: -11, nbits: 8)
+        XCTAssertEqual(x.selBit(n: 0), 1)
+        XCTAssertEqual(x.selBits(n1: 7, n2: 4).value, 15)
+        chk(x.setBit(0, n1: 0), -12, 8, true, "setBit(0, 0) of -11")
+        chk(x.setBits(0b11, n1: 3, n2: 2), -4, 8, true, "setBits(3, 3, 2) of -12")
+        var y = TwoCmplt(value: 0, nbits: 8)
+        chk(y.set(300), 44, 8, false, "set(300) wraps to 8 bits")
+        var z = TwoCmplt(value: -11, nbits: 8)
+        chk(z.setNbits(12), -11, 12, true, "setNbits(12) sign-extends")
+        chk(TwoCmplt(value: -11, nbits: 8).setNbits(nbits: 4), 5, 4, true, "setNbits(nbits: 4) keeps the low 4 bits")
+        XCTAssertEqual(u200.toDbl(), 200.0, "toDbl unsigned")
+        XCTAssertEqual(TwoCmplt(value: -11, nbits: 8).toDbl(), -11.0, "toDbl signed")
+        XCTAssertEqual(TwoCmplt(value: -11, nbits: 8).hex(), "f5")
+        XCTAssertEqual(TwoCmplt(value: -11, nbits: 8).bin(), "11110101")
+        XCTAssertTrue(TwoCmplt(value: 5, nbits: 8) != TwoCmplt(value: 5, nbits: 12), "== needs equal widths")
+        XCTAssertTrue(TwoCmplt(value: 5, nbits: 8) == s8(5) && TwoCmplt(value: 5, nbits: 8) == 5, "== value")
+        XCTAssertTrue(TwoCmplt(value: 255, nbits: 8) != -1 && TwoCmplt(value: 255, nbits: 8) != s8(-1),
+                      "unsigned 255 is not -1")
+        XCTAssertTrue(u200 < 300 && u200 > -1 && s8(-1) < u200, "comparison with an Int")
+        chk(3 - u200, 59, 8, false, "Int 3 - unsigned 200 wraps")
+        chk(10 + u200, 210, 8, false, "Int 10 + unsigned 200")
+        chk(2 * u200, 400, 16, false, "Int 2 * unsigned 200")
+        flg(s8(-128).abs(), -128, true, false, "abs() method, same")
+        chk(u200.sgnd(), -56, 8, true, "sgnd")
+        chk(s8(-11).unsgnd(), 245, 8, false, "unsgnd")
+        chk(s8(-11).resize(12), -11, 12, true, "resize(12)")
+        chk(s8(-11).trunc(4), 5, 4, true, "trunc(4)")
+        flg(TwoCmplt(value: 1, nbits: 8) << 70, 0, true, false, "1 << 70 overflows")
+        chk(s8(-11) >> 70, -1, 8, true, "-11 >> 70")
+        let q = [1, 2, 3, 4].map { TwoCmplt(value: $0, nbits: 8) }
+        XCTAssertEqual(TwoCmplt.csAddN(csin: q).toInt(), 10, "csAddN")
+        XCTAssertEqual(TwoCmplt.csAdd2Subt1(csin: [q[3], q[1], q[0]]).toInt(), 5, "csAdd2Subt1")
+        XCTAssertEqual(TwoCmplt.csAdd3Subt1(csin: q).toInt(), 2, "csAdd3Subt1")
+    }
 }

@@ -269,7 +269,9 @@ extension TwoCmplt {
             let val = self.toInt()
             xout = TwoCmplt(val, nbits: nbits, exp: self.exp, signed: self.signed)
         } else {
-            xout = self >> (nbits - self.nbits)
+            // 2026-12-04: keep the low nbits (was self >> (nbits - self.nbits), a negative shift
+            // that shifted left and kept the old width)
+            xout = self.resize(nbits)
         }
         return xout
     }
