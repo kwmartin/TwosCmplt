@@ -1602,7 +1602,10 @@ func evalEarlierInputs(_ circ: Circuit, _ spcs: inout [TimeSpec]) {
     spcs = spcs.filter { $0.tm == last }
 }
 
-public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSpec]) -> [TimeSpec] {
+/// onPeriod (LdiRsntr4.checkCircuit): called after each whole period k (the window (k*per, (k+1)*per], which
+/// holds the rising clock edge at (k + 0.5)*per), with k, to sample nodes once per period.
+public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSpec],
+                       onPeriod: ((Int) -> Void)? = nil) -> [TimeSpec] {
 
     DbgLggr.shared.close()
     DbgLggr.shared.open()
@@ -1659,6 +1662,7 @@ public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSp
         circ.eval(async: true, tm: updTm)  // for async after regs to outputs
         tm += per/2
         tm2 += per/2
+        onPeriod?(tm / per - 1)
     }
     if Glbls.saveChngs == true {
         saveNodeChngs()

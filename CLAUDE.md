@@ -70,6 +70,10 @@ Simulation runs are described by YAML files in `Resources/SimSpcs/`. `SpecStruct
 
 `TwosCmplt.swift` (the main module, not SharedTypes) extends `TwoCmplt` with carry-save adder variants (`csAdd`, `csA2S`, `csAddN`, `csAdd2Subt1`, etc.) used in the filter and coefficient-multiply examples. `CoeffMult.swift` and `CoeffMltply.swift` show fixed-coefficient multiplication strategies. Complex arithmetic lives in `cmplx_mult.swift`.
 
+### LDI_RSNTR4 model (port of CarrySave route B)
+
+`Sources/TwosCmplt/LdiRsntr4Model.swift` ports CarrySave `models/ldi_resonator/ldi_rsntr4_model.py` (v2g, mult24, --mult, --sweep) and `ldi_reference_bbit.py` (coef, run), reading their YAML files in place; `Spectrum.swift` ports `measure()` (Bluestein FFT); `LdiRsntr4Check.swift` builds the SimLib bench's stimulus (rule of CarrySave `tools/arch_vectors.py`) and runs the gate-level cell against v2g. Runner: `swift run -c release LdiRsntr4 [--mult|--sweep|--bench-rule|--compare DIR|--check N]`; results in `out/ldi_rsntr4/` (not in git). Plan: `~/.claude/plans/ldi-rsntr4-swift-model-2026-12-04.md`.
+
 ### Global state
 
 `Glbls` (`Sources/TwosCmplt/Glbls.swift`) is the process-wide registry:

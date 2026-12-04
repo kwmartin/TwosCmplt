@@ -345,6 +345,17 @@ let package = Package(
             ],
         ),
         .executableTarget(
+            name: "LdiRsntr4",
+            dependencies: ["TwosCmplt"],
+            path: "Examples/LdiRsntr4",
+            swiftSettings: [
+                .enableExperimentalFeature("StrictConcurrency=targeted")
+            ],
+            linkerSettings: [
+                .linkedLibrary("m")
+            ],
+        ),
+        .executableTarget(
             name: "SimRun",
             dependencies: ["TwosCmplt", "Yams", "ExamplesShared"],
             path: "Examples/SimRun",
