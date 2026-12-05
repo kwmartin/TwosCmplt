@@ -594,6 +594,14 @@ public final class ArchStruct {
     var dprev: UnsafeMutablePointer<Int>! = nil, dhas: UnsafeMutablePointer<Bool>! = nil, loaded: UnsafeMutablePointer<Bool>! = nil
     var subst: [SState?] = []
     var subBuf: [UnsafeMutablePointer<UInt64>] = [], slots: [[Slot]] = [], tick = 0
+    var subU: UnsafeMutablePointer<Unmanaged<ArchStruct>>! = nil, bufU: UnsafeMutablePointer<UnsafeMutablePointer<UInt64>>! = nil
+    /// a remembered sub-cell call in plain memory (callSub): state and next state held by manual retain/release
+    struct SlotM {
+        var valid = false, used = 0
+        var state: Unmanaged<SState>? = nil, nxt: Unmanaged<SState>? = nil
+        let inw: UnsafeMutablePointer<UInt64>, outw: UnsafeMutablePointer<UInt64>
+    }
+    var slotM: UnsafeMutablePointer<SlotM>! = nil, nwU: UnsafeMutablePointer<Int>! = nil
     var busy = false
 
     func compile() {
@@ -687,9 +695,17 @@ public final class ArchStruct {
         }
         subBuf = subOf.map { buf($0!.nwords, UInt64(0)) }
         slots = subOf.map { s in (0..<4).map { _ in Slot(s!.nwords) } }
+        // the same, unmanaged (the arrays above keep them alive): read in callSub without reference counting
+        subU = .allocate(capacity: max(nSub, 1)); bufU = .allocate(capacity: max(nSub, 1))
+        slotM = .allocate(capacity: max(4 * nSub, 1)); nwU = .allocate(capacity: max(nSub, 1))
+        for k in 0..<nSub {
+            (subU + k).initialize(to: .passUnretained(subOf[k]!)); (bufU + k).initialize(to: subBuf[k])
+            (nwU + k).initialize(to: subOf[k]!.nwords)
+            for q in 0..<4 { (slotM + 4 * k + q).initialize(to: SlotM(inw: slots[k][q].inw, outw: slots[k][q].outw)) }
+        }
         flatten()
         if let g = Self.generated[name] {
-            if g.fp == fingerprint() { gen = g.f; genChk = g.chk; genRem = g.rem }
+            if g.fp == fingerprint() { genId = g.id }
             else { FileHandle.standardError.write(Data("ArchStruct \(name): generated code is stale (netlist changed); interpreting. Regenerate with --struct-gen.\n".utf8)) }
         }
     }
@@ -707,9 +723,8 @@ public final class ArchStruct {
     nonisolated(unsafe) static let usePool = ProcessInfo.processInfo.environment["ARCH_NOPOOL"] == nil
     @inline(__always) func recycle(_ x: SState) { if Self.usePool && pool.count < 64 { pool.append(x) } }
     /// the generated register checks of settle and the end-of-settle record (ArchStructCodegen.swift)
-    var genChk: ChkFn? = nil, genRem: RemFn? = nil
     /// the generated evaluate of this cell (ArchStructCodegen.swift), when its fingerprint matches the tables
-    var gen: GenFn? = nil
+    var genId = -1                                  // number of this cell in ArchStructGen.swift (-1: none)
     nonisolated(unsafe) public static var useGen = ProcessInfo.processInfo.environment["ARCH_NOGEN"] == nil
 
     func flatten() {
@@ -802,32 +817,38 @@ public final class ArchStruct {
 
     /// sub.step(_split(p), state.get(key, {})) with the sub-cell's result remembered: a sub-cell's step depends only
     /// on its inputs and its state, so the same inputs and the same state give the same outputs and next state.
-    func callSub(_ x: Int, _ i: Int, _ key: Int, _ withInputs: Bool, _ s: SState?) -> (UnsafePointer<UInt64>, SState) {
-        let sub = insts[x].sub!, nw = sub.nwords, b = subBuf[key]
+    func callSub(_ x: Int, _ i: Int, _ key: Int, _ withInputs: Bool, _ s: SState?) -> (UnsafePointer<UInt64>, Unmanaged<SState>) {
+        let nw = nwU[key], b = bufU[key]
         b.update(repeating: 0, count: nw)
         if withInputs { rcopy(v, b, ic[x].subInBase + i) }
         Self.nSubCalls += 1; tick += 1
-        let sl = slots[key]
+        let sl = slotM + 4 * key
+        let sid = s.map { Unmanaged.passUnretained($0).toOpaque() }
         if Self.useCache {
-            for q in sl where q.valid && q.state === s && memcmp(q.inw, b, nw * 8) == 0 {
-                Self.nSubHits += 1; q.used = tick; return (UnsafePointer(q.outw), q.nxt!)
+            for z in 0..<4 where sl[z].valid && sl[z].state?.toOpaque() == sid && memcmp(sl[z].inw, b, nw * 8) == 0 {
+                Self.nSubHits += 1; sl[z].used = tick; return (UnsafePointer(sl[z].outw), sl[z].nxt!)
             }
         }
-        sub.inb.update(from: b, count: nw)
-        var nxt = sub.stepCore(s)
-        if let s, s.same(nxt) { sub.recycle(nxt); nxt = s }   // one object per distinct state
-        let q = sl.min { ($0.valid ? 1 : 0, $0.used) < ($1.valid ? 1 : 0, $1.used) }!
-        q.inw.update(from: b, count: nw); q.outw.update(from: sub.v, count: nw)
-        if let o = q.state { sub.recycle(o) }; if let o = q.nxt { sub.recycle(o) }
-        q.state = s; q.nxt = nxt; q.valid = true; q.used = tick
-        return (UnsafePointer(q.outw), nxt)
+        return subU[key]._withUnsafeGuaranteedRef { sub in
+            sub.inb.update(from: b, count: nw)
+            var nxt = sub.stepCore(s)
+            if let s, s.same(nxt) { sub.recycle(nxt); nxt = s }   // one object per distinct state
+            var z = 0                                  // the least recently used slot (an empty one first)
+            for t in 1..<4 where (sl[t].valid ? 1 : 0, sl[t].used) < (sl[z].valid ? 1 : 0, sl[z].used) { z = t }
+            sl[z].inw.update(from: b, count: nw); sl[z].outw.update(from: sub.v, count: nw)
+            if let o = sl[z].state { sub.recycle(o.takeUnretainedValue()); o.release() }
+            if let o = sl[z].nxt { sub.recycle(o.takeUnretainedValue()); o.release() }
+            sl[z].state = s.map { Unmanaged.passRetained($0) }; sl[z].nxt = Unmanaged.passRetained(nxt)
+            sl[z].valid = true; sl[z].used = tick
+            return (UnsafePointer(sl[z].outw), sl[z].nxt!)
+        }
     }
 
     func evaluate(_ state: SState?) {
         Self.nEval += 1
         let ic = self.ic!, v = self.v!, ov = self.ov!
         v.update(from: inb, count: nwords)
-        if Self.useGen, let g = gen { g(self, v, state); return }
+        if Self.useGen && genId >= 0 { Self.genEval(genId, self, v, state); return }
         for s in seqs {
             let c = ic[s]
             for i in 0..<c.n { seqOut(c, cur(c.key0 + i), ov); putOuts(c, i) }
@@ -841,7 +862,7 @@ public final class ArchStruct {
             if c.isSub {
                 for i in 0..<c.n {
                     let key = c.key0 + i
-                    let (r, ns) = callSub(x, i, key, true, state?.subs[key]); subst[key] = ns
+                    let (r, ns) = callSub(x, i, key, true, state?.subs[key]); subst[key] = ns.takeUnretainedValue()
                     rcopy(r, v, c.subOutBase + i)
                 }
             } else {
@@ -856,7 +877,7 @@ public final class ArchStruct {
         for _ in 0..<8 {
             evaluate(state)
             var changed = false
-            if Self.useGen, let chk = genChk { if !chk(self, v) { break }; continue }
+            if Self.useGen && genId >= 0 { if !Self.genChk(genId, self, v) { break }; continue }
             for s in seqs {
                 let c = ic[s]
                 for i in 0..<c.n {
@@ -875,7 +896,7 @@ public final class ArchStruct {
             }
             if !changed { break }
         }
-        if Self.useGen, let rem = genRem { rem(self, v); return }
+        if Self.useGen && genId >= 0 { Self.genRem(genId, self, v); return }
         for s in seqs {                             // remember clock and input values for the next edge
             let c = ic[s]
             guard c.clk >= 0 else { continue }
@@ -921,7 +942,7 @@ public final class ArchStruct {
         for k in 0..<nSub { nxt.subs[k] = subst[k] }
         for s in moore {
             let c = ic[s]
-            for i in 0..<c.n { let key = c.key0 + i; nxt.subs[key] = callSub(s, i, key, true, state?.subs[key]).1 }
+            for i in 0..<c.n { let key = c.key0 + i; nxt.subs[key] = callSub(s, i, key, true, state?.subs[key]).1.takeUnretainedValue() }
         }
         for s in seqs {
             let c = ic[s]
