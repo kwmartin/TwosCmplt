@@ -345,6 +345,17 @@ let package = Package(
             ],
         ),
         .executableTarget(
+            name: "ArchSim",
+            dependencies: ["TwosCmplt"],
+            path: "Examples/ArchSim",
+            swiftSettings: [
+                .enableExperimentalFeature("StrictConcurrency=targeted")
+            ],
+            linkerSettings: [
+                .linkedLibrary("m")
+            ],
+        ),
+        .executableTarget(
             name: "LdiRsntr4",
             dependencies: ["TwosCmplt"],
             path: "Examples/LdiRsntr4",

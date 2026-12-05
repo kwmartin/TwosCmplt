@@ -249,15 +249,49 @@ extension ArchStruct {
         return (src, "gen\(id)")
     }
 
-    /// the generated code for the LDI_RSNTR4 bench of checkLdi
+    /// the generated code for the LDI_RSNTR4 bench of checkLdi (added to the generated set, Resources/archsim_gen.txt)
     public static func writeLdiGenerated(to url: URL) throws -> (cells: Int, lines: Int) {
-        useGen = false
-        return try get(LdiRsntr4.simlib.appendingPathComponent("dsp/cmplx/ldi_rsntr4.yml")).writeGenerated(to: url)
+        try generateSet(adding: [LdiRsntr4.simlib.appendingPathComponent("dsp/cmplx/ldi_rsntr4.yml").path])
     }
-    /// writes Sources/TwosCmplt/ArchStructGen.swift for this struct and every sub-cell struct it uses
-    public func writeGenerated(to url: URL) throws -> (cells: Int, lines: Int) {
+    static let pkgRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    public static let genListURL = pkgRoot.appendingPathComponent("Resources/archsim_gen.txt")
+    public static let genFileURL = pkgRoot.appendingPathComponent("Sources/TwosCmplt/ArchStructGen.swift")
+    /// the generated set: the YAML files listed in Resources/archsim_gen.txt (one absolute path a line, '#' comments),
+    /// plus `adding`; writes Sources/TwosCmplt/ArchStructGen.swift for all of them and their sub-cells (rebuild after)
+    public static func generateSet(adding: [String]) throws -> (cells: Int, lines: Int) {
+        useGen = false
+        let old = (try? String(contentsOf: genListURL, encoding: .utf8)) ?? ""
+        var paths = old.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && !$0.hasPrefix("#") }
+        for a in adding {
+            let f = URL(fileURLWithPath: a).standardizedFileURL.resolvingSymlinksInPath().path
+            if !paths.contains(f) { paths.append(f) }
+        }
+        let head = "# YAML files whose cells have generated code (ArchStructGen.swift); ArchSim gen YML adds one, then rebuild\n"
+        try (head + paths.map { $0 + "\n" }.joined()).write(to: genListURL, atomically: true, encoding: .utf8)
+        let roots = paths.compactMap { p -> ArchStruct? in
+            guard FileManager.default.fileExists(atPath: p) else {
+                FileHandle.standardError.write(Data("ArchSim gen: \(p) no longer exists; skipped\n".utf8)); return nil
+            }
+            return get(URL(fileURLWithPath: p))
+        }
+        return try writeGenerated(roots, to: genFileURL)
+    }
+    /// writes the generated file for these structs and every sub-cell struct they use; one cell per name (a second
+    /// netlist with the same cell name and other contents is skipped with a warning: it is interpreted)
+    public static func writeGenerated(_ roots: [ArchStruct], to url: URL) throws -> (cells: Int, lines: Int) {
+        var structs: [ArchStruct] = [], fps: [String: UInt64] = [:]
+        for r in roots {
+            for s in r.allStructs() {
+                let fp = s.fingerprint()
+                if let f = fps[s.name] {
+                    if f != fp { FileHandle.standardError.write(Data("ArchSim gen: two different netlists named \(s.name); only the first is generated\n".utf8)) }
+                    continue
+                }
+                fps[s.name] = fp; structs.append(s)
+            }
+        }
         var decls = "", table = "", ev = "", ck = "", rm = ""
-        for (id, s) in allStructs().enumerated() {
+        for (id, s) in structs.enumerated() {
             let (d, e) = s.genCell(id)
             decls += d + s.genSettle(id) + "\n"
             table += "        \"\(s.name)\": (\(Self.hx(s.fingerprint())), \(id)),\n"
@@ -295,6 +329,6 @@ extension ArchStruct {
 
         """
         try src.write(to: url, atomically: true, encoding: .utf8)
-        return (allStructs().count, src.split(separator: "\n").count)
+        return (structs.count, src.split(separator: "\n").count)
     }
 }

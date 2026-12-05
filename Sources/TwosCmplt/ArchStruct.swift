@@ -106,7 +106,7 @@ public final class ArchStruct {
     // writes (output roles), resolved once before the simulation. The two's complement operations are Python's,
     // expression for expression (`model`, `seqOut`, `seqNext`).
     typealias P = [String: Int]
-    enum K: String { case xor3, maj3, xor2, buf, inv, tilo, tihi, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
+    enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
                      rec, dx, ler, dr, regs, csa_a3, csa_a2s1, csa_a2s1e, cla }
     static let INROLES = ["A", "B", "C", "ENBL", "E", "IN", "D", "S", "SL", "INIT", "D0", "R", "SET_", "IN_", "K", "J", "T",
                           "L", "CI"]
@@ -706,7 +706,7 @@ public final class ArchStruct {
         flatten()
         if let g = Self.generated[name] {
             if g.fp == fingerprint() { genId = g.id }
-            else { FileHandle.standardError.write(Data("ArchStruct \(name): generated code is stale (netlist changed); interpreting. Regenerate with --struct-gen.\n".utf8)) }
+            else if useModels { FileHandle.standardError.write(Data("ArchStruct \(name): its generated code was made from another netlist (changed, or another file with the same cell name); interpreting. Regenerate: CarrySave vy lib/swift_struct.py gen YML\n".utf8)) }
         }
     }
 

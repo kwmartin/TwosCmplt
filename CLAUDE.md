@@ -74,6 +74,14 @@ Simulation runs are described by YAML files in `Resources/SimSpcs/`. `SpecStruct
 
 `Sources/TwosCmplt/LdiRsntr4Model.swift` ports CarrySave `models/ldi_resonator/ldi_rsntr4_model.py` (v2g, mult24, --mult, --sweep) and `ldi_reference_bbit.py` (coef, run), reading their YAML files in place; `Spectrum.swift` ports `measure()` (Bluestein FFT); `LdiRsntr4Check.swift` builds the SimLib bench's stimulus (rule of CarrySave `tools/arch_vectors.py`) and runs the gate-level cell against v2g. Runner: `swift run -c release LdiRsntr4 [--mult|--sweep|--bench-rule|--compare DIR|--check N]`; results in `out/ldi_rsntr4/` (not in git). Plan: `~/.claude/plans/ldi-rsntr4-swift-model-2026-12-04.md`.
 
+### ArchSim (CarrySave's Struct, fast)
+
+`Sources/TwosCmplt/ArchStruct.swift` ports CarrySave `lib/arch_netlist.py` `Struct` (same two's complement operations;
+every net checked equal); `ArchStructCodegen.swift` writes `ArchStructGen.swift` (generated set:
+`Resources/archsim_gen.txt`); `Examples/ArchSim/main.swift` is the program CarrySave `lib/swift_struct.py` calls
+(`CARRYSAVE_SWIFT=1`). Use, checks and how to extend it when the Python changes: CarrySave
+`docs/procedures/swift_sim.md`.
+
 ### Global state
 
 `Glbls` (`Sources/TwosCmplt/Glbls.swift`) is the process-wide registry:
