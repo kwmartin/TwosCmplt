@@ -8,12 +8,20 @@
 //   swift run -c release LdiRsntr4 --check N       gate-level LDI_RSNTR4 against v2g for N periods
 //                                                  (LDI_TRACE=A,B,... prints those nodes every period)
 //   swift run -c release LdiRsntr4 --mult-gate N [H]  gate-level KM_CS_MULT4 against mult24, N random SIG held H periods
+//   swift run -c release LdiRsntr4 --bitnet CELL [FILE]  BitNetlist of CELL: structural checks, timing, order (to FILE)
+//   swift run -c release LdiRsntr4 --bitnet-mult N  BitNetlist KM_CS_MULT4 against mult24, N random SIG
+//   swift run -c release LdiRsntr4 --bitnet-cycle N cycle-based BitNetlist LDI_RSNTR4 against v2g, N periods
+//   swift run -c release LdiRsntr4 --bitnet-timed N timed gate-level LDI_RSNTR4 checked against the BitNetlist reference
+//                                                  every period (all pins of all cells), stopping at the first difference
 //   swift run -c release LdiRsntr4 --yml CELL      Resources/CircuitLib/CELL.yml as the simulator reads it
 //                                                  (buses over 62 bits split into chunks, WideNodes.swift)
 import Foundation
 import TwosCmplt
 
 let args = CommandLine.arguments
+// Debug log off unless --debug: with it on (Glbls.debugOn defaults to true), 87 % of a timed LDI_RSNTR4 run went
+// to writing debug.log (gdb stack samples, 2026-12-04).
+Glbls.debugOn = args.contains("--debug")
 if args.contains("--mult") {
     LdiRsntr4.mult()
 } else if args.contains("--sweep") {
@@ -26,6 +34,14 @@ if args.contains("--mult") {
     let n = i + 1 < args.count ? Int(args[i + 1]) ?? 100 : 100
     let hold = i + 2 < args.count ? Int(args[i + 2]) ?? 1 : 1
     exit(LdiRsntr4.checkMult(K: 102902, n: n, hold: hold) == 0 ? 0 : 1)
+} else if let i = args.firstIndex(of: "--bitnet"), i + 1 < args.count {
+    exit(BitNetlist.report(args[i + 1], orderFile: i + 2 < args.count ? URL(fileURLWithPath: args[i + 2]) : nil) == 0 ? 0 : 1)
+} else if let i = args.firstIndex(of: "--bitnet-mult") {
+    exit(BitNetlist.checkMult(K: 102902, n: i + 1 < args.count ? Int(args[i + 1]) ?? 1000 : 1000) == 0 ? 0 : 1)
+} else if let i = args.firstIndex(of: "--bitnet-timed") {
+    exit(BitNetlist.checkTimed(i + 1 < args.count ? Int(args[i + 1]) ?? 300 : 300) == 0 ? 0 : 1)
+} else if let i = args.firstIndex(of: "--bitnet-cycle") {
+    exit(BitNetlist.checkCycle(i + 1 < args.count ? Int(args[i + 1]) ?? 300 : 300) == 0 ? 0 : 1)
 } else if let i = args.firstIndex(of: "--yml"), i + 1 < args.count {
     print(try getCircYmlStr(named: args[i + 1]))
 } else if let i = args.firstIndex(of: "--check") {

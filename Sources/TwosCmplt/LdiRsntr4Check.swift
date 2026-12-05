@@ -100,9 +100,13 @@ extension LdiRsntr4 {
                 print("period \(p): " + trace.map { nm in
                     circ.nodeLU[nm].map { "\(nm)=\(String(circ.nodes[$0].node.value, radix: 16))@\(circ.nodes[$0].updTm - p * per)" } ?? "\(nm)=?" }.joined(separator: " "))
             }
-            res.append((sx(circ.nodes[xr].node.value, 24), sx(circ.nodes[xq].node.value, 24)))
             Glbls.nodeChngs.removeAll(keepingCapacity: true)   // not needed here: keep memory flat
             Glbls.allChngs.removeAll(keepingCapacity: true)
+        }, onHalf: { _ in
+            // sample before the falling edge that ends the period, as Struct does (onPeriod comes after that edge,
+            // when the registers already hold the next period's values: one period ahead of v2g)
+            res.append((sx(circ.nodes[xr].node.value, 24), sx(circ.nodes[xq].node.value, 24)))
+            return true
         })
         // Struct's run_cycles: period 0 (init), P preamble periods, then the run: got = res[P + 1 ...]
         let got = Array(res[(P + 1)..<min(res.count, P + 1 + n)])

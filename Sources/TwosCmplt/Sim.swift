@@ -1610,8 +1610,10 @@ func evalEarlierInputs(_ circ: Circuit, _ spcs: inout [TimeSpec]) {
 
 /// onPeriod (LdiRsntr4.checkCircuit): called after each whole period k (the window (k*per, (k+1)*per], which
 /// holds the rising clock edge at (k + 0.5)*per), with k, to sample nodes once per period.
+/// onHalf (BitNetlist.checkTimed): called after the first half window of period k (rising edge at (k + 0.5)*per and
+/// that period's inputs settled, before the falling edge at (k + 1)*per), with k; returning false ends the run.
 public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSpec],
-                       onPeriod: ((Int) -> Void)? = nil) -> [TimeSpec] {
+                       onPeriod: ((Int) -> Void)? = nil, onHalf: ((Int) -> Bool)? = nil) -> [TimeSpec] {
 
     DbgLggr.shared.close()
     DbgLggr.shared.open()
@@ -1683,7 +1685,11 @@ public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSp
         setInputs(circ, tmSpcs: inputSpcs)
         circ.eval(async: true, tm: updTm)
         circ.eval(async: false, tm: updTm)
+        // designer 2026-12-04 (option 1): registers loaded at the rising edge (on the complement of CLK, or on
+        // clocks derived from it, e.g. KM_COEFF_GEN6's PH[j]) must reach the logic they feed in this half window
+        circ.eval(async: true, tm: updTm)
         passCheckWindow()
+        if let h = onHalf, !h(tm / per) { break }
         tm += per/2
         tm2 += per/2
         // inputSpcs = tmSpcs.filter { $0.tm > tm && $0.tm <= tm2 && $0.vl.0 == "CLK"}

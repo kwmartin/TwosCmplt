@@ -535,14 +535,40 @@ public func makeCmpRefs(_ circ: Circuit) {
     return outRefs
 }
 
+/// The nodes a component writes that order its readers: gate outputs, a child's output ports with a combinational
+/// path from its inputs (drivesOrdering), an assign block's left-hand sides. Registers and ports order nothing.
+func orderingWrites(_ circ: Circuit, _ ref: CmpRef) -> [Int] {
+    let w: [Int]
+    switch ref.kind {
+    case .aCirc: w = circ.aCircs[ref.index].outs
+    case .vCirc, .cCirc: w = circ.cCircs[ref.index].oPrts.map { $0.extlIndx }.filter { circ.drivesOrdering(ref: ref, node: $0) }
+    case .assgnBlk: w = circ.assgnBlkWrites[ref.index]
+    default: w = []
+    }
+    return Array(Set(w.filter { $0 >= 0 && $0 < circ.nodes.count }))
+}
+
 public func sortCmpRefs(_ circ: Circuit) {
+    // Kahn's algorithm on the (writer, reader) edges of initializeCmpCnts (designer, 2026-12-04, option 1):
+    // each edge counted once and released once, so a reader waits for every writer of every node it reads.
+    var h = 0
+    while h < circ.sortArry.count {
+        let ref = circ.sortArry[h]; h += 1
+        circ.evalOrder.append(ref)
+        for rf in circ.succRefs[ref] ?? [] {
+            circ.refCnts[rf, default: 0] -= 1
+            if circ.refCnts[rf] == 0 { circ.sortArry.append(rf) }
+        }
+    }
+    circ.sortArry.removeAll()
+}
+
+/// The former sort (one driver per node, released once per writer); kept for reference, unused.
+func sortCmpRefsOld(_ circ: Circuit) {
     while !circ.sortArry.isEmpty {
         let ref = circ.sortArry.removeFirst()
-        // Skip refs already processed (duplicates inserted when multiple predecessors
-        // see refCnts[rf]==0 before rf is moved from sortArry to evalOrder).
         if circ.evalOrder.contains(ref) { continue }
         circ.evalOrder.append(ref)
-        // get all the CmpRef's being driven by a CmpRef from sortArry
         let refs = getOutRefs(circ, ref)
         for rf in refs{
             if let count = circ.refCnts[rf], count > 0 {
@@ -580,13 +606,42 @@ public func initializeCmpCnts(_ circ: Circuit) {
             nd = circ.nodes[i]
         }
 
-        for ref in nd.nodeSinks {
-            if circ.refCnts[ref] == nil || circ.refCnts[ref] == -1 {
-                circ.refCnts[ref, default: 0] = 0
-            }
-            circ.refCnts[ref]! += 1
-        }
     }
+
+    // Ordering edges (designer, 2026-12-04, option 1): one edge from every component that writes a node to every
+    // component reading it, whatever node.nodeDrvr records (assign blocks and the other writers of a bus that
+    // several cells drive bit by bit were missing, so readers ran before them).
+    // components matched by kind and index (CmpRef equality also compares its sync flag)
+    func key(_ r: CmpRef) -> Int {
+        let k: Int
+        switch r.kind {
+        case .none: k = 0; case .aCirc: k = 1; case .sCirc: k = 2; case .vCirc: k = 3; case .cCirc: k = 4
+        case .iPrt: k = 5; case .oPrt: k = 6; case .assgnBlk: k = 7
+        }
+        return k << 40 | r.index
+    }
+    var pos: [Int: Int] = [:]
+    for (i, r) in circ.cmpRefs.enumerated() where pos[key(r)] == nil { pos[key(r)] = i }
+    var npred = [Int](repeating: 0, count: circ.cmpRefs.count)
+    circ.succRefs = [:]
+    // assign blocks as readers: setNodeRefs rebuilds nodeSinks from gates, registers and children only, which
+    // drops the assign blocks CircDef registered there, so their reads are taken from assgnBlkReads
+    var assignReaders: [Int: [Int]] = [:]   // node -> positions of the assign blocks reading it
+    for (k, reads) in circ.assgnBlkReads.enumerated() {
+        guard let p = pos[key(CmpRef(kind: .assgnBlk, index: k))] else { continue }
+        for n in Set(reads) { assignReaders[n, default: []].append(p) }
+    }
+    for (wi, w) in circ.cmpRefs.enumerated() where pos[key(w)] == wi {
+        var succ = Set<Int>()
+        for n in orderingWrites(circ, w) {
+            for r in circ.nodes[n].nodeSinks { if let p = pos[key(r)], p != wi { succ.insert(p) } }
+            for p in assignReaders[n] ?? [] where p != wi { succ.insert(p) }
+        }
+        let list = succ.sorted()                                    // declaration order, deterministic
+        circ.succRefs[w] = list.map { circ.cmpRefs[$0] }
+        for p in list { npred[p] += 1 }
+    }
+    for (i, ref) in circ.cmpRefs.enumerated() { circ.refCnts[ref] = npred[i] }
 
     for ref in circ.cmpRefs {
         if circ.refCnts[ref] == 0 {
@@ -872,6 +927,7 @@ public final class Circuit {
     static let loopIterCap = 16
     var sortArry: [CmpRef] = []
     var refCnts: [CmpRef: Int] = [:]
+    var succRefs: [CmpRef: [CmpRef]] = [:]   // ordering edges: writer -> readers (initializeCmpCnts)
     public var nodeLU: [String: Int] = ["VSS": 1000000, "VDD": 1000001]
     /// Every always block's watch on each node: a node in several blocks'
     /// sensitivity lists (DG_DER_3X2's CLK: `@(CLK or ENBL)` and
