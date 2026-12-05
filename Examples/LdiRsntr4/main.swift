@@ -13,6 +13,10 @@
 //   swift run -c release LdiRsntr4 --bitnet-cycle N cycle-based BitNetlist LDI_RSNTR4 against v2g, N periods
 //   swift run -c release LdiRsntr4 --bitnet-timed N timed gate-level LDI_RSNTR4 checked against the BitNetlist reference
 //                                                  every period (all pins of all cells), stopping at the first difference
+//   swift run -c release LdiRsntr4 --struct N [--dump FILE]  high-level simulation (Swift port of CarrySave Struct)
+//                                                  against v2g, N periods; FILE: every net of each period (hex)
+//   swift run -c release LdiRsntr4 --struct-gen    writes Sources/TwosCmplt/ArchStructGen.swift (generated evaluate of
+//                                                  every cell of the --struct simulation); rebuild afterwards
 //   swift run -c release LdiRsntr4 --yml CELL      Resources/CircuitLib/CELL.yml as the simulator reads it
 //                                                  (buses over 62 bits split into chunks, WideNodes.swift)
 import Foundation
@@ -40,6 +44,13 @@ if args.contains("--mult") {
     exit(BitNetlist.checkMult(K: 102902, n: i + 1 < args.count ? Int(args[i + 1]) ?? 1000 : 1000) == 0 ? 0 : 1)
 } else if let i = args.firstIndex(of: "--bitnet-timed") {
     exit(BitNetlist.checkTimed(i + 1 < args.count ? Int(args[i + 1]) ?? 300 : 300) == 0 ? 0 : 1)
+} else if args.contains("--struct-gen") {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let r = try ArchStruct.writeLdiGenerated(to: root.appendingPathComponent("Sources/TwosCmplt/ArchStructGen.swift"))
+    print("wrote Sources/TwosCmplt/ArchStructGen.swift: \(r.cells) cells, \(r.lines) lines; rebuild to use it")
+} else if let i = args.firstIndex(of: "--struct") {
+    let d = args.firstIndex(of: "--dump").flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
+    exit(ArchStruct.checkLdi(i + 1 < args.count ? Int(args[i + 1]) ?? 300 : 300, dump: d) == 0 ? 0 : 1)
 } else if let i = args.firstIndex(of: "--bitnet-cycle") {
     exit(BitNetlist.checkCycle(i + 1 < args.count ? Int(args[i + 1]) ?? 300 : 300) == 0 ? 0 : 1)
 } else if let i = args.firstIndex(of: "--yml"), i + 1 < args.count {

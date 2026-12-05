@@ -31,12 +31,23 @@ Designer, 2026-12-04:
    of explaining. Do not let background-monitor events produce replies that bury an answer.
 6) **Fix known problems without waiting to be told.** (The `--check` sampling off-by-one was known and left unfixed
    until the designer asked.) An explicit "don't do anything unless I tell you" overrides this until lifted.
+7) **Timing harness for Claude's own tasks, not only commands** (designer, 2026-12-05; earlier 2026-11-12,
+   2026-11-26 and 2026-11-27 in the cnvrtViewDrw and CarrySave memories: "You forgot to add a timing harness to
+   report progress"). Any task expected to take more than 4 minutes (writing code, a multi-step check, a batch of
+   runs) starts with a table of its steps, each with an estimate, the total and the expected finish time, and gets a
+   reporting Monitor (global requirement) that prints once a minute: elapsed time, current step, expected time
+   remaining. At the end of each step, one line: that step's time, total elapsed, expected remaining. The Monitor
+   reads a status file Claude updates at each step (`/home/Dropbox/programming/Swift/TwosCmplt/tools/task_progress.sh`, section 3).
 
 ## 3. Commands
 
 Examples from TwosCmplt; in other projects use the equivalents (two short runs whose difference gives the time per
 unit; a stack sampler or profiler).
 
+- Task progress (rule 7): `tools/task_progress.sh start FILE "STEP:MIN" ...` writes the plan and start time to
+  FILE; `tools/task_progress.sh step FILE K` marks step K started (and the previous one done);
+  `tools/task_progress.sh watch FILE` (the Monitor's command) prints one line a minute: elapsed, current step,
+  expected remaining (estimates of the steps left, or the current step's overrun), until `... done FILE`.
 - Time per period of a timed run, by difference of two short runs (setup cancels):
   `.build/release/LdiRsntr4 --bitnet-timed 1` and `--bitnet-timed 3` (19 and 21 periods; 2026-12-04: 6.0 s and
   6.4 s, so about 0.2 s per period).
