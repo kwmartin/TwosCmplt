@@ -33,6 +33,26 @@ public func saveNodeChngs() {
     } catch {
         print("saveNodeChngs: failed to write \(path): \(error)")
     }
+    // <module>ChngsInfo.json: whether saving stopped (Glbls.maxSavedChngs) and where the saved window ends; read by
+    // SimLib lib/swift_tb.py saved_window(), which limits sim_compare.py and the power estimate to that window.
+    let stopped = Glbls.chngsStopTm >= 0
+    let per = Glbls.period
+    var info: [String: Any] = ["limit": Glbls.maxSavedChngs, "saved": Glbls.nodeChngs.count,
+                               "recorded": Glbls.chngCount, "stopped": stopped, "period_ps": per]
+    if stopped {
+        info["stop_ps"] = Glbls.chngsStopTm
+        if per > 0 { info["stop_period"] = Glbls.chngsStopTm / per }
+        print("saveNodeChngs: SAVING STOPPED after \(Glbls.maxSavedChngs) changes, at \(Glbls.chngsStopTm) ps"
+              + (per > 0 ? " (end of period \(Glbls.chngsStopTm / per))" : "")
+              + "; \(Glbls.chngCount) changes simulated in all")
+    }
+    let infoPath = Glbls.configs.directories.dumpDir + "\(topCirc.module)ChngsInfo.json"
+    do {
+        let data = try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
+        try data.write(to: URL(fileURLWithPath: infoPath))
+    } catch {
+        print("saveNodeChngs: failed to write \(infoPath): \(error)")
+    }
 }
 
 // Mirrors the map_data shape vcd2swift.py's build_map() produces on the Python

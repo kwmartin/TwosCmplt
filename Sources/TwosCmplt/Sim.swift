@@ -1625,6 +1625,7 @@ public func simCircuit(_ circ: Circuit, per: Int, finishTm: Int, tmSpcs: [TimeSp
     let rtrnSpcs: [TimeSpec] = []
     var inputSpcs: [TimeSpec] = []
     Glbls.nodeChngs.removeAll(keepingCapacity: true)
+    Glbls.chngsStopTm = -1
 
     var tm = 0
     var tm2 = tm + per/2

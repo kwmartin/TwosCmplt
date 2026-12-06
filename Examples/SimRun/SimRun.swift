@@ -32,8 +32,20 @@ struct SimRun {
             rawArgs.removeSubrange(idx...(idx + 1))
         }
 
+        // Optional --max-chngs N: saved node changes before saving stops at the end of that period (0: no limit);
+        // default: Config.yaml maxSavedChngs
+        var maxChngs: Int? = nil
+        if let idx = rawArgs.firstIndex(of: "--max-chngs"), idx + 1 < rawArgs.count {
+            guard let n = Int(rawArgs[idx + 1]), n >= 0 else {
+                errPrint("SimRun: --max-chngs needs a whole number >= 0, not '\(rawArgs[idx + 1])'")
+                exit(1)
+            }
+            maxChngs = n
+            rawArgs.removeSubrange(idx...(idx + 1))
+        }
+
         guard rawArgs.count >= 2 else {
-            errPrint("Usage: SimRun <CircuitName> [/path/to/Config.yaml] [--spec /path/to/spec.yml] [--rebuild] [--debug]")
+            errPrint("Usage: SimRun <CircuitName> [/path/to/Config.yaml] [--spec /path/to/spec.yml] [--rebuild] [--debug] [--max-chngs N]")
             exit(1)
         }
         let circuitName = rawArgs[1]
@@ -45,6 +57,7 @@ struct SimRun {
             errPrint("SimRun: failed to load config '\(configPath)': \(error)")
             exit(1)
         }
+        Glbls.maxSavedChngs = maxChngs ?? Glbls.configs.maxSavedChngs ?? 0
 
         guard var circDef = makeCircDef(circuitName) else {
             errPrint("SimRun: failed to build CircDef for '\(circuitName)'")

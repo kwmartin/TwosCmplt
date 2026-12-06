@@ -37,6 +37,8 @@ public struct ProjectConfig: Codable {
     public let directories: Directories
     public let fileNames: FileNames
     public let technology: Technology
+    /// Saved node changes before saving stops at the end of that period (Glbls.maxSavedChngs); absent: no limit
+    public let maxSavedChngs: Int?
 }
 
 enum ConfigLoader {

@@ -1,9 +1,12 @@
+module: TST_LDI_RSNTR1
+generated: true
 Constants:
     PER: 2500
 Clock:
   - clkNm: CLK
     per: PER
 FinishTime: 320*PER
+ResetRelease: 0.1*PER
 TimeSpcs:
   - tm: 0
     vls:
@@ -1295,10 +1298,26 @@ TimeSpcs:
     vls:
       -   - INIT
           - 0
+Signals:
+    CLK: 1
+    INIT: 1
+    KCOEF: 20
+    O0_ST: 20
+    O1_ST: 20
+    INITK: 1
 SaveNds:
   - name: DATA_0
     format: h
   - name: DATA_1
     format: h
-generated: true
-module: TST_LDI_RSNTR1
+Classifications:
+    CLK: clocks
+    VDD: power
+    VSS: power
+    INIT: resets
+    KCOEF: data_inputs
+    O0_ST: data_inputs
+    O1_ST: data_inputs
+    INITK: data_inputs
+    DATA_0: outputs
+    DATA_1: outputs

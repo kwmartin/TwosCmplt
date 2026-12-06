@@ -78,6 +78,11 @@ public struct Glbls {
     nonisolated(unsafe) public static var sigTraces: [String] = []
     nonisolated(unsafe) public static var allChngs: [(String, (Int, Int))] = []
     nonisolated(unsafe) public static var saveChngs: Bool = true
+    // Limit on saved node changes (nodeChngs, allChngs), 0 = none (designer, 2026-12-06: memory). When reached,
+    // saving goes on to the end of that clock period (chngsStopTm, ps) and then stops; Chngs.json then holds whole
+    // periods only, and <module>ChngsInfo.json says where they end (saveNodeChngs).
+    nonisolated(unsafe) public static var maxSavedChngs: Int = 0
+    nonisolated(unsafe) public static var chngsStopTm: Int = -1     // -1: saving not stopped
     nonisolated(unsafe) public static var saveDefMap: Bool = true
     nonisolated(unsafe) public static var buildNew: Bool = true
     nonisolated(unsafe) public static var yamlIndent: Int = 2

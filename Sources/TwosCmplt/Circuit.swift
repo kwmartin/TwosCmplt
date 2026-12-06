@@ -833,6 +833,13 @@ public func saveChng(_ circ: Circuit, indx: Int, value: Int? = nil, tm: Int? = n
     circ.capacTrns += nd.capac
 
     Glbls.chngCount &+= 1
+    // The saving limit (Glbls.maxSavedChngs): once reached, save to the end of that period (k*per, (k+1)*per]
+    // and no later, so the saved changes are whole periods.
+    if Glbls.chngsStopTm < 0 && Glbls.maxSavedChngs > 0 && Glbls.nodeChngs.count >= Glbls.maxSavedChngs {
+        let per = Glbls.period
+        Glbls.chngsStopTm = per > 0 ? ((updTm + per - 1) / per) * per : updTm
+    }
+    if Glbls.chngsStopTm >= 0 && updTm > Glbls.chngsStopTm { return }
     Glbls.nodeChngs.append(ndChng)
     Glbls.allChngs.append((ndStr, (updTm, val)))
 }

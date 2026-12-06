@@ -33,3 +33,8 @@ technology:
 buildNew: true
 
 period: 1000
+
+# Saved node changes (SimRun's Chngs.json) before saving stops at the end of that clock period; SimRun --max-chngs N
+# overrides it, 0 = no limit. About 0.9 GB of SimRun memory per million changes (TST_LDI_RSNTR1, 2026-12-06:
+# 2,133,962 changes, 1.96 GB peak). sim_compare.py and the power estimate then use only the saved periods.
+maxSavedChngs: 1000000
