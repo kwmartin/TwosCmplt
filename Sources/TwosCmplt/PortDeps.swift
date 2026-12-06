@@ -236,7 +236,7 @@ private struct PortDepsBuilder {
             walkStmt(f.pre, cd, conds, r, &out)
             walk(f.body, cd, conds + [.unknown], r, &out)
             walkStmt(f.post, cd, conds + [.unknown], r, &out)
-        case .spcfyst, .syscallst, .readmemh:
+        case .spcfyst, .syscallst, .readmemh, .disablest:
             break
         }
     }

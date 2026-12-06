@@ -20,6 +20,10 @@ struct SimRun {
         var rawArgs     = CommandLine.arguments
         let rebuildOnly = rawArgs.contains("--rebuild")
         rawArgs = rawArgs.filter { $0 != "--rebuild" }
+        // Debug log (debug.log, one line per cell evaluation) off unless --debug, as in LdiRsntr4: on by default
+        // (Glbls.debugOn), TST_FILTER_3E wrote 636 MB in 2 minutes and reached only period 300 of 515 (2026-12-06).
+        Glbls.debugOn = rawArgs.contains("--debug")
+        rawArgs = rawArgs.filter { $0 != "--debug" }
 
         // Extract optional --spec <path>
         var specPath: String? = nil
@@ -29,7 +33,7 @@ struct SimRun {
         }
 
         guard rawArgs.count >= 2 else {
-            errPrint("Usage: SimRun <CircuitName> [/path/to/Config.yaml] [--spec /path/to/spec.yml] [--rebuild]")
+            errPrint("Usage: SimRun <CircuitName> [/path/to/Config.yaml] [--spec /path/to/spec.yml] [--rebuild] [--debug]")
             exit(1)
         }
         let circuitName = rawArgs[1]

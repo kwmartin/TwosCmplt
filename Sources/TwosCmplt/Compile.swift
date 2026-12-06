@@ -99,7 +99,9 @@ public func generateAlwaysBlock(_ alwaysBlk: AlwaysBlckAST,
                                 ctx: inout Context) -> [Instruction]
 {
     ctx.code = []
+    ctx.disableJumps = []
     genBlock(alwaysBlk.body, ctx: &ctx)
+    patchDisableJumps(&ctx)
     let code = ctx.code
     return code
 }
@@ -107,7 +109,9 @@ public func generateAlwaysBlock(_ alwaysBlk: AlwaysBlckAST,
 public func generateInitBlock(_ initBlk: InitBlckAST,
                               ctx: inout Context) -> [Instruction] {
     ctx.code = []
+    ctx.disableJumps = []
     genBlock(initBlk.body, ctx: &ctx)
+    patchDisableJumps(&ctx)
     let code = ctx.code
     return code
 }
@@ -281,7 +285,7 @@ public func evalExpr(_ id: ExprId, ctx: inout Context) -> Value {
         return ctx.read(name)
 
     case .syscall(let name, let args):
-        let argValues = args.map { evalExpr($0, ctx: &ctx) }
+        let argValues = syscallsUsingArgs.contains(name) ? args.map { evalExpr($0, ctx: &ctx) } : []
         return ctx.syscall(name, args: argValues)
 
     case .binary(let op, let args):
@@ -871,7 +875,20 @@ public func genStmt(_ st: StmntAST, ctx: inout Context) {
         ctx.code.append(.init(op: .drop))
     case .forst(let forAst):
         genForStmt(forAst, ctx: &ctx)
+    case .disablest:
+        // a branch to the end of the process block, patched by generateInitBlock/generateAlwaysBlock
+        ctx.disableJumps.append(ctx.code.count)
+        ctx.code.append(.init(op: .br(-1)))
     }
+}
+
+/// The syscalls whose arguments Sim.swift Context.syscall reads; the arguments of any other syscall are not evaluated.
+let syscallsUsingArgs: Set<String> = ["eq"]
+
+/// Points every `disable` branch of the block just compiled at its end (ip == code.count ends the run).
+func patchDisableJumps(_ ctx: inout Context) {
+    for i in ctx.disableJumps { ctx.code[i].op = .br(ctx.code.count) }
+    ctx.disableJumps = []
 }
 
 public func genBehavStmt(_ st: StmntAST,
@@ -974,12 +991,16 @@ public func genExpr(_ expr: Expr, ctx: inout Context) {
         ctx.code.append(.init(op: .unaryOp(op)))
 
     case .syscall(let name, let args):
-        // args: [ExprId]
-        for a in args {
+        // args: [ExprId]. Only the syscalls in syscallsUsingArgs read their arguments (Sim.swift Context.syscall);
+        // the others ($fopen, $fdisplay, ...) do nothing here, so their arguments are not evaluated: a string
+        // literal argument is decoded as a node name (ExprYAML .str) and would stop the run as an unknown node
+        // (OUT_BUS24's $fopen(FILENAME, "w"), 2026-12-06).
+        let used = syscallsUsingArgs.contains(name) ? args : []
+        for a in used {
             let sub = ctx.circDef.expr(for: a)
             genExpr(sub, ctx: &ctx)
         }
-        ctx.code.append(.init(op: .callSyscall(name, argCount: args.count)))
+        ctx.code.append(.init(op: .callSyscall(name, argCount: used.count)))
 
     case .gate(let op, let args):
         // Treat as syscall "gate_<op>" for now

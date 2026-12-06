@@ -738,6 +738,8 @@ public struct Context {
     // True only while executing an edge-triggered always block; used by readNode
     // to gate the prevValue check so combinational assign blocks are unaffected.
     public var isEdgeTriggered: Bool = false
+    // Codegen: indices of the `disable` branches of the block being compiled (Compile.swift patchDisableJumps)
+    public var disableJumps: [Int] = []
 
     public init(circDef: CircDef,
                 block: CompiledBlock? = nil,

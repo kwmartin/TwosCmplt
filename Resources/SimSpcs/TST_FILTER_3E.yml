@@ -1,10 +1,12 @@
+module: TST_FILTER_3E
+generated: true
 Constants:
     PER: 2500
 Clock:
   - clkNm: CLK
     per: PER
-    initVal: 0
 FinishTime: 515*PER
+ResetRelease: 0.1*PER
 TimeSpcs:
   - tm: 0
     vls:
@@ -30,10 +32,20 @@ TimeSpcs:
     vls:
       -   - X
           - 0
+Signals:
+    CLK: 1
+    INIT: 1
+    X: 24
 SaveNds:
   - name: OUT
     format: h
   - name: DATA_OUT
     format: h
-generated: true
-module: TST_FILTER_3E
+Classifications:
+    CLK: clocks
+    VDD: power
+    VSS: power
+    INIT: resets
+    X: data_inputs
+    OUT: outputs
+    DATA_OUT: outputs

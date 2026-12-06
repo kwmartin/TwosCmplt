@@ -8,6 +8,8 @@
 //     chunk (a named port P becomes P__w0 ... P__w<k-1>, as the child's own wide port is split the same way);
 //   - bit N[b]: N__wq[r], q = (b - lsb) / W, r = (b - lsb) % W;
 //   - slice N[m:l] inside one chunk: N__wq[m - qW - lsb : l - qW - lsb];
+//   - `assign N = {bits and constant slices}` to the whole bus: k assigns, one per chunk (splitAssign, 2026-12-06:
+//     the converter's __concat_<inst>_<k> nets carrying KM_COEFF_GEN6's table in LDI_RSNTR1/3);
 //   - anything else (the whole bus in an expression, a slice across chunks, a variable index): fatalError
 //     naming the module and node, since no arithmetic is done on such buses.
 // Circuits without a bus over 62 bits are returned unchanged (same text), so they run exactly as before.
@@ -142,8 +144,37 @@ public enum WideNodes {
                 }
                 return Node(pairs, m.tag, m.style)
             }
-            if let s = n.sequence { return Node(s.map(rw), s.tag, s.style) }
+            if let s = n.sequence { return Node(s.flatMap(splitAssign), s.tag, s.style) }
             return n
+        }
+        /// `assign N = {...}` with N a whole wide bus and the right side a concatenation of bits and constant slices
+        /// (the converter's __concat_<inst>_<k> nets, e.g. the 384-bit table KC into KM_COEFF_GEN6's port in
+        /// LDI_RSNTR1, 2026-12-06) -> k assigns, N__wq = its W bits (chunk q = bits qW .. qW + W - 1 of N, counted
+        /// from its lsb; the concatenation is MSB first). Any other list entry: rw.
+        func splitAssign(_ a: Node) -> [Node] {
+            guard a["kind"]?.string == "assign", let lv = a["lvalue"], let nm = wholeWide(lv), let info = wide[nm],
+                  let rv = a["rvalue"], let parts = rv["concats"]?.sequence else { return [rw(a)] }
+            var bits: [Node] = []                                   // MSB first
+            for p in parts {
+                switch p["kind"]?.string {
+                case "bit":
+                    bits.append(p)
+                case "slice":
+                    guard let v = sgInts(p), v.count == 2, let pn = p["name"] else { fail("assign to \(nm): a variable slice") }
+                    for b in stride(from: v[0], through: v[1], by: v[0] >= v[1] ? -1 : 1) {
+                        bits.append(Node([(str("kind"), str("bit")), (str("name"), pn), (str("sgmnts"), Node([int(b)]))]))
+                    }
+                default:
+                    fail("assign to \(nm): a \(p["kind"]?.string ?? "?") in its concatenation (bits and slices only)")
+                }
+            }
+            guard bits.count == info.nbits else { fail("assign to \(nm): \(bits.count) bits for its \(info.nbits)") }
+            return (0..<info.k).map { q in
+                let first = info.nbits - (q + 1) * info.W           // chunk q's MSB in the MSB-first list
+                let chunk = bits[first..<(first + info.W)].map(rw)
+                return replacing(a, ["lvalue": Node([(str("kind"), str("ident")), (str("name"), str(nm + infix + "\(q)"))]),
+                                     "rvalue": replacing(rv, ["concats": Node(Array(chunk))])])
+            }
         }
         /// One instance port connection -> k chunk connections if it carries a whole wide bus
         func expandPort(_ p: Node) -> [Node] {

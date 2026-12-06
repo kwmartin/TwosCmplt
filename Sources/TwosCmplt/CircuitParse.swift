@@ -1232,6 +1232,7 @@ public indirect enum StmntYAML: Decodable {
     case syscallst(SyscallStmntYAML)
     case forst(ForStmntYAML)
     case casest(CaseStmntYAML)
+    case disablest(DisableStmntYAML)
 
     private enum CodingKeys: String, CodingKey {
         case kind
@@ -1249,6 +1250,7 @@ public indirect enum StmntYAML: Decodable {
         case syscall
         case forst
         case casest
+        case disable
     }
 
     public init(from decoder: Decoder) throws {
@@ -1278,8 +1280,18 @@ public indirect enum StmntYAML: Decodable {
             self = .forst(try ForStmntYAML(from: decoder))
         case .casest:
             self = .casest(try CaseStmntYAML(from: decoder))
+        case .disable:
+            self = .disablest(try DisableStmntYAML(from: decoder))
         }
     }
+}
+
+/// Verilog `disable NAME;` (e.g. the OUT_BUS*/QD_BUS* recorders: `disable file_block;` when $fopen fails).
+/// The converter keeps the target's name but not the names of `begin : NAME` blocks, so the statement is run as
+/// leaving the enclosing initial/always block (exact when the named block is that process's whole body, as in
+/// every recorder; Compile.swift genStmt).
+public struct DisableStmntYAML: Decodable {
+    public let name: String?
 }
 
 public struct IfStmntYAML: Decodable {
@@ -1524,6 +1536,8 @@ extension StmntYAML {
             ast = .forst(s.toAST(in: &circ))
         case .casest(let s):
             ast = .casest(s.toAST(in: &circ))
+        case .disablest(let s):
+            ast = .disablest(s.name ?? "")
         }
         return circ.internStmt(ast)
     }
@@ -2297,6 +2311,7 @@ public enum StmntAST {
     case syscallst
     case readmemh
     case forst(ForStmntAST)
+    case disablest(String)        // Verilog `disable NAME`: leaves the enclosing initial/always block
 }
 
 public struct SmallNod {
