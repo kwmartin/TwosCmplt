@@ -9,6 +9,15 @@ params:
     value: sync
 io_ports:
   - kind: Wire
+    name: DATA_0
+    direct: 'Output:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 23
+      - kind: int
+        value: 0
+  - kind: Wire
     name: X
     direct: 'Input:'
     signed: 'False'
@@ -38,15 +47,6 @@ io_ports:
     name: CLK
     direct: 'Input:'
     signed: 'False'
-  - kind: Wire
-    name: DATA_0
-    direct: 'Output:'
-    signed: 'False'
-    width:
-      - kind: int
-        value: 23
-      - kind: int
-        value: 0
   - kind: Wire
     name: VDD
     direct: 'Input:'
