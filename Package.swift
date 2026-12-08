@@ -355,6 +355,14 @@ let package = Package(
                 .linkedLibrary("m")
             ],
         ),
+        // timing and power of a flat gate graph (CarrySave lib/tp_swift.py); Foundation only, no TwosCmplt code
+        .executableTarget(
+            name: "ArchTime",
+            path: "Examples/ArchTime",
+            swiftSettings: [
+                .enableExperimentalFeature("StrictConcurrency=targeted")
+            ],
+        ),
         .executableTarget(
             name: "LdiRsntr4",
             dependencies: ["TwosCmplt"],
