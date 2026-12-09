@@ -3,13 +3,17 @@ Constants:
 Clock:
   - clkNm: CLK
     per: PER
+    initVal: 0
 FinishTime: 24*PER
 TimeSpcs:
   - tm: 0
     vls:
-      - [VDD, 1]
-      - [VSS, 0]
-      - [CLK, 0]
+      -   - VDD
+          - 1
+      -   - VSS
+          - 0
+      -   - CLK
+          - 0
       -   - R
           - 1
       -   - L
@@ -20,6 +24,12 @@ TimeSpcs:
     vls:
       -   - R
           - 0
+  - tm: 9.2*PER
+    vls:
+      -   - L
+          - 1
+      -   - D
+          - 1
   - tm: 10.2*PER
     vls:
       -   - D
@@ -52,14 +62,10 @@ TimeSpcs:
     vls:
       -   - L
           - 0
-  - tm: 9.2*PER
-    vls:
-      -   - L
-          - 1
-      -   - D
-          - 1
 SaveNds:
   - name: QP
     format: b
   - name: QN
     format: b
+generated: true
+module: TST_LR_4X2
