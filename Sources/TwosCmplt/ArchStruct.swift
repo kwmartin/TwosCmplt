@@ -184,7 +184,7 @@ public final class ArchStruct {
         case .cla:                                                 // _cla
             let n = c.wA, m = (1 << n) - 1
             let t = p(Self.rA) + p(Self.rB)
-            o[Self.oG] = t >> n; o[Self.oP] = (p(Self.rA) ^ p(Self.rB)) == m ? 1 : 0
+            o[Self.oG] = t >> n; o[Self.oP] = (p(Self.rA) | p(Self.rB)) == m ? 1 : 0
             o[Self.oS] = (t + p(Self.rCI)) & m; o[Self.oCO] = (t + p(Self.rCI)) >> n
         }
     }

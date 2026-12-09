@@ -168,7 +168,7 @@ extension ArchStruct {
             case .cla:                             // _cla
                 let n = c.wA, m = (1 << n) - 1, a = P(Self.rA), b = P(Self.rB), ci = P(Self.rCI)
                 body.append("let t = \(a) + \(b)")
-                o[Self.oG] = "t >> \(n)"; o[Self.oP] = "(\(a) ^ \(b)) == \(m) ? 1 : 0"
+                o[Self.oG] = "t >> \(n)"; o[Self.oP] = "(\(a) | \(b)) == \(m) ? 1 : 0"
                 o[Self.oS] = "(t + \(ci)) & \(m)"; o[Self.oCO] = "(t + \(ci)) >> \(n)"
             }
             for j in 0..<c.nOut {
