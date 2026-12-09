@@ -122,6 +122,17 @@ let package = Package(
                 .linkedLibrary("m")
             ]
         ),
+        // Runs the YAML unit-test vectors tests/twoscmplt_vectors.yaml (CarrySave repo) against
+        // this library, comparing with the frozen expectations generated from the Python reference
+        // (2026-12-09); the Python runner of the same vectors is CarrySave
+        // tests/test_twoscmplt_vectors.py
+        .executableTarget(
+            name: "TwosCmpltVectors",
+            dependencies: ["TwosCmplt", "Yams"],
+            linkerSettings: [
+                .linkedLibrary("m")
+            ]
+        ),
         .testTarget(
             name: "TwosCmpltTests",
             dependencies: ["TwosCmplt"],
