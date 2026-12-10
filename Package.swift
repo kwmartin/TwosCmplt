@@ -133,6 +133,15 @@ let package = Package(
                 .linkedLibrary("m")
             ]
         ),
+        // Per-operation timings for the speed comparison with the Julia library (TwosCmpltLib
+        // bench/bench.jl, 2026-12-09); run: swift build -c release --product TwosCmpltBench
+        .executableTarget(
+            name: "TwosCmpltBench",
+            dependencies: ["TwosCmplt"],
+            linkerSettings: [
+                .linkedLibrary("m")
+            ]
+        ),
         .testTarget(
             name: "TwosCmpltTests",
             dependencies: ["TwosCmplt"],
