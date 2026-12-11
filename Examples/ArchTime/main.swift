@@ -16,7 +16,7 @@ struct GateJ: Decodable {
   let tau: Double; let oneHot: [Int]; let rank: [Int]; let trans: [TransJ]
 }
 struct FlopJ: Decodable {
-  let name: String; let next: Int; let pD: Int; let pT: Int; let pL: Int; let ck: Int; let clr: Int; let alEn: Int
+  let name: String; let next: Int; let pD: Int; let pT: Int; let pL: Int; let pJ: Int; let pK: Int; let ck: Int; let clr: Int; let alEn: Int
   let alVal: Int; let initPin: Int; let initVal: Int; let gated: Bool; let cState: Double; let cClkb: Double
   let leak: Double; let hold: Double; let data: [Int]; let dataNames: [String]; let setup: [[Double]]
 }
@@ -205,7 +205,8 @@ final class Sim {
       switch ft.next {
       case 0: qq = p[ins[ft.pD]]
       case 1: qq = qq ^ p[ins[ft.pT]]
-      default: qq = p[ins[ft.pL]] != 0 ? p[ins[ft.pD]] : qq
+      case 2: qq = p[ins[ft.pL]] != 0 ? p[ins[ft.pD]] : qq
+      default: qq = qq != 0 ? (p[ins[ft.pK]] ^ 1) : p[ins[ft.pJ]]   // jk: Q ? ~K : J (lib/tp_sim.py NEXT)
       }
       if ft.clr >= 0 && atEdge(ins[ft.clr]) != 0 { qq = 0 }
       if ft.alEn >= 0 && atEdge(ins[ft.alEn]) != 0 { qq = atEdge(ins[ft.alVal]) }
