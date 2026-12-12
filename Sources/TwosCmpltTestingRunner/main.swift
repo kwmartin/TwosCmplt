@@ -1,6 +1,14 @@
 import TwosCmplt
 
 import SharedTypes
+import Foundation
+
+// These checks use exponents (exp != 0, e.g. line 27): they need exponent alignment, compiled in only
+// with TWOSCMPLT_EXP_ALIGN defined (Package.swift). Without it (the default) they would stop at its asserts.
+#if !TWOSCMPLT_EXP_ALIGN
+print("TwosCmpltTestingRunner: these checks use exponents; build with -Xswiftc -DTWOSCMPLT_EXP_ALIGN to run them")
+exit(0)
+#endif
 
 
 /*

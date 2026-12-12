@@ -21,6 +21,9 @@ let C = TwoCmplt(value: 255, nbits: 8)
 let D = TwoCmplt(value: 1, nbits: 8)
 let csAC: [TwoCmplt] = [C, C, C]   // constant: passed by copy-on-write, not rebuilt per call
 nonisolated(unsafe) var sink = 0   // Int (= Int64 here); the DCE guard, printed at the end
+// Operands pass through an opaque call so the optimizer cannot compute a constant operation once,
+// outside the loop (it did once TwoCmplt became plain data, 2026-12-12); noop measures this call.
+@_optimize(none) @inline(never) func ob<T>(_ x: T) -> T { x }
 
 func benchTwoCmplt(_ name: String, _ iters: Int, _ f: () -> TwoCmplt) {
     var times = [Double]()
@@ -51,29 +54,29 @@ func benchScalar(_ name: String, _ iters: Int, _ f: () -> Int) {
 }
 
 print("op             ns/op (Swift release, median of 9)")
-benchTwoCmplt("noop",      10_000_000) { A }   // harness baseline: loop + closure + sink only
-benchTwoCmplt("add",       10_000_000) { A + B }
-benchTwoCmplt("sub",       10_000_000) { A - B }
-benchTwoCmplt("mul",       10_000_000) { A * B }
-benchTwoCmplt("multN r8",  10_000_000) { TwoCmplt.multN(lhs: A, rhs: B, rshift: 8) }
-benchTwoCmplt("divq",      10_000_000) { A / B }
-benchTwoCmplt("fdivq",     10_000_000) { A.floorDiv(B) }
-benchTwoCmplt("remq",      10_000_000) { A % B }
-benchTwoCmplt("floormodq", 10_000_000) { A.floorMod(B) }
-benchTwoCmplt("and",       10_000_000) { A & B }
-benchTwoCmplt("or",        10_000_000) { A | B }
-benchTwoCmplt("xor",       10_000_000) { A ^ B }
-benchTwoCmplt("shl",       10_000_000) { A << 3 }
-benchTwoCmplt("shr",       10_000_000) { A >> 3 }
-benchTwoCmplt("addI",      10_000_000) { A + 7 }
-benchTwoCmplt("slct",      10_000_000) { A.slctBts(15, 8) }
-benchTwoCmplt("join",      10_000_000) { C.joinBts(reg: D) }
-benchTwoCmplt("csA3",       5_000_000) { TwoCmplt.csAdd(csin: csAC).sum }
-benchTwoCmplt("csAddN x4",  2_000_000) { TwoCmplt.csAddN(csin: [C, C, C, C]) }
-benchTwoCmplt("sgnd",      10_000_000) { A.sgnd() }
-benchTwoCmplt("resize",    10_000_000) { A.resize(24) }
-benchTwoCmplt("trunc",     10_000_000) { A.trunc(8) }
-benchTwoCmplt("concat",     1_000_000) { TwoCmplt.concatSegs(segs: [.two(C), .two(D), .int(7)]) }
-benchScalar("toDbl",       10_000_000) { Int(A.toDbl().bitPattern) }
-benchScalar("hex",          1_000_000) { A.hex().utf8.count }
+benchTwoCmplt("noop",      10_000_000) { ob(A) }   // harness baseline: loop + closure + sink only
+benchTwoCmplt("add",       10_000_000) { ob(A) + ob(B) }
+benchTwoCmplt("sub",       10_000_000) { ob(A) - ob(B) }
+benchTwoCmplt("mul",       10_000_000) { ob(A) * ob(B) }
+benchTwoCmplt("multN r8",  10_000_000) { TwoCmplt.multN(lhs: ob(A), rhs: ob(B), rshift: 8) }
+benchTwoCmplt("divq",      10_000_000) { ob(A) / ob(B) }
+benchTwoCmplt("fdivq",     10_000_000) { ob(A).floorDiv(ob(B)) }
+benchTwoCmplt("remq",      10_000_000) { ob(A) % ob(B) }
+benchTwoCmplt("floormodq", 10_000_000) { ob(A).floorMod(ob(B)) }
+benchTwoCmplt("and",       10_000_000) { ob(A) & ob(B) }
+benchTwoCmplt("or",        10_000_000) { ob(A) | ob(B) }
+benchTwoCmplt("xor",       10_000_000) { ob(A) ^ ob(B) }
+benchTwoCmplt("shl",       10_000_000) { ob(A) << 3 }
+benchTwoCmplt("shr",       10_000_000) { ob(A) >> 3 }
+benchTwoCmplt("addI",      10_000_000) { ob(A) + 7 }
+benchTwoCmplt("slct",      10_000_000) { ob(A).slctBts(15, 8) }
+benchTwoCmplt("join",      10_000_000) { ob(C).joinBts(reg: ob(D)) }
+benchTwoCmplt("csA3",       5_000_000) { TwoCmplt.csAdd(csin: ob(csAC)).sum }
+benchTwoCmplt("csAddN x4",  2_000_000) { TwoCmplt.csAddN(csin: [ob(C), ob(C), ob(C), ob(C)]) }
+benchTwoCmplt("sgnd",      10_000_000) { ob(A).sgnd() }
+benchTwoCmplt("resize",    10_000_000) { ob(A).resize(24) }
+benchTwoCmplt("trunc",     10_000_000) { ob(A).trunc(8) }
+benchTwoCmplt("concat",     1_000_000) { TwoCmplt.concatSegs(segs: [.two(ob(C)), .two(ob(D)), .int(7)]) }
+benchScalar("toDbl",       10_000_000) { Int(ob(A).toDbl().bitPattern) }
+benchScalar("hex",          1_000_000) { ob(A).hex().utf8.count }
 print("sink (DCE guard): \(sink)")

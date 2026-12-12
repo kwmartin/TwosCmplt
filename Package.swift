@@ -28,6 +28,8 @@ let package = Package(
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
+        // Exponent alignment (2026-12-12) is compiled in only with .define("TWOSCMPLT_EXP_ALIGN") in the
+        // swiftSettings of BOTH SharedTypes and TwosCmplt; undefined (now) every exp must be 0.
         // Runtime exclusivity checks off (2026-12-12): Swift 6.4.3 with them on made ArchSim 26-58 % slower than
         // 6.2.1; off, it is 14-20 % faster (SimLib docs/Fast_Simulation.md, Swift section). Outputs unchanged.
         .target(name: "SharedTypes", swiftSettings: [.unsafeFlags(["-enforce-exclusivity=unchecked"])]),

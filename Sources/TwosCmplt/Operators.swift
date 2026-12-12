@@ -1,6 +1,30 @@
 // In TwosCmplt/Operators.swift
 import SharedTypes
 
+// Exponent alignment (designer, 2026-12-12): compiled in only when TWOSCMPLT_EXP_ALIGN is defined
+// (Package.swift: swiftSettings .define("TWOSCMPLT_EXP_ALIGN") for the TwosCmplt target). Undefined,
+// the default, every exp must be 0 (checked by assert in debug builds) and no operator pays for aligning.
+// Kept for a later pseudo-floating-point extension.
+@inline(__always) func alignedInts(_ lhs: TwoCmplt, _ rhs: TwoCmplt) -> (Int, Int) {
+#if TWOSCMPLT_EXP_ALIGN
+    if lhs.exp > rhs.exp { return (lhs.toInt(), rhs.toInt() << (lhs.exp - rhs.exp)) }
+    if lhs.exp < rhs.exp { return (lhs.toInt() << (rhs.exp - lhs.exp), rhs.toInt()) }
+#else
+    assert(lhs.exp == 0 && rhs.exp == 0, "exp \(lhs.exp), \(rhs.exp) != 0: build with TWOSCMPLT_EXP_ALIGN defined")
+#endif
+    return (lhs.toInt(), rhs.toInt())
+}
+
+/// An Int operand scaled to exp (an integer counts at the TwoCmplt's exp).
+@inline(__always) func scaledInt(_ n: Int, _ exp: Int) -> Int {
+#if TWOSCMPLT_EXP_ALIGN
+    return n << exp
+#else
+    assert(exp == 0, "exp \(exp) != 0: build with TWOSCMPLT_EXP_ALIGN defined")
+    return n
+#endif
+}
+
 
 infix operator >> : BitwiseShiftPrecedence
 infix operator << : BitwiseShiftPrecedence
@@ -38,17 +62,7 @@ public func == (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > rhs.exp {
-        rval = rhs.toInt() << (lhs.exp - rhs.exp)
-        lval = lhs.toInt()
-    } else if lhs.exp < rhs.exp {
-        rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.exp - lhs.exp)
-    } else {
-        rval = rhs.toInt()
-        lval = lhs.toInt()
-    }
+    let (lval, rval) = alignedInts(lhs, rhs)
     var rtrn = lval == rval ? true : false
     rtrn = rhs.nbits != lhs.nbits ? false : rtrn
     return rtrn
@@ -64,17 +78,7 @@ public func < (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > rhs.exp {
-        rval = rhs.toInt() << (lhs.exp - rhs.exp)
-        lval = lhs.toInt()
-    } else if lhs.exp < rhs.exp {
-        rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.exp - lhs.exp)
-    } else {
-        rval = rhs.toInt()
-        lval = lhs.toInt()
-    }
+    let (lval, rval) = alignedInts(lhs, rhs)
     let rtrn = lval < rval ? true : false
     return rtrn
 }
@@ -92,14 +96,7 @@ public func < (lhs: TwoCmplt, rhs: Int) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > 0 {
-        rval = rhs << lhs.exp
-        lval = lhs.toInt()
-    } else {
-        rval = rhs
-        lval = lhs.toInt()
-    }
+    let lval = lhs.toInt(), rval = scaledInt(rhs, lhs.exp)
     let rtrn = lval < rval ? true : false
     return rtrn
 }
@@ -131,11 +128,18 @@ public func < (lhs: TwoCmplt, rhs: Int) -> Bool {
  * States.addMode == .saturate clamps an overflowing result to the nearest representable value.
  */
 func addSub(_ lhs: TwoCmplt, _ rval: Int, rnbits: Int, rexp: Int, rsigned: Bool, sub: Bool) -> TwoCmplt {
+#if !TWOSCMPLT_EXP_ALIGN
+    // Exponent alignment compiled out (TWOSCMPLT_EXP_ALIGN undefined, the default): every exp is equal.
+    assert(lhs.exp == rexp, "addSub: exp \(lhs.exp) != \(rexp); build with TWOSCMPLT_EXP_ALIGN defined")
+    return addSubVals(lhs.sval, rval, nbits: max(lhs.nbits, rnbits), exp: lhs.exp,
+                      signed: lhs.signed || rsigned, sub: sub)
+#else
     let oexp = max(lhs.exp, rexp)
     let a = lhs.sval << (oexp - lhs.exp)
     let b = rval << (oexp - rexp)
     let nbits = max(lhs.nbits + (oexp - lhs.exp), rnbits + (oexp - rexp))
     return addSubVals(a, b, nbits: nbits, exp: oexp, signed: lhs.signed || rsigned, sub: sub)
+#endif
 }
 
 /// The add/subtract on aligned values a, b (a - b when sub), with addSub's flags and saturation.
@@ -172,7 +176,7 @@ public func + (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  */
 public func + (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
     // The Int is an integer: scaled to lhs.exp; it counts as signed when negative
-    return addSub(lhs, rhs << lhs.exp, rnbits: lhs.nbits, rexp: lhs.exp, rsigned: rhs < 0, sub: false)
+    return addSub(lhs, scaledInt(rhs, lhs.exp), rnbits: lhs.nbits, rexp: lhs.exp, rsigned: rhs < 0, sub: false)
 }
 
 /**
@@ -292,7 +296,7 @@ public func - (lhs: TwoCmplt, rhs: TwoCmplt) -> TwoCmplt {
  * - Returns TwoCmplt: lhs - rhs
 */
 public func - (lhs: TwoCmplt, rhs: Int) -> TwoCmplt {
-    return addSub(lhs, rhs << lhs.exp, rnbits: lhs.nbits, rexp: lhs.exp, rsigned: rhs < 0, sub: true)
+    return addSub(lhs, scaledInt(rhs, lhs.exp), rnbits: lhs.nbits, rexp: lhs.exp, rsigned: rhs < 0, sub: true)
 }
 
 /**
@@ -380,7 +384,7 @@ public func * (lhs: Int, rhs: TwoCmplt) -> TwoCmplt {
 }
 
 public func - (lhs: Int, rhs: TwoCmplt) -> TwoCmplt {
-    return addSubVals(lhs << rhs.exp, rhs.sval, nbits: rhs.nbits, exp: rhs.exp,
+    return addSubVals(scaledInt(lhs, rhs.exp), rhs.sval, nbits: rhs.nbits, exp: rhs.exp,
                       signed: rhs.signed || lhs < 0, sub: true)
 }
 
@@ -394,17 +398,7 @@ public func <= (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > rhs.exp {
-        rval = rhs.toInt() << (lhs.exp - rhs.exp)
-        lval = lhs.toInt()
-    } else if lhs.exp < rhs.exp {
-        rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.exp - lhs.exp)
-    } else {
-        rval = rhs.toInt()
-        lval = lhs.toInt()
-    }
+    let (lval, rval) = alignedInts(lhs, rhs)
     let rtrn = lval <= rval ? true : false
     return rtrn
 }
@@ -419,14 +413,7 @@ public func <= (lhs: TwoCmplt, rhs: Int) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > 0 {
-        rval = rhs << lhs.exp
-        lval = lhs.toInt()
-    } else {
-        rval = rhs
-        lval = lhs.toInt()
-    }
+    let lval = lhs.toInt(), rval = scaledInt(rhs, lhs.exp)
     let rtrn = lval <= rval ? true : false
     return rtrn
 }
@@ -441,17 +428,7 @@ public func > (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > rhs.exp {
-        rval = rhs.toInt() << (lhs.exp - rhs.exp)
-        lval = lhs.toInt()
-    } else if lhs.exp < rhs.exp {
-        rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.exp - lhs.exp)
-    } else {
-        rval = rhs.toInt()
-        lval = lhs.toInt()
-    }
+    let (lval, rval) = alignedInts(lhs, rhs)
     let rtrn = lval > rval ? true : false
     return rtrn
 }
@@ -466,14 +443,7 @@ public func > (lhs: TwoCmplt, rhs: Int) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > 0 {
-        rval = rhs << lhs.exp
-        lval = lhs.toInt()
-    } else {
-        rval = rhs
-        lval = lhs.toInt()
-    }
+    let lval = lhs.toInt(), rval = scaledInt(rhs, lhs.exp)
     let rtrn = lval > rval ? true : false
     return rtrn
 }
@@ -488,17 +458,7 @@ public func >= (lhs: TwoCmplt, rhs: TwoCmplt) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > rhs.exp {
-        rval = rhs.toInt() << (lhs.exp - rhs.exp)
-        lval = lhs.toInt()
-    } else if lhs.exp < rhs.exp {
-        rval = rhs.toInt()
-        lval = lhs.toInt() << (rhs.exp - lhs.exp)
-    } else {
-        rval = rhs.toInt()
-        lval = lhs.toInt()
-    }
+    let (lval, rval) = alignedInts(lhs, rhs)
     let rtrn = lval >= rval ? true : false
     return rtrn
 }
@@ -513,14 +473,7 @@ public func >= (lhs: TwoCmplt, rhs: Int) -> Bool {
     /*
     First align to equivalent precision, then check comparison
     */
-    let lval, rval: Int
-    if lhs.exp > 0 {
-        rval = rhs << lhs.exp
-        lval = lhs.toInt()
-    } else {
-        rval = rhs
-        lval = lhs.toInt()
-    }
+    let lval = lhs.toInt(), rval = scaledInt(rhs, lhs.exp)
     let rtrn = lval >= rval ? true : false
     return rtrn
 }

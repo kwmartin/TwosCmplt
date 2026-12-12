@@ -37,7 +37,6 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
     public var signed: Bool = false // effects carry extension
     public var ovflw: Bool = false // not necessarily cleared; for now clear if using
     public var crry: Bool = false // not usually set to 0 when no crry
-    public var repr: String = ""
 
     /**
      * initialize two's complement variable setting the value using value:.
@@ -267,7 +266,14 @@ public struct TwoCmplt: CustomStringConvertible, Equatable {
         let x = self.value
         let n = self.nbits
         let val: Int
+#if TWOSCMPLT_EXP_ALIGN
+        // Note (2026-12-12): >> binds tighter than -, so only the sign term is shifted here; wrong for a
+        // negative signed value when exp > 0. Unused while every exp is 0; fix before using exponents.
         val = self.signed ? (x&((1<<(n-1))-1)) - (x&(1<<(n-1))) >> self.exp : x >> self.exp
+#else
+        assert(self.exp == 0, "exp \(self.exp) != 0: build with TWOSCMPLT_EXP_ALIGN defined")
+        val = self.signed ? (x&((1<<(n-1))-1)) - (x&(1<<(n-1))) : x
+#endif
         return val
     }
 
