@@ -39,6 +39,13 @@ Designer, 2026-12-04:
    remaining. At the end of each step, one line: that step's time, total elapsed, expected remaining. The Monitor
    reads a status file Claude updates at each step (`/home/Dropbox/programming/Swift/TwosCmplt/tools/task_progress.sh`, section 3).
 
+8) **Never recompute a result whose inputs have not changed** (designer, 2026-12-12: "Python should be simulated if
+   needed, otherwise the previous times for Python should be used"). Before a run, ask which of its parts can
+   differ from the last run: only those run. A reference (Python against a port) is kept with the content hashes of
+   every file it read and reused while they match; automate the test where it is simple (CarrySave
+   `tools/tp_ports_check.py`, 2026-12-12). Learned when a check of a Julia upgrade re-ran unchanged Python references
+   for about 8 minutes, and their seconds were reported as if they were information.
+
 ## 3. Commands
 
 Examples from TwosCmplt; in other projects use the equivalents (two short runs whose difference gives the time per
