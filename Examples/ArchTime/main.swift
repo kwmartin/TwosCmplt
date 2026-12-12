@@ -125,6 +125,11 @@ final class Sim {
   let q: UnsafeMutablePointer<UInt8>, qInit: UnsafeMutablePointer<Bool>, pend: UnsafeMutablePointer<Int>
   let tStamp: UnsafeMutablePointer<Int>, tVal: UnsafeMutablePointer<Double>
   var tList: [Int] = [], halfId = 0
+  // skipping unchanged gates (TpJulia d182283): per gate leaf the leakage of one half in its current input
+  // state (NaN = not known); fan-out, net n drives leaves fo[foOff[n] ..< foOff[n + 1]]; dStamp[li] ==
+  // halfId when one of leaf li's inputs has changed in this half
+  let lkHalf: UnsafeMutablePointer<Double>, foOff: UnsafeMutablePointer<Int>, fo: UnsafeMutablePointer<Int>
+  let dStamp: UnsafeMutablePointer<Int>
   let last: UnsafeMutablePointer<Double>
   var t0 = 0.0, period = 0
   // scratch of one gate: its changes (time, input), transition steps (time, state), output times
@@ -160,6 +165,14 @@ final class Sim {
     v = buf(nNets, UInt8(0)); old = buf(nNets, UInt8(0))
     q = buf(nLeaves, UInt8(0)); qInit = buf(nLeaves, false); pend = buf(nLeaves, -1)
     tStamp = buf(nNets, 0); tVal = buf(nNets, 0.0); last = buf(nNets, -Double.infinity)
+    var off = [Int](repeating: 0, count: nNets + 1)
+    for n in ins { off[n + 1] += 1 }
+    for n in 0..<nNets { off[n + 1] += off[n] }
+    var f = [Int](repeating: 0, count: max(1, ins.count)), pos = off
+    for li in 0..<r.leaves.count {
+      for i in inOff[li]..<inOff[li + 1] { f[pos[ins[i]]] = li; pos[ins[i]] += 1 }
+    }
+    lkHalf = buf(nLeaves, Double.nan); foOff = buf(off); fo = buf(f); dStamp = buf(nLeaves, 0)
     let mi = max(1, r.gates.map { $0.nin }.max() ?? 1), mo = max(1, r.gates.map { $0.nout }.max() ?? 1)
     chT = buf(mi, 0.0); chP = buf(mi, 0)
     stT = buf(mi + 2, 0.0); stS = buf(mi + 2, 0); outT = buf(mo, Double.nan)
@@ -175,7 +188,10 @@ final class Sim {
   }
   @inline(__always) func inT(_ n: Int) -> Bool { tStamp[n] == halfId }
   @inline(__always) func setT(_ n: Int, _ x: Double) {
-    if tStamp[n] != halfId { tStamp[n] = halfId; tList.append(n) }
+    if tStamp[n] != halfId {
+      tStamp[n] = halfId; tList.append(n)
+      for j in foOff[n]..<foOff[n + 1] { dStamp[fo[j]] = halfId }
+    }
     tVal[n] = x
   }
   @inline(__always) func state(_ a: UnsafeMutablePointer<UInt8>, _ li: Int) -> Int {
@@ -249,6 +265,7 @@ final class Sim {
             throw missing("\(r.leaves[li].name) (\(g.name)): selects not one-hot at power-up; no start value for its output")
           }
           try gateOut(li, g, s)
+          lkHalf[li] = g.leak[s] * per / 2 * 1e-6
         }
       }
       endPowerUpHalf()
@@ -296,8 +313,15 @@ final class Sim {
     }
     for li in 0..<nLeaves {
       if lFlop[li] { try flopHalf(li, h); continue }
-      let g = gates[lType[li]]
       let base = pend[li]
+      if base < 0 && dStamp[li] != halfId && !lkHalf[li].isNaN {
+        // no input changed this half: outputs and leakage as before (TpJulia d182283)
+        let el = lkHalf[li]
+        for k in lOutOff[li]..<lOutOff[li + 1] { v[lOuts[k]] = old[lOuts[k]] }
+        eLeak += el; addLeaf(li, LK, el)
+        continue
+      }
+      let g = gates[lType[li]]
       let ins = lIns + lInOff[li]
       let s = state(v, li)
       if g.hasOH && (s & g.ohMask).nonzeroBitCount != 1 {
@@ -312,7 +336,7 @@ final class Sim {
       try gateOut(li, g, s)
       let el = g.leak[s] * per / 2 * 1e-6
       if el.isNaN { throw missing("\(r.leaves[li].name) (\(g.name)): no leakage for state \(s)") }
-      eLeak += el; addLeaf(li, LK, el)
+      eLeak += el; addLeaf(li, LK, el); lkHalf[li] = el
       var cur: Int
       var nc = 0
       if base >= 0 {
