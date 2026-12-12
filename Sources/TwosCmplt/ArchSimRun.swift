@@ -56,5 +56,9 @@ extension ArchStruct {
             if steps { s.recycle(nxt) } else { if let o = state { s.recycle(o) }; state = nxt }
         }
         flush()
+        if ProcessInfo.processInfo.environment["ARCHSIM_STATS"] != nil {   // the work counters (as checkLdi's line)
+            FileHandle.standardError.write(Data(String(format: "evaluations per period %.1f (all levels), sub-cell steps %d of which %d from the result cache (%.1f %%)\n",
+                Double(nEval) / Double(max(1, seq.count)), nSubCalls, nSubHits, 100 * Double(nSubHits) / Double(max(1, nSubCalls))).utf8))
+        }
     }
 }
