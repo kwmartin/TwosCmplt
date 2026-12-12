@@ -33,6 +33,8 @@ extension ArchStruct {
 
     /// runs one request; writes the result text to out
     public static func runRequest(_ req: [String: Any], out: FileHandle) throws {
+        // ARCH_NOCACHE set: the sub-cell result cache off (callSub), to measure what it gains (as checkLdi)
+        if ProcessInfo.processInfo.environment["ARCH_NOCACHE"] != nil { ArchStruct.useCache = false }
         guard let yml = req["yml"] as? String else { throw NSError(domain: "ArchSim", code: 2, userInfo: [NSLocalizedDescriptionKey: "request without yml"]) }
         let s = get(URL(fileURLWithPath: yml), useModels: req["use_models"] as? Bool ?? true)
         let seq = req["inputs"] as? [[String: String]] ?? []
