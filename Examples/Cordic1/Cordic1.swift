@@ -27,7 +27,7 @@ import ExamplesShared
  *   The equation governing the frequency of oscillation is K = 2*sin(pi*f0) where f0 is a fraction; for
  *   example, if the oscillation period 16 clock cycles, take f0 = 1/16.
  *
- * - Parameter N: The number of periods to simulat for
+ * - Parameter N: The number of periods to simulate for
  *
  * - Parameter accum: added to 24-bit TwoCmplt variable X2 each clock period. The carry-out of X2 is
 *    added to coeff to give much greater resolution on the frequency of oscillation.
