@@ -10,6 +10,20 @@ extension ArchStruct {
         "KM_COEFF_MUX4": (0xb5d075e6da1fa787, 5),
         "CSA28_A3": (0x9fa1f0f5fd012a59, 6),
         "CSA28_A2S1E": (0xb2f96c1d3a0bdf0b, 7),
+        "CMPLX_FLTR3E": (0xf1799ebd8405e640, 8),
+        "KM_COEFF_GEN5": (0x6b4ac6e44fed2592, 9),
+        "CMPLX_FLTR3D": (0x80ce22e531e18fa9, 10),
+        "CMPLX_REG2": (0xdf5b8e3a36e9b874, 11),
+        "KM_CMPLX_MULT4": (0xa8bba8b37d3aa981, 12),
+        "KM_CS_MULT3": (0x7d4245b3ea153a17, 13),
+        "KM_COEFF_MUX3": (0x2b27dcc0894e7d92, 14),
+        "CSA16_A3": (0xb9ada2415749faa8, 15),
+        "KM_REGS20": (0x4e578751fbcd1538, 16),
+        "CX_CSA2MC2": (0xd0e4f1fd1b932bd7, 17),
+        "CX_CSADD2": (0xe925679934644b2b, 18),
+        "CX_CSA2M2": (0xab43e7f2c2d53ace, 19),
+        "CMPLX_RSNTR1": (0x260198711b733224, 20),
+        "CMPLX_REG3": (0x516f288807d79a51, 21),
     ]
 
     @inline(never) static func gen0_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
@@ -3680,6 +3694,2795 @@ extension ArchStruct {
         _ = (cprev, dprev, dhas)
     }
 
+    @inline(never) static func gen8_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // FLTR[0] moore
+            let (r, _) = s.callSub(3, 0, 2, false, state?.subs[2])
+            s.rcopy(r, v, 7)
+        }
+        do { // BUF_0[0] buf
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // GENR[0] sub
+            let (r, ns) = s.callSub(1, 0, 0, true, state?.subs[0])
+            s.subst[0] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 3)
+        }
+        do { // GENQ[0] sub
+            let (r, ns) = s.callSub(2, 0, 1, true, state?.subs[1])
+            s.subst[1] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 5)
+        }
+    }
+    /// CMPLX_FLTR3E: 4 instance indices
+    static func gen8(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen8_0(s, v, state)
+    }
+    @inline(never) static func chk8(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem8(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen9_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // X2[0] seq
+            let q: Int = s.cur(0)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[9] = (v[9] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[9] = (v[9] & 0xfffbffffffffffff) | ((o1 & 0x1) &<< 50)
+        }
+        do { // R1[0] seq
+            let q: Int = s.cur(1)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffffffffffffff) | ((o0 & 0xffffff) &<< 56)
+            v[1] = (v[1] & 0xffffffffffff0000) | ((o0 & 0xffffff) &>> 8)
+        }
+        do { // R2[0] seq
+            let q: Int = s.cur(2)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[1] = (v[1] & 0xffffff000000ffff) | ((o0 & 0xffffff) &<< 16)
+        }
+        do { // R3[0] seq
+            let q: Int = s.cur(3)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[1] = (v[1] & 0xffffffffff) | ((o0 & 0xffffff) &<< 40)
+        }
+        do { // R4[0] seq
+            let q: Int = s.cur(4)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[2] = (v[2] & 0xffffffffff000000) | ((o0 & 0xffffff) &<< 0)
+        }
+        do { // R5[0] seq
+            let q: Int = s.cur(5)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[2] = (v[2] & 0xffff000000ffffff) | ((o0 & 0xffffff) &<< 24)
+        }
+        do { // R6[0] seq
+            let q: Int = s.cur(6)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[2] = (v[2] & 0xffffffffffff) | ((o0 & 0xffffff) &<< 48)
+            v[3] = (v[3] & 0xffffffffffffff00) | ((o0 & 0xffffff) &>> 16)
+        }
+        do { // R7[0] seq
+            let q: Int = s.cur(7)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[3] = (v[3] & 0xffffffff000000ff) | ((o0 & 0xffffff) &<< 8)
+        }
+        do { // R8[0] seq
+            let q: Int = s.cur(8)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[3] = (v[3] & 0xff000000ffffffff) | ((o0 & 0xffffff) &<< 32)
+        }
+        do { // R9[0] seq
+            let q: Int = s.cur(9)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[3] = (v[3] & 0xffffffffffffff) | ((o0 & 0xffffff) &<< 56)
+            v[4] = (v[4] & 0xffffffffffff0000) | ((o0 & 0xffffff) &>> 8)
+        }
+        do { // R10[0] seq
+            let q: Int = s.cur(10)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[4] = (v[4] & 0xffffff000000ffff) | ((o0 & 0xffffff) &<< 16)
+        }
+        do { // R11[0] seq
+            let q: Int = s.cur(11)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[4] = (v[4] & 0xffffffffff) | ((o0 & 0xffffff) &<< 40)
+        }
+        do { // R12[0] seq
+            let q: Int = s.cur(12)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[5] = (v[5] & 0xffffffffff000000) | ((o0 & 0xffffff) &<< 0)
+        }
+        do { // R13[0] seq
+            let q: Int = s.cur(13)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[5] = (v[5] & 0xffff000000ffffff) | ((o0 & 0xffffff) &<< 24)
+        }
+        do { // R14[0] seq
+            let q: Int = s.cur(14)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[5] = (v[5] & 0xffffffffffff) | ((o0 & 0xffffff) &<< 48)
+            v[6] = (v[6] & 0xffffffffffffff00) | ((o0 & 0xffffff) &>> 16)
+        }
+        do { // R15[0] seq
+            let q: Int = s.cur(15)
+            let o0 = UInt64(truncatingIfNeeded: q)
+            v[6] = (v[6] & 0xffffffff000000ff) | ((o0 & 0xffffff) &<< 8)
+        }
+        do { // TILO_Z[0] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[9] = (v[9] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // TIHI_H[0] tihi
+            let o0 = UInt64(truncatingIfNeeded: 1)
+            v[6] = (v[6] & 0xffffff7fffffffff) | ((o0 & 0x1) &<< 39)
+        }
+        do { // TILO[23:0][0] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffffeffffffff) | ((o0 & 0x1) &<< 32)
+        }
+        do { // TILO[23:0][1] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffffdffffffff) | ((o0 & 0x1) &<< 33)
+        }
+        do { // TILO[23:0][2] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffffbffffffff) | ((o0 & 0x1) &<< 34)
+        }
+        do { // TILO[23:0][3] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffff7ffffffff) | ((o0 & 0x1) &<< 35)
+        }
+        do { // TILO[23:0][4] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffffefffffffff) | ((o0 & 0x1) &<< 36)
+        }
+        do { // TILO[23:0][5] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffffdfffffffff) | ((o0 & 0x1) &<< 37)
+        }
+        do { // TILO[23:0][6] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffffbfffffffff) | ((o0 & 0x1) &<< 38)
+        }
+        do { // TILO[23:0][7] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffff7fffffffff) | ((o0 & 0x1) &<< 39)
+        }
+        do { // TILO[23:0][8] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffeffffffffff) | ((o0 & 0x1) &<< 40)
+        }
+        do { // TILO[23:0][9] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+        }
+        do { // TILO[23:0][10] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffffbffffffffff) | ((o0 & 0x1) &<< 42)
+        }
+        do { // TILO[23:0][11] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffff7ffffffffff) | ((o0 & 0x1) &<< 43)
+        }
+        do { // TILO[23:0][12] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffefffffffffff) | ((o0 & 0x1) &<< 44)
+        }
+        do { // TILO[23:0][13] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffdfffffffffff) | ((o0 & 0x1) &<< 45)
+        }
+        do { // TILO[23:0][14] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffffbfffffffffff) | ((o0 & 0x1) &<< 46)
+        }
+        do { // TILO[23:0][15] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffff7fffffffffff) | ((o0 & 0x1) &<< 47)
+        }
+        do { // TILO[23:0][16] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffeffffffffffff) | ((o0 & 0x1) &<< 48)
+        }
+        do { // TILO[23:0][17] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+        }
+        do { // TILO[23:0][18] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // TILO[23:0][19] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // TILO[23:0][20] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+        do { // TILO[23:0][21] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // TILO[23:0][22] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xffbfffffffffffff) | ((o0 & 0x1) &<< 54)
+        }
+        do { // TILO[23:0][23] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xff7fffffffffffff) | ((o0 & 0x1) &<< 55)
+        }
+        do { // INV[23:0][0] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+        }
+        do { // INV[23:0][1] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfffffbffffffffff) | ((o0 & 0x1) &<< 42)
+        }
+        do { // INV[23:0][2] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfffff7ffffffffff) | ((o0 & 0x1) &<< 43)
+        }
+        do { // INV[23:0][3] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffffefffffffffff) | ((o0 & 0x1) &<< 44)
+        }
+        do { // INV[23:0][4] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffffdfffffffffff) | ((o0 & 0x1) &<< 45)
+        }
+        do { // INV[23:0][5] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffffbfffffffffff) | ((o0 & 0x1) &<< 46)
+        }
+        do { // INV[23:0][6] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffff7fffffffffff) | ((o0 & 0x1) &<< 47)
+        }
+        do { // INV[23:0][7] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfffeffffffffffff) | ((o0 & 0x1) &<< 48)
+        }
+        do { // INV[23:0][8] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+        }
+        do { // INV[23:0][9] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // INV[23:0][10] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // INV[23:0][11] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+        do { // INV[23:0][12] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 24) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // INV[23:0][13] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 25) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xffbfffffffffffff) | ((o0 & 0x1) &<< 54)
+        }
+        do { // INV[23:0][14] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 26) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xff7fffffffffffff) | ((o0 & 0x1) &<< 55)
+        }
+        do { // INV[23:0][15] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 27) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfeffffffffffffff) | ((o0 & 0x1) &<< 56)
+        }
+        do { // INV[23:0][16] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 28) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfdffffffffffffff) | ((o0 & 0x1) &<< 57)
+        }
+        do { // INV[23:0][17] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 29) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xfbffffffffffffff) | ((o0 & 0x1) &<< 58)
+        }
+        do { // INV[23:0][18] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 30) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xf7ffffffffffffff) | ((o0 & 0x1) &<< 59)
+        }
+        do { // INV[23:0][19] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xefffffffffffffff) | ((o0 & 0x1) &<< 60)
+        }
+        do { // INV[23:0][20] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xdfffffffffffffff) | ((o0 & 0x1) &<< 61)
+        }
+        do { // INV[23:0][21] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0xbfffffffffffffff) | ((o0 & 0x1) &<< 62)
+        }
+        do { // INV[23:0][22] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[6] = (v[6] & 0x7fffffffffffffff) | ((o0 & 0x1) &<< 63)
+        }
+        do { // INV[23:0][23] inv
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: ~p0 & 1)
+            v[7] = (v[7] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+        }
+        do { // A3[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 1) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0xfffff) | (((v[0] &>> 31) & 0x1) &<< 20) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 51) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xfffffffffffffeff) | ((o0 & 0x1) &<< 8)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xfffffff7ffffffff) | ((o1 & 0x1) &<< 35)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xffffffffffffffef) | ((o2 & 0x1) &<< 4)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[8] = (v[8] & 0xffffff000000ffff) | ((o3 & 0xffffff) &<< 16)
+        }
+        do { // A5[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 2) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0xfffff) | (((v[0] &>> 31) & 0x1) &<< 20) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 51) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xfffffffffffffdff) | ((o0 & 0x1) &<< 9)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xffffffefffffffff) | ((o1 & 0x1) &<< 36)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xffffffffffffffdf) | ((o2 & 0x1) &<< 5)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[8] = (v[8] & 0xffffffffff) | ((o3 & 0xffffff) &<< 40)
+        }
+        do { // A7[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 3) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p1 = Int(truncatingIfNeeded: (((v[6] &>> 41) | (v[7] &<< 23)) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[6] &>> 39) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xfffffffffffffbff) | ((o0 & 0x1) &<< 10)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xffffffdfffffffff) | ((o1 & 0x1) &<< 37)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xffffffffffffffbf) | ((o2 & 0x1) &<< 6)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[9] = (v[9] & 0xffffffffff000000) | ((o3 & 0xffffff) &<< 0)
+        }
+        do { // A9[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 3) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0xfffff) | (((v[0] &>> 31) & 0x1) &<< 20) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 51) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xfffffffffffff7ff) | ((o0 & 0x1) &<< 11)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xffffffbfffffffff) | ((o1 & 0x1) &<< 38)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xffffffffffffff7f) | ((o2 & 0x1) &<< 7)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[9] = (v[9] & 0xffff000000ffffff) | ((o3 & 0xffffff) &<< 24)
+        }
+        do { // A15[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 4))
+            let p1 = Int(truncatingIfNeeded: (((v[6] &>> 41) | (v[7] &<< 23)) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[6] &>> 39) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xffffffffffffff7f) | ((o0 & 0x1) &<< 7)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xfffffffbffffffff) | ((o1 & 0x1) &<< 34)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xfffffffffffffff7) | ((o2 & 0x1) &<< 3)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[7] = (v[7] & 0xffffffffffffff) | ((o3 & 0xffffff) &<< 56)
+            v[8] = (v[8] & 0xffffffffffff0000) | ((o3 & 0xffffff) &>> 8)
+        }
+        do { // A11[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 3) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p1 = Int(truncatingIfNeeded: ((v[8] &>> 16) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 51) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xffffffffffffffdf) | ((o0 & 0x1) &<< 5)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xfffffffeffffffff) | ((o1 & 0x1) &<< 32)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xfffffffffffffffd) | ((o2 & 0x1) &<< 1)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[7] = (v[7] & 0xffffffff000000ff) | ((o3 & 0xffffff) &<< 8)
+        }
+        do { // A13[0] cla
+            let p0 = Int(truncatingIfNeeded: (((v[8] &>> 16) & 0x3fffff) &<< 2))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0xfffff) | (((v[0] &>> 31) & 0x1) &<< 20) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 51) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[0] = (v[0] & 0xffffffffffffffbf) | ((o0 & 0x1) &<< 6)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[6] = (v[6] & 0xfffffffdffffffff) | ((o1 & 0x1) &<< 33)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[7] = (v[7] & 0xfffffffffffffffb) | ((o2 & 0x1) &<< 2)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[7] = (v[7] & 0xff000000ffffffff) | ((o3 & 0xffffff) &<< 32)
+        }
+        do { // BUFC[3:0][0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[9] &>> 50) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // BUFC[3:0][1] buf
+            let p0 = Int(truncatingIfNeeded: ((v[9] &>> 50) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffb) | ((o0 & 0x1) &<< 2)
+        }
+        do { // BUFC[3:0][2] buf
+            let p0 = Int(truncatingIfNeeded: ((v[9] &>> 50) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffff7) | ((o0 & 0x1) &<< 3)
+        }
+        do { // BUFC[3:0][3] buf
+            let p0 = Int(truncatingIfNeeded: ((v[9] &>> 50) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xffffffffffffffef) | ((o0 & 0x1) &<< 4)
+        }
+    }
+    /// KM_COEFF_GEN5: 77 instance indices
+    static func gen9(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen9_0(s, v, state)
+    }
+    @inline(never) static func chk9(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        do { // X2[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[0] != 0 { forced[0] = 0; ch = true }
+        }
+        do { // R1[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[1] != 0 { forced[1] = 0; ch = true }
+            if !loaded[1] && cprev[1] == 1 && (((v[0] &>> 1) & 0x1)) == 0 {
+                st[1] = s.seqNext(ic[13], dprev + 4, st[1] != ArchStruct.NONE ? st[1] : 0)
+                loaded[1] = true; ch = true
+            }
+        }
+        do { // R2[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[2] != 0 { forced[2] = 0; ch = true }
+            if !loaded[2] && cprev[2] == 1 && (((v[0] &>> 1) & 0x1)) == 0 {
+                st[2] = s.seqNext(ic[14], dprev + 7, st[2] != ArchStruct.NONE ? st[2] : 0)
+                loaded[2] = true; ch = true
+            }
+        }
+        do { // R3[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[3] != 0 { forced[3] = 0; ch = true }
+            if !loaded[3] && cprev[3] == 1 && (((v[0] &>> 1) & 0x1)) == 0 {
+                st[3] = s.seqNext(ic[15], dprev + 10, st[3] != ArchStruct.NONE ? st[3] : 0)
+                loaded[3] = true; ch = true
+            }
+        }
+        do { // R4[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[4] != 0 { forced[4] = 0; ch = true }
+            if !loaded[4] && cprev[4] == 1 && (((v[0] &>> 1) & 0x1)) == 0 {
+                st[4] = s.seqNext(ic[16], dprev + 13, st[4] != ArchStruct.NONE ? st[4] : 0)
+                loaded[4] = true; ch = true
+            }
+        }
+        do { // R5[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[5] != 0 { forced[5] = 0; ch = true }
+            if !loaded[5] && cprev[5] == 1 && (((v[0] &>> 2) & 0x1)) == 0 {
+                st[5] = s.seqNext(ic[17], dprev + 16, st[5] != ArchStruct.NONE ? st[5] : 0)
+                loaded[5] = true; ch = true
+            }
+        }
+        do { // R6[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[6] != 0 { forced[6] = 0; ch = true }
+            if !loaded[6] && cprev[6] == 1 && (((v[0] &>> 2) & 0x1)) == 0 {
+                st[6] = s.seqNext(ic[18], dprev + 19, st[6] != ArchStruct.NONE ? st[6] : 0)
+                loaded[6] = true; ch = true
+            }
+        }
+        do { // R7[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[7] != 0 { forced[7] = 0; ch = true }
+            if !loaded[7] && cprev[7] == 1 && (((v[0] &>> 2) & 0x1)) == 0 {
+                st[7] = s.seqNext(ic[19], dprev + 22, st[7] != ArchStruct.NONE ? st[7] : 0)
+                loaded[7] = true; ch = true
+            }
+        }
+        do { // R8[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[8] != 0 { forced[8] = 0; ch = true }
+            if !loaded[8] && cprev[8] == 1 && (((v[0] &>> 2) & 0x1)) == 0 {
+                st[8] = s.seqNext(ic[20], dprev + 25, st[8] != ArchStruct.NONE ? st[8] : 0)
+                loaded[8] = true; ch = true
+            }
+        }
+        do { // R9[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[9] != 0 { forced[9] = 0; ch = true }
+            if !loaded[9] && cprev[9] == 1 && (((v[0] &>> 3) & 0x1)) == 0 {
+                st[9] = s.seqNext(ic[21], dprev + 28, st[9] != ArchStruct.NONE ? st[9] : 0)
+                loaded[9] = true; ch = true
+            }
+        }
+        do { // R10[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[10] != 0 { forced[10] = 0; ch = true }
+            if !loaded[10] && cprev[10] == 1 && (((v[0] &>> 3) & 0x1)) == 0 {
+                st[10] = s.seqNext(ic[22], dprev + 31, st[10] != ArchStruct.NONE ? st[10] : 0)
+                loaded[10] = true; ch = true
+            }
+        }
+        do { // R11[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[11] != 0 { forced[11] = 0; ch = true }
+            if !loaded[11] && cprev[11] == 1 && (((v[0] &>> 3) & 0x1)) == 0 {
+                st[11] = s.seqNext(ic[23], dprev + 34, st[11] != ArchStruct.NONE ? st[11] : 0)
+                loaded[11] = true; ch = true
+            }
+        }
+        do { // R12[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[12] != 0 { forced[12] = 0; ch = true }
+            if !loaded[12] && cprev[12] == 1 && (((v[0] &>> 3) & 0x1)) == 0 {
+                st[12] = s.seqNext(ic[24], dprev + 37, st[12] != ArchStruct.NONE ? st[12] : 0)
+                loaded[12] = true; ch = true
+            }
+        }
+        do { // R13[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[13] != 0 { forced[13] = 0; ch = true }
+            if !loaded[13] && cprev[13] == 1 && (((v[0] &>> 4) & 0x1)) == 0 {
+                st[13] = s.seqNext(ic[25], dprev + 40, st[13] != ArchStruct.NONE ? st[13] : 0)
+                loaded[13] = true; ch = true
+            }
+        }
+        do { // R14[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[14] != 0 { forced[14] = 0; ch = true }
+            if !loaded[14] && cprev[14] == 1 && (((v[0] &>> 4) & 0x1)) == 0 {
+                st[14] = s.seqNext(ic[26], dprev + 43, st[14] != ArchStruct.NONE ? st[14] : 0)
+                loaded[14] = true; ch = true
+            }
+        }
+        do { // R15[0]
+            if (((v[6] &>> 40) & 0x1)) != 0 && forced[15] != 0 { forced[15] = 0; ch = true }
+            if !loaded[15] && cprev[15] == 1 && (((v[0] &>> 4) & 0x1)) == 0 {
+                st[15] = s.seqNext(ic[27], dprev + 46, st[15] != ArchStruct.NONE ? st[15] : 0)
+                loaded[15] = true; ch = true
+            }
+        }
+        return ch
+    }
+    @inline(never) static func rem9(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+        do { // X2[0]
+            cprev[0] = Int(truncatingIfNeeded: (v[0] & 0x1))
+            dprev[0] = Int(truncatingIfNeeded: (v[0] & 0x1))
+            dprev[1] = Int(truncatingIfNeeded: ((v[9] &>> 48) & 0x1))
+            dprev[2] = Int(truncatingIfNeeded: ((v[9] &>> 50) & 0x1))
+            dprev[3] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[0] = true
+        }
+        do { // R1[0]
+            cprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[4] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[5] = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0xfffff) | (((v[0] &>> 31) & 0x1) &<< 20) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            dprev[6] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[1] = true
+        }
+        do { // R2[0]
+            cprev[2] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[7] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[8] = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 1) | (((v[0] &>> 31) & 0x1) &<< 21) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            dprev[9] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[2] = true
+        }
+        do { // R3[0]
+            cprev[3] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[10] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[11] = Int(truncatingIfNeeded: ((v[8] &>> 16) & 0xffffff))
+            dprev[12] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[3] = true
+        }
+        do { // R4[0]
+            cprev[4] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[13] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[14] = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 2) | (((v[0] &>> 31) & 0x1) &<< 22) | (((v[0] &>> 31) & 0x1) &<< 23))
+            dprev[15] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[4] = true
+        }
+        do { // R5[0]
+            cprev[5] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[16] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[17] = Int(truncatingIfNeeded: ((v[8] &>> 40) & 0xffffff))
+            dprev[18] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[5] = true
+        }
+        do { // R6[0]
+            cprev[6] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[19] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[20] = Int(truncatingIfNeeded: (((v[8] &>> 16) & 0x7fffff) &<< 1))
+            dprev[21] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[6] = true
+        }
+        do { // R7[0]
+            cprev[7] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[22] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[23] = Int(truncatingIfNeeded: (v[9] & 0xffffff))
+            dprev[24] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[7] = true
+        }
+        do { // R8[0]
+            cprev[8] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[25] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[26] = Int(truncatingIfNeeded: (((v[0] &>> 12) & 0xfffff) &<< 3) | (((v[0] &>> 31) & 0x1) &<< 23))
+            dprev[27] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[8] = true
+        }
+        do { // R9[0]
+            cprev[9] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[28] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[29] = Int(truncatingIfNeeded: ((v[9] &>> 24) & 0xffffff))
+            dprev[30] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[9] = true
+        }
+        do { // R10[0]
+            cprev[10] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[31] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[32] = Int(truncatingIfNeeded: (((v[8] &>> 40) & 0x7fffff) &<< 1))
+            dprev[33] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[10] = true
+        }
+        do { // R11[0]
+            cprev[11] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[34] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[35] = Int(truncatingIfNeeded: ((v[7] &>> 8) & 0xffffff))
+            dprev[36] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[11] = true
+        }
+        do { // R12[0]
+            cprev[12] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[37] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[38] = Int(truncatingIfNeeded: (((v[8] &>> 16) & 0x3fffff) &<< 2))
+            dprev[39] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[12] = true
+        }
+        do { // R13[0]
+            cprev[13] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[40] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[41] = Int(truncatingIfNeeded: ((v[7] &>> 32) & 0xffffff))
+            dprev[42] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[13] = true
+        }
+        do { // R14[0]
+            cprev[14] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[43] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[44] = Int(truncatingIfNeeded: ((v[9] & 0x7fffff) &<< 1))
+            dprev[45] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[14] = true
+        }
+        do { // R15[0]
+            cprev[15] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[46] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[47] = Int(truncatingIfNeeded: (((v[7] &>> 56) | (v[8] &<< 8)) & 0xffffff))
+            dprev[48] = Int(truncatingIfNeeded: ((v[6] &>> 40) & 0x1))
+            dhas[15] = true
+        }
+    }
+
+    @inline(never) static func gen10_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // CXRG1[0] moore
+            let (r, _) = s.callSub(2, 0, 0, false, state?.subs[0])
+            s.rcopy(r, v, 5)
+        }
+        do { // RG2[0] moore
+            let (r, _) = s.callSub(3, 0, 1, false, state?.subs[1])
+            s.rcopy(r, v, 7)
+        }
+        do { // CXRG3[0] moore
+            let (r, _) = s.callSub(4, 0, 2, false, state?.subs[2])
+            s.rcopy(r, v, 9)
+        }
+        do { // CXRG0[0] moore
+            let (r, _) = s.callSub(5, 0, 3, false, state?.subs[3])
+            s.rcopy(r, v, 11)
+        }
+        do { // BUF_0[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[2] &>> 32) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[2] = (v[2] & 0xfffffffdffffffff) | ((o0 & 0x1) &<< 33)
+        }
+        do { // TILO[1:0][0] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[22] = (v[22] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // TILO[1:0][1] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[22] = (v[22] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // BUF_8[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[19] &>> 40) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[19] = (v[19] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+        }
+        do { // BUF_9[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[19] &>> 19) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[19] = (v[19] & 0xffffffffffefffff) | ((o0 & 0x1) &<< 20)
+        }
+        do { // BUF_11[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[18] &>> 40) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[18] = (v[18] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+        }
+        do { // BUF_12[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[17] &>> 22) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[17] = (v[17] & 0xffffffffff7fffff) | ((o0 & 0x1) &<< 23)
+        }
+        do { // BUF_13[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[17] &>> 43) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[17] = (v[17] & 0xffffefffffffffff) | ((o0 & 0x1) &<< 44)
+        }
+        do { // BUF_14[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[18] &>> 63) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[18] = (v[18] & 0xdfffffffffffffff) | ((o0 & 0x1) &<< 61)
+        }
+        do { // BUF_10[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[18] &>> 61) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[18] = (v[18] & 0xbfffffffffffffff) | ((o0 & 0x1) &<< 62)
+        }
+        do { // CXCS1[0] sub
+            let (r, ns) = s.callSub(13, 0, 4, true, state?.subs[4])
+            s.subst[4] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 27)
+        }
+        do { // CXCS2[0] sub
+            let (r, ns) = s.callSub(14, 0, 5, true, state?.subs[5])
+            s.subst[5] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 29)
+        }
+        do { // CXCS3[0] sub
+            let (r, ns) = s.callSub(15, 0, 6, true, state?.subs[6])
+            s.subst[6] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 31)
+        }
+        do { // CXCS0[0] sub
+            let (r, ns) = s.callSub(16, 0, 7, true, state?.subs[7])
+            s.subst[7] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 33)
+        }
+    }
+    /// CMPLX_FLTR3D: 18 instance indices
+    static func gen10(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen10_0(s, v, state)
+    }
+    @inline(never) static func chk10(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem10(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen11_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // REGR[0] seq
+            let q: Int = s.cur(0)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1048575)
+            v[14] = (v[14] & 0xfffffffffe00001f) | ((o0 & 0xfffff) &<< 5)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[14] = (v[14] & 0xffffe00001ffffff) | ((o1 & 0xfffff) &<< 25)
+        }
+        do { // REGQ[0] seq
+            let q: Int = s.cur(1)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1048575)
+            v[13] = (v[13] & 0xffffffffe00001ff) | ((o0 & 0xfffff) &<< 9)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[13] = (v[13] & 0xfffe00001fffffff) | ((o1 & 0xfffff) &<< 29)
+        }
+        do { // BUFC[0] buf
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // TILO[19:0][0] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xffffdfffffffffff) | ((o0 & 0x1) &<< 45)
+        }
+        do { // TILO[19:0][1] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xffffbfffffffffff) | ((o0 & 0x1) &<< 46)
+        }
+        do { // TILO[19:0][2] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xffff7fffffffffff) | ((o0 & 0x1) &<< 47)
+        }
+        do { // TILO[19:0][3] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfffeffffffffffff) | ((o0 & 0x1) &<< 48)
+        }
+        do { // TILO[19:0][4] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+        }
+        do { // TILO[19:0][5] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // TILO[19:0][6] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // TILO[19:0][7] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+        do { // TILO[19:0][8] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // TILO[19:0][9] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xffbfffffffffffff) | ((o0 & 0x1) &<< 54)
+        }
+        do { // TILO[19:0][10] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xff7fffffffffffff) | ((o0 & 0x1) &<< 55)
+        }
+        do { // TILO[19:0][11] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfeffffffffffffff) | ((o0 & 0x1) &<< 56)
+        }
+        do { // TILO[19:0][12] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfdffffffffffffff) | ((o0 & 0x1) &<< 57)
+        }
+        do { // TILO[19:0][13] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xfbffffffffffffff) | ((o0 & 0x1) &<< 58)
+        }
+        do { // TILO[19:0][14] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xf7ffffffffffffff) | ((o0 & 0x1) &<< 59)
+        }
+        do { // TILO[19:0][15] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xefffffffffffffff) | ((o0 & 0x1) &<< 60)
+        }
+        do { // TILO[19:0][16] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xdfffffffffffffff) | ((o0 & 0x1) &<< 61)
+        }
+        do { // TILO[19:0][17] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0xbfffffffffffffff) | ((o0 & 0x1) &<< 62)
+        }
+        do { // TILO[19:0][18] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[14] = (v[14] & 0x7fffffffffffffff) | ((o0 & 0x1) &<< 63)
+        }
+        do { // TILO[19:0][19] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[15] = (v[15] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+        }
+        do { // MLT[0] sub
+            let (r, ns) = s.callSub(2, 0, 0, true, state?.subs[0])
+            s.subst[0] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 23)
+        }
+    }
+    /// CMPLX_REG2: 24 instance indices
+    static func gen11(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen11_0(s, v, state)
+    }
+    @inline(never) static func chk11(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        do { // REGR[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: (((v[14] &>> 45) | (v[15] &<< 19)) & 0xfffff))
+                if forced[0] != x { forced[0] = x; ch = true }
+            }
+        }
+        do { // REGQ[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: (((v[14] &>> 45) | (v[15] &<< 19)) & 0xfffff))
+                if forced[1] != x { forced[1] = x; ch = true }
+            }
+        }
+        return ch
+    }
+    @inline(never) static func rem11(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+        do { // REGR[0]
+            cprev[0] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[0] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[2] = Int(truncatingIfNeeded: ((v[0] &>> 30) & 0xfffff))
+            dprev[3] = Int(truncatingIfNeeded: (((v[14] &>> 45) | (v[15] &<< 19)) & 0xfffff))
+            dhas[0] = true
+        }
+        do { // REGQ[0]
+            cprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[4] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[5] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[6] = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0xfffff))
+            dprev[7] = Int(truncatingIfNeeded: (((v[14] &>> 45) | (v[15] &<< 19)) & 0xfffff))
+            dhas[1] = true
+        }
+    }
+
+    @inline(never) static func gen12_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // MULT_AC[0] sub
+            let (r, ns) = s.callSub(0, 0, 0, true, state?.subs[0])
+            s.subst[0] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 1)
+        }
+        do { // MULT_BD[0] sub
+            let (r, ns) = s.callSub(1, 0, 1, true, state?.subs[1])
+            s.subst[1] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 3)
+        }
+        do { // MULT_AD[0] sub
+            let (r, ns) = s.callSub(2, 0, 2, true, state?.subs[2])
+            s.subst[2] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 5)
+        }
+        do { // MULT_BC[0] sub
+            let (r, ns) = s.callSub(3, 0, 3, true, state?.subs[3])
+            s.subst[3] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 7)
+        }
+        do { // TILO_Z[0] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[19] = (v[19] & 0xfffffeffffffffff) | ((o0 & 0x1) &<< 40)
+        }
+        do { // CSR0[0] csa_a2s1
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 24) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: (v[0] & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[2] &>> 40) & 0xffffff))
+            let c = ~p2 & 16777215
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 23) & 1) << 24
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[17] = (v[17] & 0xffe000000fffffff) | ((o0 & 0x1ffffff) &<< 28)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[18] = (v[18] & 0xffffff8000003fff) | ((o1 & 0x1ffffff) &<< 14)
+        }
+        do { // CSR1[0] csa_a2s1
+            let p0 = Int(truncatingIfNeeded: ((v[18] &>> 14) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: ((v[17] &>> 28) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[2] &>> 16) & 0xffffff))
+            let c = ~p2 & 16777215
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 23) & 1) << 24
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[17] = (v[17] & 0x1fffffffffffff) | ((o0 & 0x1ffffff) &<< 53)
+            v[18] = (v[18] & 0xffffffffffffc000) | ((o0 & 0x1ffffff) &>> 11)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[18] = (v[18] & 0x7fffffffff) | ((o1 & 0x1ffffff) &<< 39)
+        }
+        do { // CPAR[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[18] &>> 39) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: (((v[17] &>> 53) | (v[18] &<< 11)) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[19] &>> 40) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[3] = (v[3] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[3] = (v[3] & 0xfffffffffffffff7) | ((o1 & 0x1) &<< 3)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[3] = (v[3] & 0xff7fffffffffffff) | ((o2 & 0x1) &<< 55)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[3] = (v[3] & 0xfff000000fffffff) | ((o3 & 0xffffff) &<< 28)
+        }
+        do { // CSQ0[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 8) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: (((v[0] &>> 48) | (v[1] &<< 16)) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: (((v[1] &>> 56) | (v[2] &<< 8)) & 0xffffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 23) & 1) << 24
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[9] = (v[9] & 0xffffffffffffff) | ((o0 & 0x1ffffff) &<< 56)
+            v[10] = (v[10] & 0xfffffffffffe0000) | ((o0 & 0x1ffffff) &>> 8)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[10] = (v[10] & 0x3ffffffffff) | ((o1 & 0x1ffffff) &<< 42)
+            v[11] = (v[11] & 0xfffffffffffffff8) | ((o1 & 0x1ffffff) &>> 22)
+        }
+        do { // CSQ1[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: (((v[10] &>> 42) | (v[11] &<< 22)) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: (((v[9] &>> 56) | (v[10] &<< 8)) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[1] &>> 32) & 0xffffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 23) & 1) << 24
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[10] = (v[10] & 0xfffffc000001ffff) | ((o0 & 0x1ffffff) &<< 17)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[11] = (v[11] & 0xfffffffff0000007) | ((o1 & 0x1ffffff) &<< 3)
+        }
+        do { // CPAQ[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[11] &>> 3) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: ((v[10] &>> 17) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[19] &>> 40) & 0x1))
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 24)
+            v[3] = (v[3] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+            let o1 = UInt64(truncatingIfNeeded: t >> 24)
+            v[3] = (v[3] & 0xfffffffffffffffb) | ((o1 & 0x1) &<< 2)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 16777215 ? 1 : 0)
+            v[3] = (v[3] & 0xffbfffffffffffff) | ((o2 & 0x1) &<< 54)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 16777215)
+            v[3] = (v[3] & 0xfffffffff000000f) | ((o3 & 0xffffff) &<< 4)
+        }
+        do { // XOVFR[0] xor2
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 51) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[3] &>> 50) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1)
+            v[3] = (v[3] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // XOVFQ[0] xor2
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 27) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[3] &>> 26) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1)
+            v[3] = (v[3] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+    }
+    /// KM_CMPLX_MULT4: 13 instance indices
+    static func gen12(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen12_0(s, v, state)
+    }
+    @inline(never) static func chk12(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem12(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen13_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // COEFFMUX[0] sub
+            let (r, ns) = s.callSub(0, 0, 0, true, state?.subs[0])
+            s.subst[0] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 1)
+        }
+        do { // CSA0[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: ((v[9] &>> 4) & 0xff) | (((v[9] &>> 11) & 0x1) &<< 8) | (((v[9] &>> 11) & 0x1) &<< 9) | (((v[9] &>> 11) & 0x1) &<< 10) | (((v[9] &>> 11) & 0x1) &<< 11) | (((v[9] &>> 11) & 0x1) &<< 12) | (((v[9] &>> 11) & 0x1) &<< 13) | (((v[9] &>> 11) & 0x1) &<< 14) | (((v[9] &>> 11) & 0x1) &<< 15))
+            let p1 = Int(truncatingIfNeeded: ((v[9] &>> 12) & 0xfff) | (((v[9] &>> 23) & 0x1) &<< 12) | (((v[9] &>> 23) & 0x1) &<< 13) | (((v[9] &>> 23) & 0x1) &<< 14) | (((v[9] &>> 23) & 0x1) &<< 15))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 24) & 0xffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 15) & 1) << 16
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[0] = (v[0] & 0xfffffe0000ffffff) | ((o0 & 0x1ffff) &<< 24)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[7] = (v[7] & 0xffffffffffff) | ((o1 & 0x1ffff) &<< 48)
+            v[8] = (v[8] & 0xfffffffffffffffe) | ((o1 & 0x1ffff) &>> 16)
+        }
+        do { // CSA1[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: (((v[7] &>> 48) | (v[8] &<< 16)) & 0x1ffff) | ((v[8] & 0x1) &<< 17) | ((v[8] & 0x1) &<< 18) | ((v[8] & 0x1) &<< 19))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 24) & 0x1ffff) | (((v[0] &>> 40) & 0x1) &<< 17) | (((v[0] &>> 40) & 0x1) &<< 18) | (((v[0] &>> 40) & 0x1) &<< 19))
+            let p2 = Int(truncatingIfNeeded: ((v[9] &>> 40) & 0xfffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[0] = (v[0] & 0xc00001ffffffffff) | ((o0 & 0x1fffff) &<< 41)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[8] = (v[8] & 0xffffffffffc00001) | ((o1 & 0x1fffff) &<< 1)
+        }
+        do { // CSA2[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: ((v[8] &>> 1) & 0x1fffff) | (((v[8] &>> 21) & 0x1) &<< 21) | (((v[8] &>> 21) & 0x1) &<< 22) | (((v[8] &>> 21) & 0x1) &<< 23))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 41) & 0x1fffff) | (((v[0] &>> 61) & 0x1) &<< 21) | (((v[0] &>> 61) & 0x1) &<< 22) | (((v[0] &>> 61) & 0x1) &<< 23))
+            let p2 = Int(truncatingIfNeeded: (((v[9] &>> 60) | (v[10] &<< 4)) & 0xffffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 23) & 1) << 24
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[0] = (v[0] & 0x3fffffffffffffff) | ((o0 & 0x1ffffff) &<< 62)
+            v[1] = (v[1] & 0xffffffffff800000) | ((o0 & 0x1ffffff) &>> 2)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[8] = (v[8] & 0xffff8000003fffff) | ((o1 & 0x1ffffff) &<< 22)
+        }
+        do { // CSA3[0] csa_a2s1e
+            let p0 = Int(truncatingIfNeeded: ((v[8] &>> 22) & 0xffffff))
+            let p1 = Int(truncatingIfNeeded: (((v[0] &>> 62) | (v[1] &<< 2)) & 0xffffff))
+            let p2 = Int(truncatingIfNeeded: ((v[4] &>> 24) & 0xffffff))
+            let p3 = Int(truncatingIfNeeded: ((v[9] &>> 2) & 0x1))
+            let c = ~(p2 & (p3 != 0 ? 16777215 : 0)) & 16777215
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 23) & 1) << 24
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[0] = (v[0] & 0xffffffffff000000) | ((o0 & 0xffffff) &<< 0)
+            v[1] = (v[1] & 0xffffffffff7fffff) | (((o0 &>> 24) & 0x1) &<< 23)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[7] = (v[7] & 0xffff000000ffffff) | ((o1 & 0xffffff) &<< 24)
+            v[9] = (v[9] & 0xfffffffffffffff7) | (((o1 &>> 24) & 0x1) &<< 3)
+        }
+    }
+    /// KM_CS_MULT3: 5 instance indices
+    static func gen13(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen13_0(s, v, state)
+    }
+    @inline(never) static func chk13(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem13(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen14_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // BUF[18:0][0] buf
+            let p0 = Int(truncatingIfNeeded: (v[6] & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffffefffff) | ((o0 & 0x1) &<< 20)
+        }
+        do { // BUF[18:0][1] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 1) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffffdfffff) | ((o0 & 0x1) &<< 21)
+        }
+        do { // BUF[18:0][2] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 2) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffffbfffff) | ((o0 & 0x1) &<< 22)
+        }
+        do { // BUF[18:0][3] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 3) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffff7fffff) | ((o0 & 0x1) &<< 23)
+        }
+        do { // BUF[18:0][4] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 4) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffffeffffff) | ((o0 & 0x1) &<< 24)
+        }
+        do { // BUF[18:0][5] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 5) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffffdffffff) | ((o0 & 0x1) &<< 25)
+        }
+        do { // BUF[18:0][6] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 6) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffffbffffff) | ((o0 & 0x1) &<< 26)
+        }
+        do { // BUF[18:0][7] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 7) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffff7ffffff) | ((o0 & 0x1) &<< 27)
+        }
+        do { // BUF[18:0][8] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 8) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffefffffff) | ((o0 & 0x1) &<< 28)
+        }
+        do { // BUF[18:0][9] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 9) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffdfffffff) | ((o0 & 0x1) &<< 29)
+        }
+        do { // BUF[18:0][10] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 10) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffffbfffffff) | ((o0 & 0x1) &<< 30)
+        }
+        do { // BUF[18:0][11] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 11) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffff7fffffff) | ((o0 & 0x1) &<< 31)
+        }
+        do { // BUF[18:0][12] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 12) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffeffffffff) | ((o0 & 0x1) &<< 32)
+        }
+        do { // BUF[18:0][13] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 13) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffdffffffff) | ((o0 & 0x1) &<< 33)
+        }
+        do { // BUF[18:0][14] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 14) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffffbffffffff) | ((o0 & 0x1) &<< 34)
+        }
+        do { // BUF[18:0][15] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 15) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xfffffff7ffffffff) | ((o0 & 0x1) &<< 35)
+        }
+        do { // BUF[18:0][16] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 16) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffefffffffff) | ((o0 & 0x1) &<< 36)
+        }
+        do { // BUF[18:0][17] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 17) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffdfffffffff) | ((o0 & 0x1) &<< 37)
+        }
+        do { // BUF[18:0][18] buf
+            let p0 = Int(truncatingIfNeeded: ((v[6] &>> 18) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[6] = (v[6] & 0xffffffbfffffffff) | ((o0 & 0x1) &<< 38)
+        }
+        do { // MX0[7:0][0] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1) | (((v[0] &>> 40) & 0x1) &<< 1) | ((v[1] & 0x1) &<< 2) | (((v[1] &>> 24) & 0x1) &<< 3) | (((v[1] &>> 48) & 0x1) &<< 4) | (((v[2] &>> 8) & 0x1) &<< 5) | (((v[2] &>> 32) & 0x1) &<< 6) | (((v[2] &>> 56) & 0x1) &<< 7) | (((v[3] &>> 16) & 0x1) &<< 8) | (((v[3] &>> 40) & 0x1) &<< 9) | ((v[4] & 0x1) &<< 10) | (((v[4] &>> 24) & 0x1) &<< 11) | (((v[4] &>> 48) & 0x1) &<< 12) | (((v[5] &>> 8) & 0x1) &<< 13) | (((v[5] &>> 32) & 0x1) &<< 14) | (((v[5] &>> 56) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffffff7fffffffff) | ((o0 & 0x1) &<< 39)
+        }
+        do { // MX0[7:0][1] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1) | (((v[0] &>> 41) & 0x1) &<< 1) | (((v[1] &>> 1) & 0x1) &<< 2) | (((v[1] &>> 25) & 0x1) &<< 3) | (((v[1] &>> 49) & 0x1) &<< 4) | (((v[2] &>> 9) & 0x1) &<< 5) | (((v[2] &>> 33) & 0x1) &<< 6) | (((v[2] &>> 57) & 0x1) &<< 7) | (((v[3] &>> 17) & 0x1) &<< 8) | (((v[3] &>> 41) & 0x1) &<< 9) | (((v[4] &>> 1) & 0x1) &<< 10) | (((v[4] &>> 25) & 0x1) &<< 11) | (((v[4] &>> 49) & 0x1) &<< 12) | (((v[5] &>> 9) & 0x1) &<< 13) | (((v[5] &>> 33) & 0x1) &<< 14) | (((v[5] &>> 57) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffffeffffffffff) | ((o0 & 0x1) &<< 40)
+        }
+        do { // MX0[7:0][2] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1) | (((v[0] &>> 42) & 0x1) &<< 1) | (((v[1] &>> 2) & 0x1) &<< 2) | (((v[1] &>> 26) & 0x1) &<< 3) | (((v[1] &>> 50) & 0x1) &<< 4) | (((v[2] &>> 10) & 0x1) &<< 5) | (((v[2] &>> 34) & 0x1) &<< 6) | (((v[2] &>> 58) & 0x1) &<< 7) | (((v[3] &>> 18) & 0x1) &<< 8) | (((v[3] &>> 42) & 0x1) &<< 9) | (((v[4] &>> 2) & 0x1) &<< 10) | (((v[4] &>> 26) & 0x1) &<< 11) | (((v[4] &>> 50) & 0x1) &<< 12) | (((v[5] &>> 10) & 0x1) &<< 13) | (((v[5] &>> 34) & 0x1) &<< 14) | (((v[5] &>> 58) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+        }
+        do { // MX0[7:0][3] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1) | (((v[0] &>> 43) & 0x1) &<< 1) | (((v[1] &>> 3) & 0x1) &<< 2) | (((v[1] &>> 27) & 0x1) &<< 3) | (((v[1] &>> 51) & 0x1) &<< 4) | (((v[2] &>> 11) & 0x1) &<< 5) | (((v[2] &>> 35) & 0x1) &<< 6) | (((v[2] &>> 59) & 0x1) &<< 7) | (((v[3] &>> 19) & 0x1) &<< 8) | (((v[3] &>> 43) & 0x1) &<< 9) | (((v[4] &>> 3) & 0x1) &<< 10) | (((v[4] &>> 27) & 0x1) &<< 11) | (((v[4] &>> 51) & 0x1) &<< 12) | (((v[5] &>> 11) & 0x1) &<< 13) | (((v[5] &>> 35) & 0x1) &<< 14) | (((v[5] &>> 59) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffffbffffffffff) | ((o0 & 0x1) &<< 42)
+        }
+        do { // MX0[7:0][4] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1) | (((v[0] &>> 44) & 0x1) &<< 1) | (((v[1] &>> 4) & 0x1) &<< 2) | (((v[1] &>> 28) & 0x1) &<< 3) | (((v[1] &>> 52) & 0x1) &<< 4) | (((v[2] &>> 12) & 0x1) &<< 5) | (((v[2] &>> 36) & 0x1) &<< 6) | (((v[2] &>> 60) & 0x1) &<< 7) | (((v[3] &>> 20) & 0x1) &<< 8) | (((v[3] &>> 44) & 0x1) &<< 9) | (((v[4] &>> 4) & 0x1) &<< 10) | (((v[4] &>> 28) & 0x1) &<< 11) | (((v[4] &>> 52) & 0x1) &<< 12) | (((v[5] &>> 12) & 0x1) &<< 13) | (((v[5] &>> 36) & 0x1) &<< 14) | (((v[5] &>> 60) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffff7ffffffffff) | ((o0 & 0x1) &<< 43)
+        }
+        do { // MX0[7:0][5] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1) | (((v[0] &>> 45) & 0x1) &<< 1) | (((v[1] &>> 5) & 0x1) &<< 2) | (((v[1] &>> 29) & 0x1) &<< 3) | (((v[1] &>> 53) & 0x1) &<< 4) | (((v[2] &>> 13) & 0x1) &<< 5) | (((v[2] &>> 37) & 0x1) &<< 6) | (((v[2] &>> 61) & 0x1) &<< 7) | (((v[3] &>> 21) & 0x1) &<< 8) | (((v[3] &>> 45) & 0x1) &<< 9) | (((v[4] &>> 5) & 0x1) &<< 10) | (((v[4] &>> 29) & 0x1) &<< 11) | (((v[4] &>> 53) & 0x1) &<< 12) | (((v[5] &>> 13) & 0x1) &<< 13) | (((v[5] &>> 37) & 0x1) &<< 14) | (((v[5] &>> 61) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffffefffffffffff) | ((o0 & 0x1) &<< 44)
+        }
+        do { // MX0[7:0][6] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1) | (((v[0] &>> 46) & 0x1) &<< 1) | (((v[1] &>> 6) & 0x1) &<< 2) | (((v[1] &>> 30) & 0x1) &<< 3) | (((v[1] &>> 54) & 0x1) &<< 4) | (((v[2] &>> 14) & 0x1) &<< 5) | (((v[2] &>> 38) & 0x1) &<< 6) | (((v[2] &>> 62) & 0x1) &<< 7) | (((v[3] &>> 22) & 0x1) &<< 8) | (((v[3] &>> 46) & 0x1) &<< 9) | (((v[4] &>> 6) & 0x1) &<< 10) | (((v[4] &>> 30) & 0x1) &<< 11) | (((v[4] &>> 54) & 0x1) &<< 12) | (((v[5] &>> 14) & 0x1) &<< 13) | (((v[5] &>> 38) & 0x1) &<< 14) | (((v[5] &>> 62) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffffdfffffffffff) | ((o0 & 0x1) &<< 45)
+        }
+        do { // MX0[7:0][7] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 20) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1) | (((v[0] &>> 47) & 0x1) &<< 1) | (((v[1] &>> 7) & 0x1) &<< 2) | (((v[1] &>> 31) & 0x1) &<< 3) | (((v[1] &>> 55) & 0x1) &<< 4) | (((v[2] &>> 15) & 0x1) &<< 5) | (((v[2] &>> 39) & 0x1) &<< 6) | (((v[2] &>> 63) & 0x1) &<< 7) | (((v[3] &>> 23) & 0x1) &<< 8) | (((v[3] &>> 47) & 0x1) &<< 9) | (((v[4] &>> 7) & 0x1) &<< 10) | (((v[4] &>> 31) & 0x1) &<< 11) | (((v[4] &>> 55) & 0x1) &<< 12) | (((v[5] &>> 15) & 0x1) &<< 13) | (((v[5] &>> 39) & 0x1) &<< 14) | (((v[5] &>> 63) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffffbfffffffffff) | ((o0 & 0x1) &<< 46)
+        }
+        do { // MX1[11:0][0] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1) | (((v[0] &>> 36) & 0x1) &<< 1) | (((v[0] &>> 60) & 0x1) &<< 2) | (((v[1] &>> 20) & 0x1) &<< 3) | (((v[1] &>> 44) & 0x1) &<< 4) | (((v[2] &>> 4) & 0x1) &<< 5) | (((v[2] &>> 28) & 0x1) &<< 6) | (((v[2] &>> 52) & 0x1) &<< 7) | (((v[3] &>> 12) & 0x1) &<< 8) | (((v[3] &>> 36) & 0x1) &<< 9) | (((v[3] &>> 60) & 0x1) &<< 10) | (((v[4] &>> 20) & 0x1) &<< 11) | (((v[4] &>> 44) & 0x1) &<< 12) | (((v[5] &>> 4) & 0x1) &<< 13) | (((v[5] &>> 28) & 0x1) &<< 14) | (((v[5] &>> 52) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffff7fffffffffff) | ((o0 & 0x1) &<< 47)
+        }
+        do { // MX1[11:0][1] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1) | (((v[0] &>> 37) & 0x1) &<< 1) | (((v[0] &>> 61) & 0x1) &<< 2) | (((v[1] &>> 21) & 0x1) &<< 3) | (((v[1] &>> 45) & 0x1) &<< 4) | (((v[2] &>> 5) & 0x1) &<< 5) | (((v[2] &>> 29) & 0x1) &<< 6) | (((v[2] &>> 53) & 0x1) &<< 7) | (((v[3] &>> 13) & 0x1) &<< 8) | (((v[3] &>> 37) & 0x1) &<< 9) | (((v[3] &>> 61) & 0x1) &<< 10) | (((v[4] &>> 21) & 0x1) &<< 11) | (((v[4] &>> 45) & 0x1) &<< 12) | (((v[5] &>> 5) & 0x1) &<< 13) | (((v[5] &>> 29) & 0x1) &<< 14) | (((v[5] &>> 53) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffeffffffffffff) | ((o0 & 0x1) &<< 48)
+        }
+        do { // MX1[11:0][2] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1) | (((v[0] &>> 38) & 0x1) &<< 1) | (((v[0] &>> 62) & 0x1) &<< 2) | (((v[1] &>> 22) & 0x1) &<< 3) | (((v[1] &>> 46) & 0x1) &<< 4) | (((v[2] &>> 6) & 0x1) &<< 5) | (((v[2] &>> 30) & 0x1) &<< 6) | (((v[2] &>> 54) & 0x1) &<< 7) | (((v[3] &>> 14) & 0x1) &<< 8) | (((v[3] &>> 38) & 0x1) &<< 9) | (((v[3] &>> 62) & 0x1) &<< 10) | (((v[4] &>> 22) & 0x1) &<< 11) | (((v[4] &>> 46) & 0x1) &<< 12) | (((v[5] &>> 6) & 0x1) &<< 13) | (((v[5] &>> 30) & 0x1) &<< 14) | (((v[5] &>> 54) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+        }
+        do { // MX1[11:0][3] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1) | (((v[0] &>> 39) & 0x1) &<< 1) | (((v[0] &>> 63) & 0x1) &<< 2) | (((v[1] &>> 23) & 0x1) &<< 3) | (((v[1] &>> 47) & 0x1) &<< 4) | (((v[2] &>> 7) & 0x1) &<< 5) | (((v[2] &>> 31) & 0x1) &<< 6) | (((v[2] &>> 55) & 0x1) &<< 7) | (((v[3] &>> 15) & 0x1) &<< 8) | (((v[3] &>> 39) & 0x1) &<< 9) | (((v[3] &>> 63) & 0x1) &<< 10) | (((v[4] &>> 23) & 0x1) &<< 11) | (((v[4] &>> 47) & 0x1) &<< 12) | (((v[5] &>> 7) & 0x1) &<< 13) | (((v[5] &>> 31) & 0x1) &<< 14) | (((v[5] &>> 55) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // MX1[11:0][4] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1) | (((v[0] &>> 40) & 0x1) &<< 1) | ((v[1] & 0x1) &<< 2) | (((v[1] &>> 24) & 0x1) &<< 3) | (((v[1] &>> 48) & 0x1) &<< 4) | (((v[2] &>> 8) & 0x1) &<< 5) | (((v[2] &>> 32) & 0x1) &<< 6) | (((v[2] &>> 56) & 0x1) &<< 7) | (((v[3] &>> 16) & 0x1) &<< 8) | (((v[3] &>> 40) & 0x1) &<< 9) | ((v[4] & 0x1) &<< 10) | (((v[4] &>> 24) & 0x1) &<< 11) | (((v[4] &>> 48) & 0x1) &<< 12) | (((v[5] &>> 8) & 0x1) &<< 13) | (((v[5] &>> 32) & 0x1) &<< 14) | (((v[5] &>> 56) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // MX1[11:0][5] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1) | (((v[0] &>> 41) & 0x1) &<< 1) | (((v[1] &>> 1) & 0x1) &<< 2) | (((v[1] &>> 25) & 0x1) &<< 3) | (((v[1] &>> 49) & 0x1) &<< 4) | (((v[2] &>> 9) & 0x1) &<< 5) | (((v[2] &>> 33) & 0x1) &<< 6) | (((v[2] &>> 57) & 0x1) &<< 7) | (((v[3] &>> 17) & 0x1) &<< 8) | (((v[3] &>> 41) & 0x1) &<< 9) | (((v[4] &>> 1) & 0x1) &<< 10) | (((v[4] &>> 25) & 0x1) &<< 11) | (((v[4] &>> 49) & 0x1) &<< 12) | (((v[5] &>> 9) & 0x1) &<< 13) | (((v[5] &>> 33) & 0x1) &<< 14) | (((v[5] &>> 57) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+        do { // MX1[11:0][6] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1) | (((v[0] &>> 42) & 0x1) &<< 1) | (((v[1] &>> 2) & 0x1) &<< 2) | (((v[1] &>> 26) & 0x1) &<< 3) | (((v[1] &>> 50) & 0x1) &<< 4) | (((v[2] &>> 10) & 0x1) &<< 5) | (((v[2] &>> 34) & 0x1) &<< 6) | (((v[2] &>> 58) & 0x1) &<< 7) | (((v[3] &>> 18) & 0x1) &<< 8) | (((v[3] &>> 42) & 0x1) &<< 9) | (((v[4] &>> 2) & 0x1) &<< 10) | (((v[4] &>> 26) & 0x1) &<< 11) | (((v[4] &>> 50) & 0x1) &<< 12) | (((v[5] &>> 10) & 0x1) &<< 13) | (((v[5] &>> 34) & 0x1) &<< 14) | (((v[5] &>> 58) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // MX1[11:0][7] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1) | (((v[0] &>> 43) & 0x1) &<< 1) | (((v[1] &>> 3) & 0x1) &<< 2) | (((v[1] &>> 27) & 0x1) &<< 3) | (((v[1] &>> 51) & 0x1) &<< 4) | (((v[2] &>> 11) & 0x1) &<< 5) | (((v[2] &>> 35) & 0x1) &<< 6) | (((v[2] &>> 59) & 0x1) &<< 7) | (((v[3] &>> 19) & 0x1) &<< 8) | (((v[3] &>> 43) & 0x1) &<< 9) | (((v[4] &>> 3) & 0x1) &<< 10) | (((v[4] &>> 27) & 0x1) &<< 11) | (((v[4] &>> 51) & 0x1) &<< 12) | (((v[5] &>> 11) & 0x1) &<< 13) | (((v[5] &>> 35) & 0x1) &<< 14) | (((v[5] &>> 59) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xffbfffffffffffff) | ((o0 & 0x1) &<< 54)
+        }
+        do { // MX1[11:0][8] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1) | (((v[0] &>> 44) & 0x1) &<< 1) | (((v[1] &>> 4) & 0x1) &<< 2) | (((v[1] &>> 28) & 0x1) &<< 3) | (((v[1] &>> 52) & 0x1) &<< 4) | (((v[2] &>> 12) & 0x1) &<< 5) | (((v[2] &>> 36) & 0x1) &<< 6) | (((v[2] &>> 60) & 0x1) &<< 7) | (((v[3] &>> 20) & 0x1) &<< 8) | (((v[3] &>> 44) & 0x1) &<< 9) | (((v[4] &>> 4) & 0x1) &<< 10) | (((v[4] &>> 28) & 0x1) &<< 11) | (((v[4] &>> 52) & 0x1) &<< 12) | (((v[5] &>> 12) & 0x1) &<< 13) | (((v[5] &>> 36) & 0x1) &<< 14) | (((v[5] &>> 60) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xff7fffffffffffff) | ((o0 & 0x1) &<< 55)
+        }
+        do { // MX1[11:0][9] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1) | (((v[0] &>> 45) & 0x1) &<< 1) | (((v[1] &>> 5) & 0x1) &<< 2) | (((v[1] &>> 29) & 0x1) &<< 3) | (((v[1] &>> 53) & 0x1) &<< 4) | (((v[2] &>> 13) & 0x1) &<< 5) | (((v[2] &>> 37) & 0x1) &<< 6) | (((v[2] &>> 61) & 0x1) &<< 7) | (((v[3] &>> 21) & 0x1) &<< 8) | (((v[3] &>> 45) & 0x1) &<< 9) | (((v[4] &>> 5) & 0x1) &<< 10) | (((v[4] &>> 29) & 0x1) &<< 11) | (((v[4] &>> 53) & 0x1) &<< 12) | (((v[5] &>> 13) & 0x1) &<< 13) | (((v[5] &>> 37) & 0x1) &<< 14) | (((v[5] &>> 61) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfeffffffffffffff) | ((o0 & 0x1) &<< 56)
+        }
+        do { // MX1[11:0][10] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1) | (((v[0] &>> 46) & 0x1) &<< 1) | (((v[1] &>> 6) & 0x1) &<< 2) | (((v[1] &>> 30) & 0x1) &<< 3) | (((v[1] &>> 54) & 0x1) &<< 4) | (((v[2] &>> 14) & 0x1) &<< 5) | (((v[2] &>> 38) & 0x1) &<< 6) | (((v[2] &>> 62) & 0x1) &<< 7) | (((v[3] &>> 22) & 0x1) &<< 8) | (((v[3] &>> 46) & 0x1) &<< 9) | (((v[4] &>> 6) & 0x1) &<< 10) | (((v[4] &>> 30) & 0x1) &<< 11) | (((v[4] &>> 54) & 0x1) &<< 12) | (((v[5] &>> 14) & 0x1) &<< 13) | (((v[5] &>> 38) & 0x1) &<< 14) | (((v[5] &>> 62) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfdffffffffffffff) | ((o0 & 0x1) &<< 57)
+        }
+        do { // MX1[11:0][11] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 24) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1) | (((v[0] &>> 47) & 0x1) &<< 1) | (((v[1] &>> 7) & 0x1) &<< 2) | (((v[1] &>> 31) & 0x1) &<< 3) | (((v[1] &>> 55) & 0x1) &<< 4) | (((v[2] &>> 15) & 0x1) &<< 5) | (((v[2] &>> 39) & 0x1) &<< 6) | (((v[2] &>> 63) & 0x1) &<< 7) | (((v[3] &>> 23) & 0x1) &<< 8) | (((v[3] &>> 47) & 0x1) &<< 9) | (((v[4] &>> 7) & 0x1) &<< 10) | (((v[4] &>> 31) & 0x1) &<< 11) | (((v[4] &>> 55) & 0x1) &<< 12) | (((v[5] &>> 15) & 0x1) &<< 13) | (((v[5] &>> 39) & 0x1) &<< 14) | (((v[5] &>> 63) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xfbffffffffffffff) | ((o0 & 0x1) &<< 58)
+        }
+        do { // MX2[15:0][0] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 8) & 0x1) | (((v[0] &>> 32) & 0x1) &<< 1) | (((v[0] &>> 56) & 0x1) &<< 2) | (((v[1] &>> 16) & 0x1) &<< 3) | (((v[1] &>> 40) & 0x1) &<< 4) | ((v[2] & 0x1) &<< 5) | (((v[2] &>> 24) & 0x1) &<< 6) | (((v[2] &>> 48) & 0x1) &<< 7) | (((v[3] &>> 8) & 0x1) &<< 8) | (((v[3] &>> 32) & 0x1) &<< 9) | (((v[3] &>> 56) & 0x1) &<< 10) | (((v[4] &>> 16) & 0x1) &<< 11) | (((v[4] &>> 40) & 0x1) &<< 12) | ((v[5] & 0x1) &<< 13) | (((v[5] &>> 24) & 0x1) &<< 14) | (((v[5] &>> 48) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xf7ffffffffffffff) | ((o0 & 0x1) &<< 59)
+        }
+        do { // MX2[15:0][1] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 9) & 0x1) | (((v[0] &>> 33) & 0x1) &<< 1) | (((v[0] &>> 57) & 0x1) &<< 2) | (((v[1] &>> 17) & 0x1) &<< 3) | (((v[1] &>> 41) & 0x1) &<< 4) | (((v[2] &>> 1) & 0x1) &<< 5) | (((v[2] &>> 25) & 0x1) &<< 6) | (((v[2] &>> 49) & 0x1) &<< 7) | (((v[3] &>> 9) & 0x1) &<< 8) | (((v[3] &>> 33) & 0x1) &<< 9) | (((v[3] &>> 57) & 0x1) &<< 10) | (((v[4] &>> 17) & 0x1) &<< 11) | (((v[4] &>> 41) & 0x1) &<< 12) | (((v[5] &>> 1) & 0x1) &<< 13) | (((v[5] &>> 25) & 0x1) &<< 14) | (((v[5] &>> 49) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xefffffffffffffff) | ((o0 & 0x1) &<< 60)
+        }
+        do { // MX2[15:0][2] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 10) & 0x1) | (((v[0] &>> 34) & 0x1) &<< 1) | (((v[0] &>> 58) & 0x1) &<< 2) | (((v[1] &>> 18) & 0x1) &<< 3) | (((v[1] &>> 42) & 0x1) &<< 4) | (((v[2] &>> 2) & 0x1) &<< 5) | (((v[2] &>> 26) & 0x1) &<< 6) | (((v[2] &>> 50) & 0x1) &<< 7) | (((v[3] &>> 10) & 0x1) &<< 8) | (((v[3] &>> 34) & 0x1) &<< 9) | (((v[3] &>> 58) & 0x1) &<< 10) | (((v[4] &>> 18) & 0x1) &<< 11) | (((v[4] &>> 42) & 0x1) &<< 12) | (((v[5] &>> 2) & 0x1) &<< 13) | (((v[5] &>> 26) & 0x1) &<< 14) | (((v[5] &>> 50) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xdfffffffffffffff) | ((o0 & 0x1) &<< 61)
+        }
+        do { // MX2[15:0][3] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 11) & 0x1) | (((v[0] &>> 35) & 0x1) &<< 1) | (((v[0] &>> 59) & 0x1) &<< 2) | (((v[1] &>> 19) & 0x1) &<< 3) | (((v[1] &>> 43) & 0x1) &<< 4) | (((v[2] &>> 3) & 0x1) &<< 5) | (((v[2] &>> 27) & 0x1) &<< 6) | (((v[2] &>> 51) & 0x1) &<< 7) | (((v[3] &>> 11) & 0x1) &<< 8) | (((v[3] &>> 35) & 0x1) &<< 9) | (((v[3] &>> 59) & 0x1) &<< 10) | (((v[4] &>> 19) & 0x1) &<< 11) | (((v[4] &>> 43) & 0x1) &<< 12) | (((v[5] &>> 3) & 0x1) &<< 13) | (((v[5] &>> 27) & 0x1) &<< 14) | (((v[5] &>> 51) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0xbfffffffffffffff) | ((o0 & 0x1) &<< 62)
+        }
+        do { // MX2[15:0][4] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1) | (((v[0] &>> 36) & 0x1) &<< 1) | (((v[0] &>> 60) & 0x1) &<< 2) | (((v[1] &>> 20) & 0x1) &<< 3) | (((v[1] &>> 44) & 0x1) &<< 4) | (((v[2] &>> 4) & 0x1) &<< 5) | (((v[2] &>> 28) & 0x1) &<< 6) | (((v[2] &>> 52) & 0x1) &<< 7) | (((v[3] &>> 12) & 0x1) &<< 8) | (((v[3] &>> 36) & 0x1) &<< 9) | (((v[3] &>> 60) & 0x1) &<< 10) | (((v[4] &>> 20) & 0x1) &<< 11) | (((v[4] &>> 44) & 0x1) &<< 12) | (((v[5] &>> 4) & 0x1) &<< 13) | (((v[5] &>> 28) & 0x1) &<< 14) | (((v[5] &>> 52) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[6] = (v[6] & 0x7fffffffffffffff) | ((o0 & 0x1) &<< 63)
+        }
+        do { // MX2[15:0][5] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1) | (((v[0] &>> 37) & 0x1) &<< 1) | (((v[0] &>> 61) & 0x1) &<< 2) | (((v[1] &>> 21) & 0x1) &<< 3) | (((v[1] &>> 45) & 0x1) &<< 4) | (((v[2] &>> 5) & 0x1) &<< 5) | (((v[2] &>> 29) & 0x1) &<< 6) | (((v[2] &>> 53) & 0x1) &<< 7) | (((v[3] &>> 13) & 0x1) &<< 8) | (((v[3] &>> 37) & 0x1) &<< 9) | (((v[3] &>> 61) & 0x1) &<< 10) | (((v[4] &>> 21) & 0x1) &<< 11) | (((v[4] &>> 45) & 0x1) &<< 12) | (((v[5] &>> 5) & 0x1) &<< 13) | (((v[5] &>> 29) & 0x1) &<< 14) | (((v[5] &>> 53) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+        }
+        do { // MX2[15:0][6] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1) | (((v[0] &>> 38) & 0x1) &<< 1) | (((v[0] &>> 62) & 0x1) &<< 2) | (((v[1] &>> 22) & 0x1) &<< 3) | (((v[1] &>> 46) & 0x1) &<< 4) | (((v[2] &>> 6) & 0x1) &<< 5) | (((v[2] &>> 30) & 0x1) &<< 6) | (((v[2] &>> 54) & 0x1) &<< 7) | (((v[3] &>> 14) & 0x1) &<< 8) | (((v[3] &>> 38) & 0x1) &<< 9) | (((v[3] &>> 62) & 0x1) &<< 10) | (((v[4] &>> 22) & 0x1) &<< 11) | (((v[4] &>> 46) & 0x1) &<< 12) | (((v[5] &>> 6) & 0x1) &<< 13) | (((v[5] &>> 30) & 0x1) &<< 14) | (((v[5] &>> 54) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // MX2[15:0][7] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1) | (((v[0] &>> 39) & 0x1) &<< 1) | (((v[0] &>> 63) & 0x1) &<< 2) | (((v[1] &>> 23) & 0x1) &<< 3) | (((v[1] &>> 47) & 0x1) &<< 4) | (((v[2] &>> 7) & 0x1) &<< 5) | (((v[2] &>> 31) & 0x1) &<< 6) | (((v[2] &>> 55) & 0x1) &<< 7) | (((v[3] &>> 15) & 0x1) &<< 8) | (((v[3] &>> 39) & 0x1) &<< 9) | (((v[3] &>> 63) & 0x1) &<< 10) | (((v[4] &>> 23) & 0x1) &<< 11) | (((v[4] &>> 47) & 0x1) &<< 12) | (((v[5] &>> 7) & 0x1) &<< 13) | (((v[5] &>> 31) & 0x1) &<< 14) | (((v[5] &>> 55) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffffb) | ((o0 & 0x1) &<< 2)
+        }
+        do { // MX2[15:0][8] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1) | (((v[0] &>> 40) & 0x1) &<< 1) | ((v[1] & 0x1) &<< 2) | (((v[1] &>> 24) & 0x1) &<< 3) | (((v[1] &>> 48) & 0x1) &<< 4) | (((v[2] &>> 8) & 0x1) &<< 5) | (((v[2] &>> 32) & 0x1) &<< 6) | (((v[2] &>> 56) & 0x1) &<< 7) | (((v[3] &>> 16) & 0x1) &<< 8) | (((v[3] &>> 40) & 0x1) &<< 9) | ((v[4] & 0x1) &<< 10) | (((v[4] &>> 24) & 0x1) &<< 11) | (((v[4] &>> 48) & 0x1) &<< 12) | (((v[5] &>> 8) & 0x1) &<< 13) | (((v[5] &>> 32) & 0x1) &<< 14) | (((v[5] &>> 56) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffff7) | ((o0 & 0x1) &<< 3)
+        }
+        do { // MX2[15:0][9] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1) | (((v[0] &>> 41) & 0x1) &<< 1) | (((v[1] &>> 1) & 0x1) &<< 2) | (((v[1] &>> 25) & 0x1) &<< 3) | (((v[1] &>> 49) & 0x1) &<< 4) | (((v[2] &>> 9) & 0x1) &<< 5) | (((v[2] &>> 33) & 0x1) &<< 6) | (((v[2] &>> 57) & 0x1) &<< 7) | (((v[3] &>> 17) & 0x1) &<< 8) | (((v[3] &>> 41) & 0x1) &<< 9) | (((v[4] &>> 1) & 0x1) &<< 10) | (((v[4] &>> 25) & 0x1) &<< 11) | (((v[4] &>> 49) & 0x1) &<< 12) | (((v[5] &>> 9) & 0x1) &<< 13) | (((v[5] &>> 33) & 0x1) &<< 14) | (((v[5] &>> 57) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffffef) | ((o0 & 0x1) &<< 4)
+        }
+        do { // MX2[15:0][10] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1) | (((v[0] &>> 42) & 0x1) &<< 1) | (((v[1] &>> 2) & 0x1) &<< 2) | (((v[1] &>> 26) & 0x1) &<< 3) | (((v[1] &>> 50) & 0x1) &<< 4) | (((v[2] &>> 10) & 0x1) &<< 5) | (((v[2] &>> 34) & 0x1) &<< 6) | (((v[2] &>> 58) & 0x1) &<< 7) | (((v[3] &>> 18) & 0x1) &<< 8) | (((v[3] &>> 42) & 0x1) &<< 9) | (((v[4] &>> 2) & 0x1) &<< 10) | (((v[4] &>> 26) & 0x1) &<< 11) | (((v[4] &>> 50) & 0x1) &<< 12) | (((v[5] &>> 10) & 0x1) &<< 13) | (((v[5] &>> 34) & 0x1) &<< 14) | (((v[5] &>> 58) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffffdf) | ((o0 & 0x1) &<< 5)
+        }
+        do { // MX2[15:0][11] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1) | (((v[0] &>> 43) & 0x1) &<< 1) | (((v[1] &>> 3) & 0x1) &<< 2) | (((v[1] &>> 27) & 0x1) &<< 3) | (((v[1] &>> 51) & 0x1) &<< 4) | (((v[2] &>> 11) & 0x1) &<< 5) | (((v[2] &>> 35) & 0x1) &<< 6) | (((v[2] &>> 59) & 0x1) &<< 7) | (((v[3] &>> 19) & 0x1) &<< 8) | (((v[3] &>> 43) & 0x1) &<< 9) | (((v[4] &>> 3) & 0x1) &<< 10) | (((v[4] &>> 27) & 0x1) &<< 11) | (((v[4] &>> 51) & 0x1) &<< 12) | (((v[5] &>> 11) & 0x1) &<< 13) | (((v[5] &>> 35) & 0x1) &<< 14) | (((v[5] &>> 59) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffffbf) | ((o0 & 0x1) &<< 6)
+        }
+        do { // MX2[15:0][12] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1) | (((v[0] &>> 44) & 0x1) &<< 1) | (((v[1] &>> 4) & 0x1) &<< 2) | (((v[1] &>> 28) & 0x1) &<< 3) | (((v[1] &>> 52) & 0x1) &<< 4) | (((v[2] &>> 12) & 0x1) &<< 5) | (((v[2] &>> 36) & 0x1) &<< 6) | (((v[2] &>> 60) & 0x1) &<< 7) | (((v[3] &>> 20) & 0x1) &<< 8) | (((v[3] &>> 44) & 0x1) &<< 9) | (((v[4] &>> 4) & 0x1) &<< 10) | (((v[4] &>> 28) & 0x1) &<< 11) | (((v[4] &>> 52) & 0x1) &<< 12) | (((v[5] &>> 12) & 0x1) &<< 13) | (((v[5] &>> 36) & 0x1) &<< 14) | (((v[5] &>> 60) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffff7f) | ((o0 & 0x1) &<< 7)
+        }
+        do { // MX2[15:0][13] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1) | (((v[0] &>> 45) & 0x1) &<< 1) | (((v[1] &>> 5) & 0x1) &<< 2) | (((v[1] &>> 29) & 0x1) &<< 3) | (((v[1] &>> 53) & 0x1) &<< 4) | (((v[2] &>> 13) & 0x1) &<< 5) | (((v[2] &>> 37) & 0x1) &<< 6) | (((v[2] &>> 61) & 0x1) &<< 7) | (((v[3] &>> 21) & 0x1) &<< 8) | (((v[3] &>> 45) & 0x1) &<< 9) | (((v[4] &>> 5) & 0x1) &<< 10) | (((v[4] &>> 29) & 0x1) &<< 11) | (((v[4] &>> 53) & 0x1) &<< 12) | (((v[5] &>> 13) & 0x1) &<< 13) | (((v[5] &>> 37) & 0x1) &<< 14) | (((v[5] &>> 61) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffeff) | ((o0 & 0x1) &<< 8)
+        }
+        do { // MX2[15:0][14] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1) | (((v[0] &>> 46) & 0x1) &<< 1) | (((v[1] &>> 6) & 0x1) &<< 2) | (((v[1] &>> 30) & 0x1) &<< 3) | (((v[1] &>> 54) & 0x1) &<< 4) | (((v[2] &>> 14) & 0x1) &<< 5) | (((v[2] &>> 38) & 0x1) &<< 6) | (((v[2] &>> 62) & 0x1) &<< 7) | (((v[3] &>> 22) & 0x1) &<< 8) | (((v[3] &>> 46) & 0x1) &<< 9) | (((v[4] &>> 6) & 0x1) &<< 10) | (((v[4] &>> 30) & 0x1) &<< 11) | (((v[4] &>> 54) & 0x1) &<< 12) | (((v[5] &>> 14) & 0x1) &<< 13) | (((v[5] &>> 38) & 0x1) &<< 14) | (((v[5] &>> 62) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffdff) | ((o0 & 0x1) &<< 9)
+        }
+        do { // MX2[15:0][15] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 28) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1) | (((v[0] &>> 47) & 0x1) &<< 1) | (((v[1] &>> 7) & 0x1) &<< 2) | (((v[1] &>> 31) & 0x1) &<< 3) | (((v[1] &>> 55) & 0x1) &<< 4) | (((v[2] &>> 15) & 0x1) &<< 5) | (((v[2] &>> 39) & 0x1) &<< 6) | (((v[2] &>> 63) & 0x1) &<< 7) | (((v[3] &>> 23) & 0x1) &<< 8) | (((v[3] &>> 47) & 0x1) &<< 9) | (((v[4] &>> 7) & 0x1) &<< 10) | (((v[4] &>> 31) & 0x1) &<< 11) | (((v[4] &>> 55) & 0x1) &<< 12) | (((v[5] &>> 15) & 0x1) &<< 13) | (((v[5] &>> 39) & 0x1) &<< 14) | (((v[5] &>> 63) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffffbff) | ((o0 & 0x1) &<< 10)
+        }
+        do { // MX3[19:0][0] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1) | (((v[0] &>> 28) & 0x1) &<< 1) | (((v[0] &>> 52) & 0x1) &<< 2) | (((v[1] &>> 12) & 0x1) &<< 3) | (((v[1] &>> 36) & 0x1) &<< 4) | (((v[1] &>> 60) & 0x1) &<< 5) | (((v[2] &>> 20) & 0x1) &<< 6) | (((v[2] &>> 44) & 0x1) &<< 7) | (((v[3] &>> 4) & 0x1) &<< 8) | (((v[3] &>> 28) & 0x1) &<< 9) | (((v[3] &>> 52) & 0x1) &<< 10) | (((v[4] &>> 12) & 0x1) &<< 11) | (((v[4] &>> 36) & 0x1) &<< 12) | (((v[4] &>> 60) & 0x1) &<< 13) | (((v[5] &>> 20) & 0x1) &<< 14) | (((v[5] &>> 44) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffff7ff) | ((o0 & 0x1) &<< 11)
+        }
+        do { // MX3[19:0][1] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 5) & 0x1) | (((v[0] &>> 29) & 0x1) &<< 1) | (((v[0] &>> 53) & 0x1) &<< 2) | (((v[1] &>> 13) & 0x1) &<< 3) | (((v[1] &>> 37) & 0x1) &<< 4) | (((v[1] &>> 61) & 0x1) &<< 5) | (((v[2] &>> 21) & 0x1) &<< 6) | (((v[2] &>> 45) & 0x1) &<< 7) | (((v[3] &>> 5) & 0x1) &<< 8) | (((v[3] &>> 29) & 0x1) &<< 9) | (((v[3] &>> 53) & 0x1) &<< 10) | (((v[4] &>> 13) & 0x1) &<< 11) | (((v[4] &>> 37) & 0x1) &<< 12) | (((v[4] &>> 61) & 0x1) &<< 13) | (((v[5] &>> 21) & 0x1) &<< 14) | (((v[5] &>> 45) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffefff) | ((o0 & 0x1) &<< 12)
+        }
+        do { // MX3[19:0][2] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0x1) | (((v[0] &>> 30) & 0x1) &<< 1) | (((v[0] &>> 54) & 0x1) &<< 2) | (((v[1] &>> 14) & 0x1) &<< 3) | (((v[1] &>> 38) & 0x1) &<< 4) | (((v[1] &>> 62) & 0x1) &<< 5) | (((v[2] &>> 22) & 0x1) &<< 6) | (((v[2] &>> 46) & 0x1) &<< 7) | (((v[3] &>> 6) & 0x1) &<< 8) | (((v[3] &>> 30) & 0x1) &<< 9) | (((v[3] &>> 54) & 0x1) &<< 10) | (((v[4] &>> 14) & 0x1) &<< 11) | (((v[4] &>> 38) & 0x1) &<< 12) | (((v[4] &>> 62) & 0x1) &<< 13) | (((v[5] &>> 22) & 0x1) &<< 14) | (((v[5] &>> 46) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffdfff) | ((o0 & 0x1) &<< 13)
+        }
+        do { // MX3[19:0][3] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 7) & 0x1) | (((v[0] &>> 31) & 0x1) &<< 1) | (((v[0] &>> 55) & 0x1) &<< 2) | (((v[1] &>> 15) & 0x1) &<< 3) | (((v[1] &>> 39) & 0x1) &<< 4) | (((v[1] &>> 63) & 0x1) &<< 5) | (((v[2] &>> 23) & 0x1) &<< 6) | (((v[2] &>> 47) & 0x1) &<< 7) | (((v[3] &>> 7) & 0x1) &<< 8) | (((v[3] &>> 31) & 0x1) &<< 9) | (((v[3] &>> 55) & 0x1) &<< 10) | (((v[4] &>> 15) & 0x1) &<< 11) | (((v[4] &>> 39) & 0x1) &<< 12) | (((v[4] &>> 63) & 0x1) &<< 13) | (((v[5] &>> 23) & 0x1) &<< 14) | (((v[5] &>> 47) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffffbfff) | ((o0 & 0x1) &<< 14)
+        }
+        do { // MX3[19:0][4] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 8) & 0x1) | (((v[0] &>> 32) & 0x1) &<< 1) | (((v[0] &>> 56) & 0x1) &<< 2) | (((v[1] &>> 16) & 0x1) &<< 3) | (((v[1] &>> 40) & 0x1) &<< 4) | ((v[2] & 0x1) &<< 5) | (((v[2] &>> 24) & 0x1) &<< 6) | (((v[2] &>> 48) & 0x1) &<< 7) | (((v[3] &>> 8) & 0x1) &<< 8) | (((v[3] &>> 32) & 0x1) &<< 9) | (((v[3] &>> 56) & 0x1) &<< 10) | (((v[4] &>> 16) & 0x1) &<< 11) | (((v[4] &>> 40) & 0x1) &<< 12) | ((v[5] & 0x1) &<< 13) | (((v[5] &>> 24) & 0x1) &<< 14) | (((v[5] &>> 48) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffff7fff) | ((o0 & 0x1) &<< 15)
+        }
+        do { // MX3[19:0][5] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 9) & 0x1) | (((v[0] &>> 33) & 0x1) &<< 1) | (((v[0] &>> 57) & 0x1) &<< 2) | (((v[1] &>> 17) & 0x1) &<< 3) | (((v[1] &>> 41) & 0x1) &<< 4) | (((v[2] &>> 1) & 0x1) &<< 5) | (((v[2] &>> 25) & 0x1) &<< 6) | (((v[2] &>> 49) & 0x1) &<< 7) | (((v[3] &>> 9) & 0x1) &<< 8) | (((v[3] &>> 33) & 0x1) &<< 9) | (((v[3] &>> 57) & 0x1) &<< 10) | (((v[4] &>> 17) & 0x1) &<< 11) | (((v[4] &>> 41) & 0x1) &<< 12) | (((v[5] &>> 1) & 0x1) &<< 13) | (((v[5] &>> 25) & 0x1) &<< 14) | (((v[5] &>> 49) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffeffff) | ((o0 & 0x1) &<< 16)
+        }
+        do { // MX3[19:0][6] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 10) & 0x1) | (((v[0] &>> 34) & 0x1) &<< 1) | (((v[0] &>> 58) & 0x1) &<< 2) | (((v[1] &>> 18) & 0x1) &<< 3) | (((v[1] &>> 42) & 0x1) &<< 4) | (((v[2] &>> 2) & 0x1) &<< 5) | (((v[2] &>> 26) & 0x1) &<< 6) | (((v[2] &>> 50) & 0x1) &<< 7) | (((v[3] &>> 10) & 0x1) &<< 8) | (((v[3] &>> 34) & 0x1) &<< 9) | (((v[3] &>> 58) & 0x1) &<< 10) | (((v[4] &>> 18) & 0x1) &<< 11) | (((v[4] &>> 42) & 0x1) &<< 12) | (((v[5] &>> 2) & 0x1) &<< 13) | (((v[5] &>> 26) & 0x1) &<< 14) | (((v[5] &>> 50) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffdffff) | ((o0 & 0x1) &<< 17)
+        }
+        do { // MX3[19:0][7] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 11) & 0x1) | (((v[0] &>> 35) & 0x1) &<< 1) | (((v[0] &>> 59) & 0x1) &<< 2) | (((v[1] &>> 19) & 0x1) &<< 3) | (((v[1] &>> 43) & 0x1) &<< 4) | (((v[2] &>> 3) & 0x1) &<< 5) | (((v[2] &>> 27) & 0x1) &<< 6) | (((v[2] &>> 51) & 0x1) &<< 7) | (((v[3] &>> 11) & 0x1) &<< 8) | (((v[3] &>> 35) & 0x1) &<< 9) | (((v[3] &>> 59) & 0x1) &<< 10) | (((v[4] &>> 19) & 0x1) &<< 11) | (((v[4] &>> 43) & 0x1) &<< 12) | (((v[5] &>> 3) & 0x1) &<< 13) | (((v[5] &>> 27) & 0x1) &<< 14) | (((v[5] &>> 51) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffffbffff) | ((o0 & 0x1) &<< 18)
+        }
+        do { // MX3[19:0][8] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1) | (((v[0] &>> 36) & 0x1) &<< 1) | (((v[0] &>> 60) & 0x1) &<< 2) | (((v[1] &>> 20) & 0x1) &<< 3) | (((v[1] &>> 44) & 0x1) &<< 4) | (((v[2] &>> 4) & 0x1) &<< 5) | (((v[2] &>> 28) & 0x1) &<< 6) | (((v[2] &>> 52) & 0x1) &<< 7) | (((v[3] &>> 12) & 0x1) &<< 8) | (((v[3] &>> 36) & 0x1) &<< 9) | (((v[3] &>> 60) & 0x1) &<< 10) | (((v[4] &>> 20) & 0x1) &<< 11) | (((v[4] &>> 44) & 0x1) &<< 12) | (((v[5] &>> 4) & 0x1) &<< 13) | (((v[5] &>> 28) & 0x1) &<< 14) | (((v[5] &>> 52) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffff7ffff) | ((o0 & 0x1) &<< 19)
+        }
+        do { // MX3[19:0][9] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1) | (((v[0] &>> 37) & 0x1) &<< 1) | (((v[0] &>> 61) & 0x1) &<< 2) | (((v[1] &>> 21) & 0x1) &<< 3) | (((v[1] &>> 45) & 0x1) &<< 4) | (((v[2] &>> 5) & 0x1) &<< 5) | (((v[2] &>> 29) & 0x1) &<< 6) | (((v[2] &>> 53) & 0x1) &<< 7) | (((v[3] &>> 13) & 0x1) &<< 8) | (((v[3] &>> 37) & 0x1) &<< 9) | (((v[3] &>> 61) & 0x1) &<< 10) | (((v[4] &>> 21) & 0x1) &<< 11) | (((v[4] &>> 45) & 0x1) &<< 12) | (((v[5] &>> 5) & 0x1) &<< 13) | (((v[5] &>> 29) & 0x1) &<< 14) | (((v[5] &>> 53) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffefffff) | ((o0 & 0x1) &<< 20)
+        }
+        do { // MX3[19:0][10] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1) | (((v[0] &>> 38) & 0x1) &<< 1) | (((v[0] &>> 62) & 0x1) &<< 2) | (((v[1] &>> 22) & 0x1) &<< 3) | (((v[1] &>> 46) & 0x1) &<< 4) | (((v[2] &>> 6) & 0x1) &<< 5) | (((v[2] &>> 30) & 0x1) &<< 6) | (((v[2] &>> 54) & 0x1) &<< 7) | (((v[3] &>> 14) & 0x1) &<< 8) | (((v[3] &>> 38) & 0x1) &<< 9) | (((v[3] &>> 62) & 0x1) &<< 10) | (((v[4] &>> 22) & 0x1) &<< 11) | (((v[4] &>> 46) & 0x1) &<< 12) | (((v[5] &>> 6) & 0x1) &<< 13) | (((v[5] &>> 30) & 0x1) &<< 14) | (((v[5] &>> 54) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffdfffff) | ((o0 & 0x1) &<< 21)
+        }
+        do { // MX3[19:0][11] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1) | (((v[0] &>> 39) & 0x1) &<< 1) | (((v[0] &>> 63) & 0x1) &<< 2) | (((v[1] &>> 23) & 0x1) &<< 3) | (((v[1] &>> 47) & 0x1) &<< 4) | (((v[2] &>> 7) & 0x1) &<< 5) | (((v[2] &>> 31) & 0x1) &<< 6) | (((v[2] &>> 55) & 0x1) &<< 7) | (((v[3] &>> 15) & 0x1) &<< 8) | (((v[3] &>> 39) & 0x1) &<< 9) | (((v[3] &>> 63) & 0x1) &<< 10) | (((v[4] &>> 23) & 0x1) &<< 11) | (((v[4] &>> 47) & 0x1) &<< 12) | (((v[5] &>> 7) & 0x1) &<< 13) | (((v[5] &>> 31) & 0x1) &<< 14) | (((v[5] &>> 55) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffffbfffff) | ((o0 & 0x1) &<< 22)
+        }
+        do { // MX3[19:0][12] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1) | (((v[0] &>> 40) & 0x1) &<< 1) | ((v[1] & 0x1) &<< 2) | (((v[1] &>> 24) & 0x1) &<< 3) | (((v[1] &>> 48) & 0x1) &<< 4) | (((v[2] &>> 8) & 0x1) &<< 5) | (((v[2] &>> 32) & 0x1) &<< 6) | (((v[2] &>> 56) & 0x1) &<< 7) | (((v[3] &>> 16) & 0x1) &<< 8) | (((v[3] &>> 40) & 0x1) &<< 9) | ((v[4] & 0x1) &<< 10) | (((v[4] &>> 24) & 0x1) &<< 11) | (((v[4] &>> 48) & 0x1) &<< 12) | (((v[5] &>> 8) & 0x1) &<< 13) | (((v[5] &>> 32) & 0x1) &<< 14) | (((v[5] &>> 56) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffff7fffff) | ((o0 & 0x1) &<< 23)
+        }
+        do { // MX3[19:0][13] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1) | (((v[0] &>> 41) & 0x1) &<< 1) | (((v[1] &>> 1) & 0x1) &<< 2) | (((v[1] &>> 25) & 0x1) &<< 3) | (((v[1] &>> 49) & 0x1) &<< 4) | (((v[2] &>> 9) & 0x1) &<< 5) | (((v[2] &>> 33) & 0x1) &<< 6) | (((v[2] &>> 57) & 0x1) &<< 7) | (((v[3] &>> 17) & 0x1) &<< 8) | (((v[3] &>> 41) & 0x1) &<< 9) | (((v[4] &>> 1) & 0x1) &<< 10) | (((v[4] &>> 25) & 0x1) &<< 11) | (((v[4] &>> 49) & 0x1) &<< 12) | (((v[5] &>> 9) & 0x1) &<< 13) | (((v[5] &>> 33) & 0x1) &<< 14) | (((v[5] &>> 57) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffeffffff) | ((o0 & 0x1) &<< 24)
+        }
+        do { // MX3[19:0][14] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1) | (((v[0] &>> 42) & 0x1) &<< 1) | (((v[1] &>> 2) & 0x1) &<< 2) | (((v[1] &>> 26) & 0x1) &<< 3) | (((v[1] &>> 50) & 0x1) &<< 4) | (((v[2] &>> 10) & 0x1) &<< 5) | (((v[2] &>> 34) & 0x1) &<< 6) | (((v[2] &>> 58) & 0x1) &<< 7) | (((v[3] &>> 18) & 0x1) &<< 8) | (((v[3] &>> 42) & 0x1) &<< 9) | (((v[4] &>> 2) & 0x1) &<< 10) | (((v[4] &>> 26) & 0x1) &<< 11) | (((v[4] &>> 50) & 0x1) &<< 12) | (((v[5] &>> 10) & 0x1) &<< 13) | (((v[5] &>> 34) & 0x1) &<< 14) | (((v[5] &>> 58) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffdffffff) | ((o0 & 0x1) &<< 25)
+        }
+        do { // MX3[19:0][15] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1) | (((v[0] &>> 43) & 0x1) &<< 1) | (((v[1] &>> 3) & 0x1) &<< 2) | (((v[1] &>> 27) & 0x1) &<< 3) | (((v[1] &>> 51) & 0x1) &<< 4) | (((v[2] &>> 11) & 0x1) &<< 5) | (((v[2] &>> 35) & 0x1) &<< 6) | (((v[2] &>> 59) & 0x1) &<< 7) | (((v[3] &>> 19) & 0x1) &<< 8) | (((v[3] &>> 43) & 0x1) &<< 9) | (((v[4] &>> 3) & 0x1) &<< 10) | (((v[4] &>> 27) & 0x1) &<< 11) | (((v[4] &>> 51) & 0x1) &<< 12) | (((v[5] &>> 11) & 0x1) &<< 13) | (((v[5] &>> 35) & 0x1) &<< 14) | (((v[5] &>> 59) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffffbffffff) | ((o0 & 0x1) &<< 26)
+        }
+        do { // MX3[19:0][16] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1) | (((v[0] &>> 44) & 0x1) &<< 1) | (((v[1] &>> 4) & 0x1) &<< 2) | (((v[1] &>> 28) & 0x1) &<< 3) | (((v[1] &>> 52) & 0x1) &<< 4) | (((v[2] &>> 12) & 0x1) &<< 5) | (((v[2] &>> 36) & 0x1) &<< 6) | (((v[2] &>> 60) & 0x1) &<< 7) | (((v[3] &>> 20) & 0x1) &<< 8) | (((v[3] &>> 44) & 0x1) &<< 9) | (((v[4] &>> 4) & 0x1) &<< 10) | (((v[4] &>> 28) & 0x1) &<< 11) | (((v[4] &>> 52) & 0x1) &<< 12) | (((v[5] &>> 12) & 0x1) &<< 13) | (((v[5] &>> 36) & 0x1) &<< 14) | (((v[5] &>> 60) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffff7ffffff) | ((o0 & 0x1) &<< 27)
+        }
+        do { // MX3[19:0][17] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1) | (((v[0] &>> 45) & 0x1) &<< 1) | (((v[1] &>> 5) & 0x1) &<< 2) | (((v[1] &>> 29) & 0x1) &<< 3) | (((v[1] &>> 53) & 0x1) &<< 4) | (((v[2] &>> 13) & 0x1) &<< 5) | (((v[2] &>> 37) & 0x1) &<< 6) | (((v[2] &>> 61) & 0x1) &<< 7) | (((v[3] &>> 21) & 0x1) &<< 8) | (((v[3] &>> 45) & 0x1) &<< 9) | (((v[4] &>> 5) & 0x1) &<< 10) | (((v[4] &>> 29) & 0x1) &<< 11) | (((v[4] &>> 53) & 0x1) &<< 12) | (((v[5] &>> 13) & 0x1) &<< 13) | (((v[5] &>> 37) & 0x1) &<< 14) | (((v[5] &>> 61) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffefffffff) | ((o0 & 0x1) &<< 28)
+        }
+        do { // MX3[19:0][18] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1) | (((v[0] &>> 46) & 0x1) &<< 1) | (((v[1] &>> 6) & 0x1) &<< 2) | (((v[1] &>> 30) & 0x1) &<< 3) | (((v[1] &>> 54) & 0x1) &<< 4) | (((v[2] &>> 14) & 0x1) &<< 5) | (((v[2] &>> 38) & 0x1) &<< 6) | (((v[2] &>> 62) & 0x1) &<< 7) | (((v[3] &>> 22) & 0x1) &<< 8) | (((v[3] &>> 46) & 0x1) &<< 9) | (((v[4] &>> 6) & 0x1) &<< 10) | (((v[4] &>> 30) & 0x1) &<< 11) | (((v[4] &>> 54) & 0x1) &<< 12) | (((v[5] &>> 14) & 0x1) &<< 13) | (((v[5] &>> 38) & 0x1) &<< 14) | (((v[5] &>> 62) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffdfffffff) | ((o0 & 0x1) &<< 29)
+        }
+        do { // MX3[19:0][19] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 32) & 0xf))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1) | (((v[0] &>> 47) & 0x1) &<< 1) | (((v[1] &>> 7) & 0x1) &<< 2) | (((v[1] &>> 31) & 0x1) &<< 3) | (((v[1] &>> 55) & 0x1) &<< 4) | (((v[2] &>> 15) & 0x1) &<< 5) | (((v[2] &>> 39) & 0x1) &<< 6) | (((v[2] &>> 63) & 0x1) &<< 7) | (((v[3] &>> 23) & 0x1) &<< 8) | (((v[3] &>> 47) & 0x1) &<< 9) | (((v[4] &>> 7) & 0x1) &<< 10) | (((v[4] &>> 31) & 0x1) &<< 11) | (((v[4] &>> 55) & 0x1) &<< 12) | (((v[5] &>> 15) & 0x1) &<< 13) | (((v[5] &>> 39) & 0x1) &<< 14) | (((v[5] &>> 63) & 0x1) &<< 15))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffffbfffffff) | ((o0 & 0x1) &<< 30)
+        }
+        do { // MX4[23:0][0] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1) | (((v[0] &>> 24) & 0x1) &<< 1) | (((v[0] &>> 48) & 0x1) &<< 2) | (((v[1] &>> 8) & 0x1) &<< 3) | (((v[1] &>> 32) & 0x1) &<< 4) | (((v[1] &>> 56) & 0x1) &<< 5) | (((v[2] &>> 16) & 0x1) &<< 6) | (((v[2] &>> 40) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffff7fffffff) | ((o0 & 0x1) &<< 31)
+        }
+        do { // MX4[23:0][1] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1) | (((v[0] &>> 25) & 0x1) &<< 1) | (((v[0] &>> 49) & 0x1) &<< 2) | (((v[1] &>> 9) & 0x1) &<< 3) | (((v[1] &>> 33) & 0x1) &<< 4) | (((v[1] &>> 57) & 0x1) &<< 5) | (((v[2] &>> 17) & 0x1) &<< 6) | (((v[2] &>> 41) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffeffffffff) | ((o0 & 0x1) &<< 32)
+        }
+        do { // MX4[23:0][2] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1) | (((v[0] &>> 26) & 0x1) &<< 1) | (((v[0] &>> 50) & 0x1) &<< 2) | (((v[1] &>> 10) & 0x1) &<< 3) | (((v[1] &>> 34) & 0x1) &<< 4) | (((v[1] &>> 58) & 0x1) &<< 5) | (((v[2] &>> 18) & 0x1) &<< 6) | (((v[2] &>> 42) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffdffffffff) | ((o0 & 0x1) &<< 33)
+        }
+        do { // MX4[23:0][3] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1) | (((v[0] &>> 27) & 0x1) &<< 1) | (((v[0] &>> 51) & 0x1) &<< 2) | (((v[1] &>> 11) & 0x1) &<< 3) | (((v[1] &>> 35) & 0x1) &<< 4) | (((v[1] &>> 59) & 0x1) &<< 5) | (((v[2] &>> 19) & 0x1) &<< 6) | (((v[2] &>> 43) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffffbffffffff) | ((o0 & 0x1) &<< 34)
+        }
+        do { // MX4[23:0][4] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1) | (((v[0] &>> 28) & 0x1) &<< 1) | (((v[0] &>> 52) & 0x1) &<< 2) | (((v[1] &>> 12) & 0x1) &<< 3) | (((v[1] &>> 36) & 0x1) &<< 4) | (((v[1] &>> 60) & 0x1) &<< 5) | (((v[2] &>> 20) & 0x1) &<< 6) | (((v[2] &>> 44) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffff7ffffffff) | ((o0 & 0x1) &<< 35)
+        }
+        do { // MX4[23:0][5] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 5) & 0x1) | (((v[0] &>> 29) & 0x1) &<< 1) | (((v[0] &>> 53) & 0x1) &<< 2) | (((v[1] &>> 13) & 0x1) &<< 3) | (((v[1] &>> 37) & 0x1) &<< 4) | (((v[1] &>> 61) & 0x1) &<< 5) | (((v[2] &>> 21) & 0x1) &<< 6) | (((v[2] &>> 45) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffefffffffff) | ((o0 & 0x1) &<< 36)
+        }
+        do { // MX4[23:0][6] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0x1) | (((v[0] &>> 30) & 0x1) &<< 1) | (((v[0] &>> 54) & 0x1) &<< 2) | (((v[1] &>> 14) & 0x1) &<< 3) | (((v[1] &>> 38) & 0x1) &<< 4) | (((v[1] &>> 62) & 0x1) &<< 5) | (((v[2] &>> 22) & 0x1) &<< 6) | (((v[2] &>> 46) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffdfffffffff) | ((o0 & 0x1) &<< 37)
+        }
+        do { // MX4[23:0][7] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 7) & 0x1) | (((v[0] &>> 31) & 0x1) &<< 1) | (((v[0] &>> 55) & 0x1) &<< 2) | (((v[1] &>> 15) & 0x1) &<< 3) | (((v[1] &>> 39) & 0x1) &<< 4) | (((v[1] &>> 63) & 0x1) &<< 5) | (((v[2] &>> 23) & 0x1) &<< 6) | (((v[2] &>> 47) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffffbfffffffff) | ((o0 & 0x1) &<< 38)
+        }
+        do { // MX4[23:0][8] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 8) & 0x1) | (((v[0] &>> 32) & 0x1) &<< 1) | (((v[0] &>> 56) & 0x1) &<< 2) | (((v[1] &>> 16) & 0x1) &<< 3) | (((v[1] &>> 40) & 0x1) &<< 4) | ((v[2] & 0x1) &<< 5) | (((v[2] &>> 24) & 0x1) &<< 6) | (((v[2] &>> 48) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffff7fffffffff) | ((o0 & 0x1) &<< 39)
+        }
+        do { // MX4[23:0][9] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 9) & 0x1) | (((v[0] &>> 33) & 0x1) &<< 1) | (((v[0] &>> 57) & 0x1) &<< 2) | (((v[1] &>> 17) & 0x1) &<< 3) | (((v[1] &>> 41) & 0x1) &<< 4) | (((v[2] &>> 1) & 0x1) &<< 5) | (((v[2] &>> 25) & 0x1) &<< 6) | (((v[2] &>> 49) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffeffffffffff) | ((o0 & 0x1) &<< 40)
+        }
+        do { // MX4[23:0][10] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 10) & 0x1) | (((v[0] &>> 34) & 0x1) &<< 1) | (((v[0] &>> 58) & 0x1) &<< 2) | (((v[1] &>> 18) & 0x1) &<< 3) | (((v[1] &>> 42) & 0x1) &<< 4) | (((v[2] &>> 2) & 0x1) &<< 5) | (((v[2] &>> 26) & 0x1) &<< 6) | (((v[2] &>> 50) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+        }
+        do { // MX4[23:0][11] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 11) & 0x1) | (((v[0] &>> 35) & 0x1) &<< 1) | (((v[0] &>> 59) & 0x1) &<< 2) | (((v[1] &>> 19) & 0x1) &<< 3) | (((v[1] &>> 43) & 0x1) &<< 4) | (((v[2] &>> 3) & 0x1) &<< 5) | (((v[2] &>> 27) & 0x1) &<< 6) | (((v[2] &>> 51) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffffbffffffffff) | ((o0 & 0x1) &<< 42)
+        }
+        do { // MX4[23:0][12] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1) | (((v[0] &>> 36) & 0x1) &<< 1) | (((v[0] &>> 60) & 0x1) &<< 2) | (((v[1] &>> 20) & 0x1) &<< 3) | (((v[1] &>> 44) & 0x1) &<< 4) | (((v[2] &>> 4) & 0x1) &<< 5) | (((v[2] &>> 28) & 0x1) &<< 6) | (((v[2] &>> 52) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffff7ffffffffff) | ((o0 & 0x1) &<< 43)
+        }
+        do { // MX4[23:0][13] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1) | (((v[0] &>> 37) & 0x1) &<< 1) | (((v[0] &>> 61) & 0x1) &<< 2) | (((v[1] &>> 21) & 0x1) &<< 3) | (((v[1] &>> 45) & 0x1) &<< 4) | (((v[2] &>> 5) & 0x1) &<< 5) | (((v[2] &>> 29) & 0x1) &<< 6) | (((v[2] &>> 53) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffefffffffffff) | ((o0 & 0x1) &<< 44)
+        }
+        do { // MX4[23:0][14] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1) | (((v[0] &>> 38) & 0x1) &<< 1) | (((v[0] &>> 62) & 0x1) &<< 2) | (((v[1] &>> 22) & 0x1) &<< 3) | (((v[1] &>> 46) & 0x1) &<< 4) | (((v[2] &>> 6) & 0x1) &<< 5) | (((v[2] &>> 30) & 0x1) &<< 6) | (((v[2] &>> 54) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffdfffffffffff) | ((o0 & 0x1) &<< 45)
+        }
+        do { // MX4[23:0][15] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1) | (((v[0] &>> 39) & 0x1) &<< 1) | (((v[0] &>> 63) & 0x1) &<< 2) | (((v[1] &>> 23) & 0x1) &<< 3) | (((v[1] &>> 47) & 0x1) &<< 4) | (((v[2] &>> 7) & 0x1) &<< 5) | (((v[2] &>> 31) & 0x1) &<< 6) | (((v[2] &>> 55) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffffbfffffffffff) | ((o0 & 0x1) &<< 46)
+        }
+        do { // MX4[23:0][16] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1) | (((v[0] &>> 40) & 0x1) &<< 1) | ((v[1] & 0x1) &<< 2) | (((v[1] &>> 24) & 0x1) &<< 3) | (((v[1] &>> 48) & 0x1) &<< 4) | (((v[2] &>> 8) & 0x1) &<< 5) | (((v[2] &>> 32) & 0x1) &<< 6) | (((v[2] &>> 56) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffff7fffffffffff) | ((o0 & 0x1) &<< 47)
+        }
+        do { // MX4[23:0][17] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1) | (((v[0] &>> 41) & 0x1) &<< 1) | (((v[1] &>> 1) & 0x1) &<< 2) | (((v[1] &>> 25) & 0x1) &<< 3) | (((v[1] &>> 49) & 0x1) &<< 4) | (((v[2] &>> 9) & 0x1) &<< 5) | (((v[2] &>> 33) & 0x1) &<< 6) | (((v[2] &>> 57) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffeffffffffffff) | ((o0 & 0x1) &<< 48)
+        }
+        do { // MX4[23:0][18] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1) | (((v[0] &>> 42) & 0x1) &<< 1) | (((v[1] &>> 2) & 0x1) &<< 2) | (((v[1] &>> 26) & 0x1) &<< 3) | (((v[1] &>> 50) & 0x1) &<< 4) | (((v[2] &>> 10) & 0x1) &<< 5) | (((v[2] &>> 34) & 0x1) &<< 6) | (((v[2] &>> 58) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+        }
+        do { // MX4[23:0][19] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1) | (((v[0] &>> 43) & 0x1) &<< 1) | (((v[1] &>> 3) & 0x1) &<< 2) | (((v[1] &>> 27) & 0x1) &<< 3) | (((v[1] &>> 51) & 0x1) &<< 4) | (((v[2] &>> 11) & 0x1) &<< 5) | (((v[2] &>> 35) & 0x1) &<< 6) | (((v[2] &>> 59) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // MX4[23:0][20] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1) | (((v[0] &>> 44) & 0x1) &<< 1) | (((v[1] &>> 4) & 0x1) &<< 2) | (((v[1] &>> 28) & 0x1) &<< 3) | (((v[1] &>> 52) & 0x1) &<< 4) | (((v[2] &>> 12) & 0x1) &<< 5) | (((v[2] &>> 36) & 0x1) &<< 6) | (((v[2] &>> 60) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // MX4[23:0][21] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1) | (((v[0] &>> 45) & 0x1) &<< 1) | (((v[1] &>> 5) & 0x1) &<< 2) | (((v[1] &>> 29) & 0x1) &<< 3) | (((v[1] &>> 53) & 0x1) &<< 4) | (((v[2] &>> 13) & 0x1) &<< 5) | (((v[2] &>> 37) & 0x1) &<< 6) | (((v[2] &>> 61) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+        do { // MX4[23:0][22] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1) | (((v[0] &>> 46) & 0x1) &<< 1) | (((v[1] &>> 6) & 0x1) &<< 2) | (((v[1] &>> 30) & 0x1) &<< 3) | (((v[1] &>> 54) & 0x1) &<< 4) | (((v[2] &>> 14) & 0x1) &<< 5) | (((v[2] &>> 38) & 0x1) &<< 6) | (((v[2] &>> 62) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // MX4[23:0][23] mux
+            let p1 = Int(truncatingIfNeeded: ((v[6] &>> 36) & 0x7))
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1) | (((v[0] &>> 47) & 0x1) &<< 1) | (((v[1] &>> 7) & 0x1) &<< 2) | (((v[1] &>> 31) & 0x1) &<< 3) | (((v[1] &>> 55) & 0x1) &<< 4) | (((v[2] &>> 15) & 0x1) &<< 5) | (((v[2] &>> 39) & 0x1) &<< 6) | (((v[2] &>> 63) & 0x1) &<< 7))
+            let o0 = UInt64(truncatingIfNeeded: (p0 >> (p1 * 1)) & 1)
+            v[7] = (v[7] & 0xffbfffffffffffff) | ((o0 & 0x1) &<< 54)
+        }
+    }
+    /// KM_COEFF_MUX3: 99 instance indices
+    static func gen14(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen14_0(s, v, state)
+    }
+    @inline(never) static func chk14(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem14(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen15_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // XOR[15:0][0] xor3
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 32) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // XOR[15:0][1] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 33) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffffffb) | ((o0 & 0x1) &<< 2)
+        }
+        do { // XOR[15:0][2] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 34) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffffff7) | ((o0 & 0x1) &<< 3)
+        }
+        do { // XOR[15:0][3] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 35) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffffef) | ((o0 & 0x1) &<< 4)
+        }
+        do { // XOR[15:0][4] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 36) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffffdf) | ((o0 & 0x1) &<< 5)
+        }
+        do { // XOR[15:0][5] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 5) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 37) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffffbf) | ((o0 & 0x1) &<< 6)
+        }
+        do { // XOR[15:0][6] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 38) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffff7f) | ((o0 & 0x1) &<< 7)
+        }
+        do { // XOR[15:0][7] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 7) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 39) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffffeff) | ((o0 & 0x1) &<< 8)
+        }
+        do { // XOR[15:0][8] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 8) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 24) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 40) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffffdff) | ((o0 & 0x1) &<< 9)
+        }
+        do { // XOR[15:0][9] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 9) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 25) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 41) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffffbff) | ((o0 & 0x1) &<< 10)
+        }
+        do { // XOR[15:0][10] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 10) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 26) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 42) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffff7ff) | ((o0 & 0x1) &<< 11)
+        }
+        do { // XOR[15:0][11] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 11) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 27) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 43) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffefff) | ((o0 & 0x1) &<< 12)
+        }
+        do { // XOR[15:0][12] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 28) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 44) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffdfff) | ((o0 & 0x1) &<< 13)
+        }
+        do { // XOR[15:0][13] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 29) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 45) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffffbfff) | ((o0 & 0x1) &<< 14)
+        }
+        do { // XOR[15:0][14] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 30) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 46) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xffffffffffff7fff) | ((o0 & 0x1) &<< 15)
+        }
+        do { // XOR[15:0][15] xor3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 47) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0 ^ p1 ^ p2)
+            v[1] = (v[1] & 0xfffffffffffeffff) | ((o0 & 0x1) &<< 16)
+        }
+        do { // MAJ[15:0][0] maj3
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 32) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xfffdffffffffffff) | ((o0 & 0x1) &<< 49)
+        }
+        do { // MAJ[15:0][1] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 33) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xfffbffffffffffff) | ((o0 & 0x1) &<< 50)
+        }
+        do { // MAJ[15:0][2] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 34) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xfff7ffffffffffff) | ((o0 & 0x1) &<< 51)
+        }
+        do { // MAJ[15:0][3] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 35) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xffefffffffffffff) | ((o0 & 0x1) &<< 52)
+        }
+        do { // MAJ[15:0][4] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 36) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xffdfffffffffffff) | ((o0 & 0x1) &<< 53)
+        }
+        do { // MAJ[15:0][5] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 5) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 37) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xffbfffffffffffff) | ((o0 & 0x1) &<< 54)
+        }
+        do { // MAJ[15:0][6] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 38) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xff7fffffffffffff) | ((o0 & 0x1) &<< 55)
+        }
+        do { // MAJ[15:0][7] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 7) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 39) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xfeffffffffffffff) | ((o0 & 0x1) &<< 56)
+        }
+        do { // MAJ[15:0][8] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 8) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 24) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 40) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xfdffffffffffffff) | ((o0 & 0x1) &<< 57)
+        }
+        do { // MAJ[15:0][9] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 9) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 25) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 41) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xfbffffffffffffff) | ((o0 & 0x1) &<< 58)
+        }
+        do { // MAJ[15:0][10] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 10) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 26) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 42) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xf7ffffffffffffff) | ((o0 & 0x1) &<< 59)
+        }
+        do { // MAJ[15:0][11] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 11) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 27) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 43) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xefffffffffffffff) | ((o0 & 0x1) &<< 60)
+        }
+        do { // MAJ[15:0][12] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 28) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 44) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xdfffffffffffffff) | ((o0 & 0x1) &<< 61)
+        }
+        do { // MAJ[15:0][13] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 29) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 45) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0xbfffffffffffffff) | ((o0 & 0x1) &<< 62)
+        }
+        do { // MAJ[15:0][14] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 30) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 46) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[0] = (v[0] & 0x7fffffffffffffff) | ((o0 & 0x1) &<< 63)
+        }
+        do { // MAJ[15:0][15] maj3
+            let p0 = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 31) & 0x1))
+            let p2 = Int(truncatingIfNeeded: ((v[0] &>> 47) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: (p0 & p1) | (p0 & p2) | (p1 & p2))
+            v[1] = (v[1] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+        }
+        do { // TILO_0[0] tilo
+            let o0 = UInt64(truncatingIfNeeded: 0)
+            v[0] = (v[0] & 0xfffeffffffffffff) | ((o0 & 0x1) &<< 48)
+        }
+        do { // BUF_1[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 16) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[1] = (v[1] & 0xfffffffffffdffff) | ((o0 & 0x1) &<< 17)
+        }
+    }
+    /// CSA16_A3: 34 instance indices
+    static func gen15(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen15_0(s, v, state)
+    }
+    @inline(never) static func chk15(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem15(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen16_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // DX__19[0] seq
+            let q: Int = s.cur(0)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffbffffffffff) | ((o0 & 0x1) &<< 42)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xbfffffffffffffff) | ((o1 & 0x1) &<< 62)
+        }
+        do { // DX__18[0] seq
+            let q: Int = s.cur(1)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffdffffffffff) | ((o0 & 0x1) &<< 41)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xdfffffffffffffff) | ((o1 & 0x1) &<< 61)
+        }
+        do { // DX__17[0] seq
+            let q: Int = s.cur(2)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffeffffffffff) | ((o0 & 0x1) &<< 40)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xefffffffffffffff) | ((o1 & 0x1) &<< 60)
+        }
+        do { // DX__16[0] seq
+            let q: Int = s.cur(3)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffff7fffffffff) | ((o0 & 0x1) &<< 39)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xf7ffffffffffffff) | ((o1 & 0x1) &<< 59)
+        }
+        do { // DX__15[0] seq
+            let q: Int = s.cur(4)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffbfffffffff) | ((o0 & 0x1) &<< 38)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfbffffffffffffff) | ((o1 & 0x1) &<< 58)
+        }
+        do { // DX__14[0] seq
+            let q: Int = s.cur(5)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffdfffffffff) | ((o0 & 0x1) &<< 37)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfdffffffffffffff) | ((o1 & 0x1) &<< 57)
+        }
+        do { // DX__13[0] seq
+            let q: Int = s.cur(6)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffefffffffff) | ((o0 & 0x1) &<< 36)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfeffffffffffffff) | ((o1 & 0x1) &<< 56)
+        }
+        do { // DX__12[0] seq
+            let q: Int = s.cur(7)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffff7ffffffff) | ((o0 & 0x1) &<< 35)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xff7fffffffffffff) | ((o1 & 0x1) &<< 55)
+        }
+        do { // DX__11[0] seq
+            let q: Int = s.cur(8)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffbffffffff) | ((o0 & 0x1) &<< 34)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffbfffffffffffff) | ((o1 & 0x1) &<< 54)
+        }
+        do { // DX__10[0] seq
+            let q: Int = s.cur(9)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffdffffffff) | ((o0 & 0x1) &<< 33)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffdfffffffffffff) | ((o1 & 0x1) &<< 53)
+        }
+        do { // DX__9[0] seq
+            let q: Int = s.cur(10)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffeffffffff) | ((o0 & 0x1) &<< 32)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffefffffffffffff) | ((o1 & 0x1) &<< 52)
+        }
+        do { // DX__8[0] seq
+            let q: Int = s.cur(11)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffff7fffffff) | ((o0 & 0x1) &<< 31)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfff7ffffffffffff) | ((o1 & 0x1) &<< 51)
+        }
+        do { // DX__7[0] seq
+            let q: Int = s.cur(12)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffffbfffffff) | ((o0 & 0x1) &<< 30)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfffbffffffffffff) | ((o1 & 0x1) &<< 50)
+        }
+        do { // DX__6[0] seq
+            let q: Int = s.cur(13)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffffdfffffff) | ((o0 & 0x1) &<< 29)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfffdffffffffffff) | ((o1 & 0x1) &<< 49)
+        }
+        do { // DX__5[0] seq
+            let q: Int = s.cur(14)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffffefffffff) | ((o0 & 0x1) &<< 28)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfffeffffffffffff) | ((o1 & 0x1) &<< 48)
+        }
+        do { // DX__4[0] seq
+            let q: Int = s.cur(15)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffff7ffffff) | ((o0 & 0x1) &<< 27)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffff7fffffffffff) | ((o1 & 0x1) &<< 47)
+        }
+        do { // DX__3[0] seq
+            let q: Int = s.cur(16)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffffbffffff) | ((o0 & 0x1) &<< 26)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffffbfffffffffff) | ((o1 & 0x1) &<< 46)
+        }
+        do { // DX__2[0] seq
+            let q: Int = s.cur(17)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffffdffffff) | ((o0 & 0x1) &<< 25)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffffdfffffffffff) | ((o1 & 0x1) &<< 45)
+        }
+        do { // DX__1[0] seq
+            let q: Int = s.cur(18)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xfffffffffeffffff) | ((o0 & 0x1) &<< 24)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xffffefffffffffff) | ((o1 & 0x1) &<< 44)
+        }
+        do { // DX__0[0] seq
+            let q: Int = s.cur(19)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1)
+            v[0] = (v[0] & 0xffffffffff7fffff) | ((o0 & 0x1) &<< 23)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[0] = (v[0] & 0xfffff7ffffffffff) | ((o1 & 0x1) &<< 43)
+        }
+        do { // CKBFR[0] buf
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+    }
+    /// KM_REGS20: 21 instance indices
+    static func gen16(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen16_0(s, v, state)
+    }
+    @inline(never) static func chk16(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        do { // DX__19[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 18) & 0x1))
+                if forced[0] != x { forced[0] = x; ch = true }
+            }
+        }
+        do { // DX__18[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 17) & 0x1))
+                if forced[1] != x { forced[1] = x; ch = true }
+            }
+        }
+        do { // DX__17[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 16) & 0x1))
+                if forced[2] != x { forced[2] = x; ch = true }
+            }
+        }
+        do { // DX__16[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 15) & 0x1))
+                if forced[3] != x { forced[3] = x; ch = true }
+            }
+        }
+        do { // DX__15[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 14) & 0x1))
+                if forced[4] != x { forced[4] = x; ch = true }
+            }
+        }
+        do { // DX__14[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 13) & 0x1))
+                if forced[5] != x { forced[5] = x; ch = true }
+            }
+        }
+        do { // DX__13[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 12) & 0x1))
+                if forced[6] != x { forced[6] = x; ch = true }
+            }
+        }
+        do { // DX__12[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 11) & 0x1))
+                if forced[7] != x { forced[7] = x; ch = true }
+            }
+        }
+        do { // DX__11[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 10) & 0x1))
+                if forced[8] != x { forced[8] = x; ch = true }
+            }
+        }
+        do { // DX__10[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 9) & 0x1))
+                if forced[9] != x { forced[9] = x; ch = true }
+            }
+        }
+        do { // DX__9[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 8) & 0x1))
+                if forced[10] != x { forced[10] = x; ch = true }
+            }
+        }
+        do { // DX__8[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 7) & 0x1))
+                if forced[11] != x { forced[11] = x; ch = true }
+            }
+        }
+        do { // DX__7[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 6) & 0x1))
+                if forced[12] != x { forced[12] = x; ch = true }
+            }
+        }
+        do { // DX__6[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 5) & 0x1))
+                if forced[13] != x { forced[13] = x; ch = true }
+            }
+        }
+        do { // DX__5[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 4) & 0x1))
+                if forced[14] != x { forced[14] = x; ch = true }
+            }
+        }
+        do { // DX__4[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 3) & 0x1))
+                if forced[15] != x { forced[15] = x; ch = true }
+            }
+        }
+        do { // DX__3[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 2) & 0x1))
+                if forced[16] != x { forced[16] = x; ch = true }
+            }
+        }
+        do { // DX__2[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[1] &>> 1) & 0x1))
+                if forced[17] != x { forced[17] = x; ch = true }
+            }
+        }
+        do { // DX__1[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: (v[1] & 0x1))
+                if forced[18] != x { forced[18] = x; ch = true }
+            }
+        }
+        do { // DX__0[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[0] &>> 63) & 0x1))
+                if forced[19] != x { forced[19] = x; ch = true }
+            }
+        }
+        return ch
+    }
+    @inline(never) static func rem16(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+        do { // DX__19[0]
+            cprev[0] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[0] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 22) & 0x1))
+            dprev[2] = Int(truncatingIfNeeded: ((v[1] &>> 18) & 0x1))
+            dprev[3] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[0] = true
+        }
+        do { // DX__18[0]
+            cprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[4] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[5] = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0x1))
+            dprev[6] = Int(truncatingIfNeeded: ((v[1] &>> 17) & 0x1))
+            dprev[7] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[1] = true
+        }
+        do { // DX__17[0]
+            cprev[2] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[8] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[9] = Int(truncatingIfNeeded: ((v[0] &>> 20) & 0x1))
+            dprev[10] = Int(truncatingIfNeeded: ((v[1] &>> 16) & 0x1))
+            dprev[11] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[2] = true
+        }
+        do { // DX__16[0]
+            cprev[3] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[12] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[13] = Int(truncatingIfNeeded: ((v[0] &>> 19) & 0x1))
+            dprev[14] = Int(truncatingIfNeeded: ((v[1] &>> 15) & 0x1))
+            dprev[15] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[3] = true
+        }
+        do { // DX__15[0]
+            cprev[4] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[16] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[17] = Int(truncatingIfNeeded: ((v[0] &>> 18) & 0x1))
+            dprev[18] = Int(truncatingIfNeeded: ((v[1] &>> 14) & 0x1))
+            dprev[19] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[4] = true
+        }
+        do { // DX__14[0]
+            cprev[5] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[20] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[21] = Int(truncatingIfNeeded: ((v[0] &>> 17) & 0x1))
+            dprev[22] = Int(truncatingIfNeeded: ((v[1] &>> 13) & 0x1))
+            dprev[23] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[5] = true
+        }
+        do { // DX__13[0]
+            cprev[6] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[24] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[25] = Int(truncatingIfNeeded: ((v[0] &>> 16) & 0x1))
+            dprev[26] = Int(truncatingIfNeeded: ((v[1] &>> 12) & 0x1))
+            dprev[27] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[6] = true
+        }
+        do { // DX__12[0]
+            cprev[7] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[28] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[29] = Int(truncatingIfNeeded: ((v[0] &>> 15) & 0x1))
+            dprev[30] = Int(truncatingIfNeeded: ((v[1] &>> 11) & 0x1))
+            dprev[31] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[7] = true
+        }
+        do { // DX__11[0]
+            cprev[8] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[32] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[33] = Int(truncatingIfNeeded: ((v[0] &>> 14) & 0x1))
+            dprev[34] = Int(truncatingIfNeeded: ((v[1] &>> 10) & 0x1))
+            dprev[35] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[8] = true
+        }
+        do { // DX__10[0]
+            cprev[9] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[36] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[37] = Int(truncatingIfNeeded: ((v[0] &>> 13) & 0x1))
+            dprev[38] = Int(truncatingIfNeeded: ((v[1] &>> 9) & 0x1))
+            dprev[39] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[9] = true
+        }
+        do { // DX__9[0]
+            cprev[10] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[40] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[41] = Int(truncatingIfNeeded: ((v[0] &>> 12) & 0x1))
+            dprev[42] = Int(truncatingIfNeeded: ((v[1] &>> 8) & 0x1))
+            dprev[43] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[10] = true
+        }
+        do { // DX__8[0]
+            cprev[11] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[44] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[45] = Int(truncatingIfNeeded: ((v[0] &>> 11) & 0x1))
+            dprev[46] = Int(truncatingIfNeeded: ((v[1] &>> 7) & 0x1))
+            dprev[47] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[11] = true
+        }
+        do { // DX__7[0]
+            cprev[12] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[48] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[49] = Int(truncatingIfNeeded: ((v[0] &>> 10) & 0x1))
+            dprev[50] = Int(truncatingIfNeeded: ((v[1] &>> 6) & 0x1))
+            dprev[51] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[12] = true
+        }
+        do { // DX__6[0]
+            cprev[13] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[52] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[53] = Int(truncatingIfNeeded: ((v[0] &>> 9) & 0x1))
+            dprev[54] = Int(truncatingIfNeeded: ((v[1] &>> 5) & 0x1))
+            dprev[55] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[13] = true
+        }
+        do { // DX__5[0]
+            cprev[14] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[56] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[57] = Int(truncatingIfNeeded: ((v[0] &>> 8) & 0x1))
+            dprev[58] = Int(truncatingIfNeeded: ((v[1] &>> 4) & 0x1))
+            dprev[59] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[14] = true
+        }
+        do { // DX__4[0]
+            cprev[15] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[60] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[61] = Int(truncatingIfNeeded: ((v[0] &>> 7) & 0x1))
+            dprev[62] = Int(truncatingIfNeeded: ((v[1] &>> 3) & 0x1))
+            dprev[63] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[15] = true
+        }
+        do { // DX__3[0]
+            cprev[16] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[64] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[65] = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0x1))
+            dprev[66] = Int(truncatingIfNeeded: ((v[1] &>> 2) & 0x1))
+            dprev[67] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[16] = true
+        }
+        do { // DX__2[0]
+            cprev[17] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[68] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[69] = Int(truncatingIfNeeded: ((v[0] &>> 5) & 0x1))
+            dprev[70] = Int(truncatingIfNeeded: ((v[1] &>> 1) & 0x1))
+            dprev[71] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[17] = true
+        }
+        do { // DX__1[0]
+            cprev[18] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[72] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[73] = Int(truncatingIfNeeded: ((v[0] &>> 4) & 0x1))
+            dprev[74] = Int(truncatingIfNeeded: (v[1] & 0x1))
+            dprev[75] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[18] = true
+        }
+        do { // DX__0[0]
+            cprev[19] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[76] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[77] = Int(truncatingIfNeeded: ((v[0] &>> 3) & 0x1))
+            dprev[78] = Int(truncatingIfNeeded: ((v[0] &>> 63) & 0x1))
+            dprev[79] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dhas[19] = true
+        }
+    }
+
+    @inline(never) static func gen17_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // BUF_S0R19[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 24) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[1] = (v[1] & 0xfffffffffdffffff) | ((o0 & 0x1) &<< 25)
+        }
+        do { // BUF_S2R19[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[2] &>> 42) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[2] = (v[2] & 0xfffff7ffffffffff) | ((o0 & 0x1) &<< 43)
+        }
+        do { // BUF_S0Q19[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 3) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[1] = (v[1] & 0xffffffffffffffef) | ((o0 & 0x1) &<< 4)
+        }
+        do { // BUF_S2Q19[0] buf
+            let p0 = Int(truncatingIfNeeded: ((v[2] &>> 21) & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[2] = (v[2] & 0xffffffffffbfffff) | ((o0 & 0x1) &<< 22)
+        }
+        do { // CSR[0] csa_a2s1
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 7) & 0x7ffff) | (((v[1] &>> 25) & 0x1) &<< 19))
+            let p1 = Int(truncatingIfNeeded: (((v[1] &>> 46) | (v[2] &<< 18)) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: ((v[2] &>> 25) & 0x7ffff) | (((v[2] &>> 43) & 0x1) &<< 19))
+            let c = ~p2 & 1048575
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[0] = (v[0] & 0xfffffc00001fffff) | ((o0 & 0x1fffff) &<< 21)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[3] = (v[3] & 0xffffffffffc00001) | ((o1 & 0x1fffff) &<< 1)
+        }
+        do { // ADDR[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 1) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 21) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: 0)
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 20)
+            v[0] = (v[0] & 0xfffff7ffffffffff) | ((o0 & 0x1) &<< 43)
+            let o1 = UInt64(truncatingIfNeeded: t >> 20)
+            v[0] = (v[0] & 0xffffdfffffffffff) | ((o1 & 0x1) &<< 45)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 1048575 ? 1 : 0)
+            v[0] = (v[0] & 0xffff7fffffffffff) | ((o2 & 0x1) &<< 47)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 1048575)
+            v[3] = (v[3] & 0xc00003ffffffffff) | ((o3 & 0xfffff) &<< 42)
+        }
+        do { // CSQ[0] csa_a2s1
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 50) | (v[1] &<< 14)) & 0x7ffff) | (((v[1] &>> 4) & 0x1) &<< 19))
+            let p1 = Int(truncatingIfNeeded: ((v[1] &>> 26) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: ((v[2] &>> 4) & 0x7ffff) | (((v[2] &>> 22) & 0x1) &<< 19))
+            let c = ~p2 & 1048575
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[0] = (v[0] & 0xffffffffffe00000) | ((o0 & 0x1fffff) &<< 0)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[2] = (v[2] & 0xfffffffffff) | ((o1 & 0x1fffff) &<< 44)
+            v[3] = (v[3] & 0xfffffffffffffffe) | ((o1 & 0x1fffff) &>> 20)
+        }
+        do { // ADDQ[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[2] &>> 44) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: (v[0] & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: 0)
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 20)
+            v[0] = (v[0] & 0xfffffbffffffffff) | ((o0 & 0x1) &<< 42)
+            let o1 = UInt64(truncatingIfNeeded: t >> 20)
+            v[0] = (v[0] & 0xffffefffffffffff) | ((o1 & 0x1) &<< 44)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 1048575 ? 1 : 0)
+            v[0] = (v[0] & 0xffffbfffffffffff) | ((o2 & 0x1) &<< 46)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 1048575)
+            v[3] = (v[3] & 0xfffffc00003fffff) | ((o3 & 0xfffff) &<< 22)
+        }
+    }
+    /// CX_CSA2MC2: 8 instance indices
+    static func gen17(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen17_0(s, v, state)
+    }
+    @inline(never) static func chk17(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem17(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen18_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // CSR[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 4) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[1] &>> 44) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: ((v[2] &>> 20) & 0xfffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[0] = (v[0] & 0xfffff000007fffff) | ((o0 & 0x1fffff) &<< 23)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[3] = (v[3] & 0xfc00001fffffffff) | ((o1 & 0x1fffff) &<< 37)
+        }
+        do { // ADDR[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 37) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: 0)
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 20)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+            let o1 = UInt64(truncatingIfNeeded: t >> 20)
+            v[0] = (v[0] & 0xffffdfffffffffff) | ((o1 & 0x1) &<< 45)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 1048575 ? 1 : 0)
+            v[0] = (v[0] & 0xffff7fffffffffff) | ((o2 & 0x1) &<< 47)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 1048575)
+            v[2] = (v[2] & 0xfffffffffffffff) | ((o3 & 0xfffff) &<< 60)
+            v[3] = (v[3] & 0xffffffffffff0000) | ((o3 & 0xfffff) &>> 4)
+        }
+        do { // CSQ[0] csa_a3
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 48) | (v[1] &<< 16)) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[1] &>> 24) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: (v[2] & 0xfffff))
+            let c = p2
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 0)
+            v[0] = (v[0] & 0xffffffffff800003) | ((o0 & 0x1fffff) &<< 2)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[3] = (v[3] & 0xffffffe00000ffff) | ((o1 & 0x1fffff) &<< 16)
+        }
+        do { // ADDQ[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 16) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: 0)
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 20)
+            v[0] = (v[0] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+            let o1 = UInt64(truncatingIfNeeded: t >> 20)
+            v[0] = (v[0] & 0xffffefffffffffff) | ((o1 & 0x1) &<< 44)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 1048575 ? 1 : 0)
+            v[0] = (v[0] & 0xffffbfffffffffff) | ((o2 & 0x1) &<< 46)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 1048575)
+            v[2] = (v[2] & 0xf00000ffffffffff) | ((o3 & 0xfffff) &<< 40)
+        }
+    }
+    /// CX_CSADD2: 4 instance indices
+    static func gen18(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen18_0(s, v, state)
+    }
+    @inline(never) static func chk18(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem18(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen19_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // CSR[0] csa_a2s1
+            let p0 = Int(truncatingIfNeeded: ((v[1] &>> 4) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[1] &>> 44) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: ((v[2] &>> 20) & 0xfffff))
+            let c = ~p2 & 1048575
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[0] = (v[0] & 0xfffff000007fffff) | ((o0 & 0x1fffff) &<< 23)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[3] = (v[3] & 0xfc00001fffffffff) | ((o1 & 0x1fffff) &<< 37)
+        }
+        do { // ADDR[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 37) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 23) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: 0)
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 20)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+            let o1 = UInt64(truncatingIfNeeded: t >> 20)
+            v[0] = (v[0] & 0xffffdfffffffffff) | ((o1 & 0x1) &<< 45)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 1048575 ? 1 : 0)
+            v[0] = (v[0] & 0xffff7fffffffffff) | ((o2 & 0x1) &<< 47)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 1048575)
+            v[2] = (v[2] & 0xfffffffffffffff) | ((o3 & 0xfffff) &<< 60)
+            v[3] = (v[3] & 0xffffffffffff0000) | ((o3 & 0xfffff) &>> 4)
+        }
+        do { // CSQ[0] csa_a2s1
+            let p0 = Int(truncatingIfNeeded: (((v[0] &>> 48) | (v[1] &<< 16)) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[1] &>> 24) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: (v[2] & 0xfffff))
+            let c = ~p2 & 1048575
+            var su = p0 ^ p1 ^ c
+            su |= ((su >> 19) & 1) << 20
+            let o0 = UInt64(truncatingIfNeeded: (((p0 & p1) | (p0 & c) | (p1 & c)) << 1) | 1)
+            v[0] = (v[0] & 0xffffffffff800003) | ((o0 & 0x1fffff) &<< 2)
+            let o1 = UInt64(truncatingIfNeeded: su)
+            v[3] = (v[3] & 0xffffffe00000ffff) | ((o1 & 0x1fffff) &<< 16)
+        }
+        do { // ADDQ[0] cla
+            let p0 = Int(truncatingIfNeeded: ((v[3] &>> 16) & 0xfffff))
+            let p1 = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0xfffff))
+            let p2 = Int(truncatingIfNeeded: 0)
+            let t = p0 + p1
+            let o0 = UInt64(truncatingIfNeeded: (t + p2) >> 20)
+            v[0] = (v[0] & 0xfffffffffffffffe) | ((o0 & 0x1) &<< 0)
+            let o1 = UInt64(truncatingIfNeeded: t >> 20)
+            v[0] = (v[0] & 0xffffefffffffffff) | ((o1 & 0x1) &<< 44)
+            let o2 = UInt64(truncatingIfNeeded: (p0 | p1) == 1048575 ? 1 : 0)
+            v[0] = (v[0] & 0xffffbfffffffffff) | ((o2 & 0x1) &<< 46)
+            let o3 = UInt64(truncatingIfNeeded: (t + p2) & 1048575)
+            v[2] = (v[2] & 0xf00000ffffffffff) | ((o3 & 0xfffff) &<< 40)
+        }
+    }
+    /// CX_CSA2M2: 4 instance indices
+    static func gen19(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen19_0(s, v, state)
+    }
+    @inline(never) static func chk19(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem19(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen20_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // LR[0] moore
+            let (r, _) = s.callSub(1, 0, 0, false, state?.subs[0])
+            s.rcopy(r, v, 3)
+        }
+        do { // LQ[0] moore
+            let (r, _) = s.callSub(2, 0, 1, false, state?.subs[1])
+            s.rcopy(r, v, 5)
+        }
+        do { // RSNTR_CORE[0] moore
+            let (r, _) = s.callSub(5, 0, 4, false, state?.subs[4])
+            s.rcopy(r, v, 11)
+        }
+        do { // BUF_0[0] buf
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // GENR[0] sub
+            let (r, ns) = s.callSub(3, 0, 2, true, state?.subs[2])
+            s.subst[2] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 7)
+        }
+        do { // GENQ[0] sub
+            let (r, ns) = s.callSub(4, 0, 3, true, state?.subs[3])
+            s.subst[3] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 9)
+        }
+    }
+    /// CMPLX_RSNTR1: 6 instance indices
+    static func gen20(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen20_0(s, v, state)
+    }
+    @inline(never) static func chk20(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        return ch
+    }
+    @inline(never) static func rem20(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+    }
+
+    @inline(never) static func gen21_0(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        do { // REGR[0] seq
+            let q: Int = s.cur(0)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1048575)
+            v[14] = (v[14] & 0x1fffffffffff) | ((o0 & 0xfffff) &<< 45)
+            v[15] = (v[15] & 0xfffffffffffffffe) | ((o0 & 0xfffff) &>> 19)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[15] = (v[15] & 0xffffffffffe00001) | ((o1 & 0xfffff) &<< 1)
+        }
+        do { // REGQ[0] seq
+            let q: Int = s.cur(1)
+            let o0 = UInt64(truncatingIfNeeded: ~q & 1048575)
+            v[13] = (v[13] & 0xfffe00001fffffff) | ((o0 & 0xfffff) &<< 29)
+            let o1 = UInt64(truncatingIfNeeded: q)
+            v[13] = (v[13] & 0x1ffffffffffff) | ((o1 & 0xfffff) &<< 49)
+            v[14] = (v[14] & 0xffffffffffffffe0) | ((o1 & 0xfffff) &>> 15)
+        }
+        do { // BUFC[0] buf
+            let p0 = Int(truncatingIfNeeded: (v[0] & 0x1))
+            let o0 = UInt64(truncatingIfNeeded: p0)
+            v[0] = (v[0] & 0xfffffffffffffffd) | ((o0 & 0x1) &<< 1)
+        }
+        do { // MLT[0] sub
+            let (r, ns) = s.callSub(1, 0, 0, true, state?.subs[0])
+            s.subst[0] = ns.takeUnretainedValue()
+            s.rcopy(r, v, 3)
+        }
+    }
+    /// CMPLX_REG3: 4 instance indices
+    static func gen21(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
+        gen21_0(s, v, state)
+    }
+    @inline(never) static func chk21(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) -> Bool {
+        let forced = s.forced!, st = s.st!, cprev = s.cprev!, dprev = s.dprev!, loaded = s.loaded!, ic = s.ic!
+        _ = (forced, st, cprev, dprev, loaded, ic)
+        var ch = false
+        do { // REGR[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[14] &>> 25) & 0xfffff))
+                if forced[0] != x { forced[0] = x; ch = true }
+            }
+        }
+        do { // REGQ[0]
+            if (((v[0] &>> 2) & 0x1)) != 0 {
+                let x: Int = Int(truncatingIfNeeded: ((v[13] &>> 9) & 0xfffff))
+                if forced[1] != x { forced[1] = x; ch = true }
+            }
+        }
+        return ch
+    }
+    @inline(never) static func rem21(_ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>) {
+        let cprev = s.cprev!, dprev = s.dprev!, dhas = s.dhas!
+        _ = (cprev, dprev, dhas)
+        do { // REGR[0]
+            cprev[0] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[0] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[2] = Int(truncatingIfNeeded: ((v[0] &>> 30) & 0xfffff))
+            dprev[3] = Int(truncatingIfNeeded: ((v[14] &>> 25) & 0xfffff))
+            dhas[0] = true
+        }
+        do { // REGQ[0]
+            cprev[1] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[4] = Int(truncatingIfNeeded: ((v[0] &>> 1) & 0x1))
+            dprev[5] = Int(truncatingIfNeeded: ((v[0] &>> 2) & 0x1))
+            dprev[6] = Int(truncatingIfNeeded: ((v[0] &>> 6) & 0xfffff))
+            dprev[7] = Int(truncatingIfNeeded: ((v[13] &>> 9) & 0xfffff))
+            dhas[1] = true
+        }
+    }
+
     static func genEval(_ id: Int, _ s: ArchStruct, _ v: UnsafeMutablePointer<UInt64>, _ state: SState?) {
         switch id {
         case 0: gen0(s, v, state)
@@ -3690,6 +6493,20 @@ extension ArchStruct {
         case 5: gen5(s, v, state)
         case 6: gen6(s, v, state)
         case 7: gen7(s, v, state)
+        case 8: gen8(s, v, state)
+        case 9: gen9(s, v, state)
+        case 10: gen10(s, v, state)
+        case 11: gen11(s, v, state)
+        case 12: gen12(s, v, state)
+        case 13: gen13(s, v, state)
+        case 14: gen14(s, v, state)
+        case 15: gen15(s, v, state)
+        case 16: gen16(s, v, state)
+        case 17: gen17(s, v, state)
+        case 18: gen18(s, v, state)
+        case 19: gen19(s, v, state)
+        case 20: gen20(s, v, state)
+        case 21: gen21(s, v, state)
         default: preconditionFailure("no generated cell \(id)")
         }
     }
@@ -3703,6 +6520,20 @@ extension ArchStruct {
         case 5: return chk5(s, v)
         case 6: return chk6(s, v)
         case 7: return chk7(s, v)
+        case 8: return chk8(s, v)
+        case 9: return chk9(s, v)
+        case 10: return chk10(s, v)
+        case 11: return chk11(s, v)
+        case 12: return chk12(s, v)
+        case 13: return chk13(s, v)
+        case 14: return chk14(s, v)
+        case 15: return chk15(s, v)
+        case 16: return chk16(s, v)
+        case 17: return chk17(s, v)
+        case 18: return chk18(s, v)
+        case 19: return chk19(s, v)
+        case 20: return chk20(s, v)
+        case 21: return chk21(s, v)
         default: preconditionFailure("no generated cell \(id)")
         }
     }
@@ -3716,6 +6547,20 @@ extension ArchStruct {
         case 5: rem5(s, v)
         case 6: rem6(s, v)
         case 7: rem7(s, v)
+        case 8: rem8(s, v)
+        case 9: rem9(s, v)
+        case 10: rem10(s, v)
+        case 11: rem11(s, v)
+        case 12: rem12(s, v)
+        case 13: rem13(s, v)
+        case 14: rem14(s, v)
+        case 15: rem15(s, v)
+        case 16: rem16(s, v)
+        case 17: rem17(s, v)
+        case 18: rem18(s, v)
+        case 19: rem19(s, v)
+        case 20: rem20(s, v)
+        case 21: rem21(s, v)
         default: preconditionFailure("no generated cell \(id)")
         }
     }
