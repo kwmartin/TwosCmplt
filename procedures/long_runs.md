@@ -46,6 +46,16 @@ Designer, 2026-12-04:
    `tools/tp_ports_check.py`, 2026-12-12). Learned when a check of a Julia upgrade re-ran unchanged Python references
    for about 8 minutes, and their seconds were reported as if they were information.
 
+9) **Compare a new port with the fastest existing one before calling it done** (designer, 2026-12-12). Technique
+   by technique (the checklist: SimLib `docs/Fast_Simulation.md` section 2.10), with work counters (passes,
+   steps, cache hits per period) and a like-with-like timing (start-up excluded, the same periods). Learned when
+   Julia's functional simulator, ported from Python, lacked Swift's result cache and did 9.4 times the work for
+   two days unnoticed: its checks compared it only with Python, which is slower than every port.
+10) **Consider every technique for every language** (designer, 2026-12-12). When a technique makes one port
+   faster, ask for each other port: (a) could it be applied there, and (b) might it make a large difference
+   (more than 10 %)? Record the answer in the checklist of section 2.10 of SimLib `docs/Fast_Simulation.md`;
+   "not checked" there is an open item, not a no.
+
 ## 3. Commands
 
 Examples from TwosCmplt; in other projects use the equivalents (two short runs whose difference gives the time per
