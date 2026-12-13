@@ -115,64 +115,19 @@ func SimDDFS2b (freq: UInt, N: Int) {
 
         xpi_ovr4 = msb_anal.update(accum: (xaccum << 2))
 
-        if msb_anal.rom_slct == 0 {
-            switch msb_anal.sector {
-                case 0:
-                    X0.value = 1047893
-                    Y0.value = 0
-                    msb_anal.xinvert = false
-                    msb_anal.yinvert = false
-                case 1:
-                    X0.value = 740972
-                    Y0.value = 740972
-                    msb_anal.xinvert = false
-                    msb_anal.yinvert = false
-                case 2:
-                    X0.value = 0
-                    Y0.value = 1047893
-                    msb_anal.xinvert = true
-                    msb_anal.yinvert = false
-                case 3:
-                    X0.value = 740972
-                    Y0.value = 740972
-                    msb_anal.xinvert = true
-                    msb_anal.yinvert = false
-                case 4:
-                    X0.value = 1047893
-                    Y0.value = 0
-                    msb_anal.xinvert = true
-                    msb_anal.yinvert = true
-                case 5:
-                    X0.value = 740972
-                    Y0.value = 740972
-                    msb_anal.xinvert = true
-                    msb_anal.yinvert = true
-                case 6:
-                    X0.value = 1047893
-                    Y0.value = 0
-                    msb_anal.xinvert = false
-                    msb_anal.yinvert = true
-                case 7:
-                    X0.value = 740972
-                    Y0.value = 740972
-                    msb_anal.xinvert = false
-                    msb_anal.yinvert = true
-                case _:
-                    print("Shouldn't be necessary as case is exhaustive")
-            }
+        // Odd sector: X0 uses Ylookup and Y0 uses Xlookup (mirror about 45 degrees); MSB_anal has already
+        // set rom_slct = 15 - slice, so the rotation is fine - 2^13 (negative, at most one slice).
+        if msb_anal.bit0 == 1 {
+            X0 =  YlookUp.selectDat(slct: msb_anal.rom_slct)
+            Y0 =  XlookUp.selectDat(slct: msb_anal.rom_slct)
         } else {
-            if msb_anal.bit0 == 1 {
-                // Note: X0 uses Ylookup, and Xlookup when bit0 is a 1
-                X0 =  YlookUp.selectDat(slct: msb_anal.rom_slct)
-                Y0 =  XlookUp.selectDat(slct: msb_anal.rom_slct)
-            } else {
-                X0 =  XlookUp.selectDat(slct: msb_anal.rom_slct)
-                Y0 =  YlookUp.selectDat(slct: msb_anal.rom_slct)
-            }
+            X0 =  XlookUp.selectDat(slct: msb_anal.rom_slct)
+            Y0 =  YlookUp.selectDat(slct: msb_anal.rom_slct)
         }
 
         xaddr = xpi_ovr4
         Z0 = xaddr & ((1<<13) - 1)
+        if msb_anal.bit0 == 1 { Z0 = Z0 - TwoCmplt(1<<13, nbits: 22, signed: true) }
 
         for k in 0..<nmbFLys {
             (X1, Y1, Z1) = bttrFlys[k].update(X: X0, Y: Y0, Z: Z0)
@@ -214,7 +169,7 @@ struct RunCordic2b {
         // Set freq = (1<<36)/Per, N = 2049*Per, and delete first T lines of output file
         let clock = ContinuousClock()
         let elapsed = clock.measure {
-            SimDDFS2b (freq: 0x7c1f07c1, N: 67617)
+            SimDDFS2b (freq: 0x75075075, N: 71715)
         }
         print("Elapsed Time: \(elapsed)")
 

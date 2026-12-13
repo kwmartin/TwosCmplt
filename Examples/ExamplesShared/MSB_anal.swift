@@ -60,8 +60,10 @@ public struct MSB_anal {
         self.rom_slct = accum.selBits(n1: 16, n2: 13).value
 
         let signal = accum.toInt() & 0x3FFFF
-        if (bit0 == 1) && rom_slct != 0 {
-            rom_slct = 0x10 - rom_slct
+        // Odd sector: mirror the slice, 15 - rom_slct (= ~rom_slct in 4 bits). The caller then rotates
+        // by fine - 2^13 (one slice back), so every slice address is 0..15 and no special case is needed.
+        if bit0 == 1 {
+            rom_slct ^= 0xF
         }
         return TwoCmplt(signal, nbits: 22)
     }
