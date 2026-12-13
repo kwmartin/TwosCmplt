@@ -1,0 +1,2507 @@
+kind: verilog
+module: CMPLX_FLTR3_COREF
+params:
+-   kind: str
+    name: circuit
+    value: sync
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: XR
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: XQ
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: RC
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 383
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: QC
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 383
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: X0R
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X0Q
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X1R
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X1Q
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X2R
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X2Q
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X3R
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: X3Q
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Wire
+        name: X0QB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: XI2Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: X0RB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: S4R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: S4Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: X2QB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: X2RB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: S0Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: XI1R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: C5Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: CLKB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: C3Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: X3QB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: X3RB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: C0R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: C5R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: S3Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: XI0Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: S0R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: C4Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: C3R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: XI2R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: XI0R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: X2R_19
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: XI3Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: S5R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: S5Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: XI1Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: C0Q
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: S3R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: Z
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 1
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: C4R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: XI3R
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_RG2_6
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS2_2
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS2_5
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS3_1
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS3_2
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS3_4
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS3_5
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS0_0
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS0_2
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS0_3
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CXCS0_5
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+behav_blcks:
+-   kind: async
+    name: BUF_0
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: CLK
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_1
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TILO_0
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Z
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: CXRG1
+    module: CMPLX_REGF
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: XI1R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI1Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: RC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: slice
+            name: QC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: slice
+            name: X1R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X1Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: RG2
+    module: CMPLX_REGF
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: XI2R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI2Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: RC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: slice
+            name: QC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_RG2_6
+    -   port: None
+        node:
+            kind: slice
+            name: X2Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: CXRG3
+    module: CMPLX_REGF
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: XI3R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI3Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: RC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: slice
+            name: QC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: slice
+            name: X3R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X3Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: CXRG0
+    module: CMPLX_REGF
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: XI0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: RC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: slice
+            name: QC
+            sgmnts:
+            - 383
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: CLKB
+    -   port: None
+        node:
+            kind: slice
+            name: X0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_8
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X3R
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: ident
+            name: X3RB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_9
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X3Q
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: ident
+            name: X3QB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_11
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X2Q
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: ident
+            name: X2QB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_12
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X0Q
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: ident
+            name: X0QB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_13
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X0R
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: ident
+            name: X0RB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_14
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: X2R_19
+    -   port: None
+        node:
+            kind: bit
+            name: X2R
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CXCS1
+    module: CX_CSA2MC2
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: X0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X1R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X2R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X1Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: X2Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI1R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI1Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S4R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C4R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S4Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C4Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUF_10
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X2R
+            sgmnts:
+            - 19
+    -   port: None
+        node:
+            kind: ident
+            name: X2RB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CXCS2
+    module: CX_CSADD2
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: S4R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C4R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS2_2
+    -   port: None
+        node:
+            kind: slice
+            name: S4Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C4Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS2_5
+    -   port: None
+        node:
+            kind: slice
+            name: XI2R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI2Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S5R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C5R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S5Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C5Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CXCS3
+    module: CX_CSA2M2
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: X3R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS3_1
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS3_2
+    -   port: None
+        node:
+            kind: slice
+            name: X3Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS3_4
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS3_5
+    -   port: None
+        node:
+            kind: slice
+            name: XI3R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI3Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S3R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C3R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S3Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C3Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CXCS0
+    module: CX_CSA2M2
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS0_0
+    -   port: None
+        node:
+            kind: slice
+            name: X0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS0_2
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS0_3
+    -   port: None
+        node:
+            kind: slice
+            name: X0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CXCS0_5
+    -   port: None
+        node:
+            kind: slice
+            name: XI0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: XI0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C0R
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: S0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: C0Q
+            sgmnts:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_RG2_6
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X2R_19
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 0
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS2_2
+    rvalue:
+        concats:
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 0
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS2_5
+    rvalue:
+        concats:
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 0
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS3_1
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X2RB
+        -   kind: ident
+            name: X2RB
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS3_2
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X3RB
+        -   kind: ident
+            name: X3RB
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X3R
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS3_4
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X2QB
+        -   kind: ident
+            name: X2QB
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS3_5
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X3QB
+        -   kind: ident
+            name: X3QB
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X3Q
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS0_0
+    rvalue:
+        concats:
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 0
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: XR
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS0_2
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X2RB
+        -   kind: ident
+            name: X2RB
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X2R
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS0_3
+    rvalue:
+        concats:
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: Z
+            sgmnts:
+            - 0
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: XQ
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CXCS0_5
+    rvalue:
+        concats:
+        -   kind: ident
+            name: X2QB
+        -   kind: ident
+            name: X2QB
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 19
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 18
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 17
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 16
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: X2Q
+            sgmnts:
+            - 2
+    delay: 0
+

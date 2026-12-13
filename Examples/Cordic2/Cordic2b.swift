@@ -62,7 +62,7 @@ func SimDDFS2b (freq: UInt, N: Int) {
 
     // let scale = 0.6476382027663665
     // let scale = 0.894427191
-    let scale = 0.8587853364804277
+    let scale = 0.9993494242
     let nmbFLys = 14
 
     var X0 = TwoCmplt(Int(scale*1048576.0), nbits: 22, signed: true)
