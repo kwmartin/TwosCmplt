@@ -50,7 +50,7 @@ func SimDDFS3 (freq: UInt, N: Int) {
     let D20 = Double(I20)
     let PI = Double.pi
 
-    var accum: Accum = Accum(freq: freq)
+    var accum: Accum20 = Accum20(freq: freq)
     var bttrFlys: [butterFlyR] = []
 
     var XlookUp: Mux = Mux(dataFile: "Xtable.dat")
@@ -112,15 +112,15 @@ func SimDDFS3 (freq: UInt, N: Int) {
         xaccum = (accum.update())
         xaccum.setNbits(22) // to be compatible with msb_anal, otherwise 2 MSB's are lost
 
-        Xidl = Int(round(D20*cos(2*PI*Double(xaccum.toInt())/D18)))
-        Yidl = Int(round(D20*sin(2*PI*Double(xaccum.toInt())/D18)))
+        Xidl = Int(round(D20*cos(2*PI*Double(xaccum.toInt())/D20)))
+        Yidl = Int(round(D20*sin(2*PI*Double(xaccum.toInt())/D20)))
         Xidls[i] = Xidl
         Yidls[i] = Yidl
         // cs = cos(Double(i)*2*Double.pi*F0)
         // sn = sin(Double(i)*2*Double.pi*F0)
         // print("i: \(i), cs: \(String(format: "%7.5f", cs)), sn: \(String(format: "%7.5f", sn))")
 
-        xpi_ovr4 = msb_anal.update(accum: (xaccum << 2))
+        xpi_ovr4 = msb_anal.update(accum: xaccum)   // xaccum is already 20 bits (Accum20)
 
         // Odd sector: X0 uses Ylookup and Y0 uses Xlookup (mirror about 45 degrees); MSB_anal has already
         // set rom_slct = 15 - slice, so the rotation is fine - 2^13 (negative, at most one slice).
