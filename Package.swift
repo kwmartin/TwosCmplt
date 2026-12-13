@@ -348,6 +348,17 @@ let package = Package(
             ],
         ),
         .executableTarget(
+            name: "Cordic3",
+            dependencies: ["TwosCmplt", "Yams", "ExamplesShared"],
+            path: "Examples/Cordic3",
+            swiftSettings: [
+                .enableExperimentalFeature("StrictConcurrency=targeted")
+            ],
+            linkerSettings: [
+                .linkedLibrary("m") // <--- This adds -lm to linker flags
+            ],
+        ),
+        .executableTarget(
             name: "Gates",
             dependencies: ["TwosCmplt", "Yams", "ExamplesShared"],
             path: "Examples/Gates",
