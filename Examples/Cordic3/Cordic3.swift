@@ -42,7 +42,8 @@ public func MultPIovr4( xin: TwoCmplt ) -> TwoCmplt {
  * - Parameter accum: added to 24-bit TwoCmplt variable X2 each clock period. The carry-out of X2 is
 *    added to coeff to give much greater resolution on the frequency of oscillation.
  */
-func SimDDFS3 (freq: UInt, N: Int) {
+func SimDDFS3 (freq: UInt, N: Int,
+               path: String = "/home/Dropbox/programming/Swift/TwosCmplt/tools/Cordic3.dat") {
 
     let I18 = (1<<18)
     let I20 = (1<<20)
@@ -159,7 +160,6 @@ func SimDDFS3 (freq: UInt, N: Int) {
     }
 
     //
-    let path = "/home/Dropbox/programming/Swift/TwosCmplt/tools/Cordic3.dat"
     withFile(path, mode: "w") { fp in
         for i in 0..<N {
             // Write the string and add a newline
@@ -174,9 +174,20 @@ func SimDDFS3 (freq: UInt, N: Int) {
 struct RunCordic3 {
     static func main() {
         // Set freq = (1<<36)/Per, N = 2049*Per, and delete first T lines of output file
+        // Optional arguments: Cordic3 FREQ N [PATH]; FREQ in decimal or 0x hex. No arguments: the defaults below.
+        let args = CommandLine.arguments
+        var freq: UInt = 0x75075075
+        var N = 71715
+        var path = "/home/Dropbox/programming/Swift/TwosCmplt/tools/Cordic3.dat"
+        if args.count >= 3 {
+            let f = args[1]
+            freq = f.hasPrefix("0x") ? UInt(f.dropFirst(2), radix: 16)! : UInt(f)!
+            N = Int(args[2])!
+            if args.count >= 4 { path = args[3] }
+        }
         let clock = ContinuousClock()
         let elapsed = clock.measure {
-            SimDDFS3 (freq: 0x75075075, N: 71715)
+            SimDDFS3 (freq: freq, N: N, path: path)
         }
         print("Elapsed Time: \(elapsed)")
 
