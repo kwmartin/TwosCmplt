@@ -1,0 +1,91 @@
+kind: verilog
+module: TST_INC16
+params:
+  - kind: Int
+    name: delay
+    value: 5
+  - kind: str
+    name: circuit
+    value: async
+io_ports:
+  - kind: Wire
+    name: S
+    direct: 'Output:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 15
+      - kind: int
+        value: 0
+  - kind: Wire
+    name: A
+    direct: 'Input:'
+    signed: 'False'
+    width:
+      - kind: int
+        value: 15
+      - kind: int
+        value: 0
+  - kind: Wire
+    name: INC
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+  -   - kind: Wire
+        name: CO
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+behav_blcks:
+  - kind: async
+    name: XINC
+    module: KM_INC16
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+              - kind: int
+                value: 15
+              - kind: int
+                value: 0
+      - port: None
+        node:
+            kind: ident
+            name: INC
+      - port: None
+        node:
+            kind: slice
+            name: S
+            sgmnts:
+              - kind: int
+                value: 15
+              - kind: int
+                value: 0
+      - port: None
+        node:
+            kind: ident
+            name: CO
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS

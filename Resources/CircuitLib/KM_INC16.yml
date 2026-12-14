@@ -1,0 +1,280 @@
+kind: verilog
+module: KM_INC16
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: A
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 15
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: INC
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: S
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 15
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: CO
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Wire
+        name: PN0
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: PN1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: PN2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: PN3
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: CO0
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: CO1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: CO2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+behav_blcks:
+-   kind: async
+    name: INC_0
+    module: KM_INC4
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+            -   kind: int
+                value: 3
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: INC
+    -   port: None
+        node:
+            kind: slice
+            name: S
+            sgmnts:
+            -   kind: int
+                value: 3
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: CO0
+    -   port: None
+        node:
+            kind: ident
+            name: PN0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INC_1
+    module: KM_INC4
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+            -   kind: int
+                value: 7
+            -   kind: int
+                value: 4
+    -   port: None
+        node:
+            kind: ident
+            name: CO0
+    -   port: None
+        node:
+            kind: slice
+            name: S
+            sgmnts:
+            -   kind: int
+                value: 7
+            -   kind: int
+                value: 4
+    -   port: None
+        node:
+            kind: ident
+            name: CO1
+    -   port: None
+        node:
+            kind: ident
+            name: PN1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INC_3
+    module: KM_INC4
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+            -   kind: int
+                value: 15
+            -   kind: int
+                value: 12
+    -   port: None
+        node:
+            kind: ident
+            name: CO2
+    -   port: None
+        node:
+            kind: slice
+            name: S
+            sgmnts:
+            -   kind: int
+                value: 15
+            -   kind: int
+                value: 12
+    -   port: None
+        node:
+            kind: ident
+            name: CO
+    -   port: None
+        node:
+            kind: ident
+            name: PN3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INC_2
+    module: KM_INC4
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+            -   kind: int
+                value: 11
+            -   kind: int
+                value: 8
+    -   port: None
+        node:
+            kind: ident
+            name: CO1
+    -   port: None
+        node:
+            kind: slice
+            name: S
+            sgmnts:
+            -   kind: int
+                value: 11
+            -   kind: int
+                value: 8
+    -   port: None
+        node:
+            kind: ident
+            name: CO2
+    -   port: None
+        node:
+            kind: ident
+            name: PN2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+
