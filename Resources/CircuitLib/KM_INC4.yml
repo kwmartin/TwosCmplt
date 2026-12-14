@@ -48,6 +48,13 @@ io_ports:
     signed: 'False'
 decls:
 -   -   kind: Wire
+        name: NOR_4
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
         name: NAND_1
         signed: 'False'
         width:
@@ -69,7 +76,14 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
-        name: NAND_4
+        name: NAND_6
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: NAND_7
         signed: 'False'
         width:
         - 0
@@ -98,20 +112,6 @@ decls:
         length: []
 -   -   kind: Wire
         name: A3N
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: N151
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: N152
         signed: 'False'
         width:
         - 0
@@ -167,94 +167,6 @@ decls:
         - 0
         length: []
 behav_blcks:
--   kind: async
-    name: NOR1
-    module: DG_NOR1_2X1
-    params:
-    -   kind: str
-        value: async
-        name: circuit
-    ports:
-    -   port: None
-        node:
-            kind: ident
-            name: A2N
-    -   port: None
-        node:
-            kind: ident
-            name: A3N
-    -   port: None
-        node:
-            kind: ident
-            name: N151
-    -   port: None
-        node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: VDD
-            -   kind: ident
-                name: VSS
--   kind: async
-    name: NOR0
-    module: DG_NOR1_2X1
-    params:
-    -   kind: str
-        value: async
-        name: circuit
-    ports:
-    -   port: None
-        node:
-            kind: ident
-            name: A0N
-    -   port: None
-        node:
-            kind: ident
-            name: A1N
-    -   port: None
-        node:
-            kind: ident
-            name: N152
-    -   port: None
-        node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: VDD
-            -   kind: ident
-                name: VSS
--   kind: async
-    name: NAND4
-    module: DG_NAND1_3X1
-    params:
-    -   kind: str
-        value: async
-        name: circuit
-    ports:
-    -   port: None
-        node:
-            kind: ident
-            name: CI
-    -   port: None
-        node:
-            kind: ident
-            name: N152
-    -   port: None
-        node:
-            kind: ident
-            name: N151
-    -   port: None
-        node:
-            kind: ident
-            name: NAND_4
-    -   port: None
-        node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: VDD
-            -   kind: ident
-                name: VSS
 -   kind: async
     name: MXN0
     module: DG_MXN1_3X1
@@ -560,30 +472,6 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
-    name: INV0
-    module: DG_INV8_1X1
-    params:
-    -   kind: str
-        value: async
-        name: circuit
-    ports:
-    -   port: None
-        node:
-            kind: ident
-            name: NAND_4
-    -   port: None
-        node:
-            kind: ident
-            name: CO
-    -   port: None
-        node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: VDD
-            -   kind: ident
-                name: VSS
--   kind: async
     name: NAND3
     module: DG_NAND1_3X1
     params:
@@ -819,6 +707,123 @@ behav_blcks:
         node:
             kind: ident
             name: PN
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: NAND6
+    module: DG_NAND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: A
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: A
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: ident
+            name: NAND_6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: NAND7
+    module: DG_NAND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: A
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: A
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: ident
+            name: NAND_7
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: instance
+    name: NOR0
+    module: DG_NOR2_3X1
+    params: null
+    ports:
+    -   port: A
+        node:
+            kind: ident
+            name: CIN
+    -   port: B
+        node:
+            kind: ident
+            name: NAND_6
+    -   port: C
+        node:
+            kind: ident
+            name: NAND_7
+    -   port: OUT
+        node:
+            kind: ident
+            name: NOR_4
+    -   port: VDD
+        node:
+            kind: ident
+            name: VDD
+    -   port: VSS
+        node:
+            kind: ident
+            name: VSS
+-   kind: async
+    name: BUF0
+    module: DG_BUF8_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: NOR_4
+    -   port: None
+        node:
+            kind: ident
+            name: CO
     -   port: None
         node:
             kind: concat

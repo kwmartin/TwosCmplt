@@ -145,6 +145,9 @@ final class Sim {
   // results
   var late: [(Double, Int)], tRows: [Double] = [], outside = 0, f3: [[String]] = []
   var outTA: [Double]
+  // --changes (CarrySave tools/arch_run.py timed waveforms): every net's value after power-up and each net change
+  // (period, half, net, ps in the period), as tools/tp_run.py python_loop's net_changes
+  var rec = false, chInit: [UInt8] = [], chEv: [(Int, Int, Int, Double)] = []
 
   init(_ r: Req) throws {
     self.r = r
@@ -514,13 +517,19 @@ final class Sim {
 
   func run() throws {
     for (k, p) in r.periods.enumerated() {
-      if k == 0 { try powerUp(p.b); f3Row(); continue }
+      if k == 0 {
+        try powerUp(p.b); f3Row()
+        if rec { chInit = (0..<nNets).map { old[$0] } }
+        continue
+      }
       period += 1
       t0 = Double(period) * per
       try half(p.a, p.t, 0)
+      if rec { for n in tList { chEv.append((k, 0, n, tVal[n])) } }
       for (j, n) in r.outputs.enumerated() { outTA[j] = inT(n) ? tVal[n] : .nan }
       endHalf(p.sa)
       try half(p.b, p.t, 1)
+      if rec { for n in tList { chEv.append((k, 1, n, tVal[n])) } }
       var mx = Double.nan
       for (j, n) in r.outputs.enumerated() {
         let tt = inT(n) ? tVal[n] : outTA[j]
@@ -544,10 +553,13 @@ func str(_ s: String) -> String {
 }
 
 let args = CommandLine.arguments
-guard args.count == 3 else { print("usage: ArchTime REQUEST.json RESULT.json"); exit(2) }
+guard args.count == 3 || (args.count == 5 && args[3] == "--changes") else {
+  print("usage: ArchTime REQUEST.json RESULT.json [--changes CHANGES.json]"); exit(2)
+}
 do {
   let req = try JSONDecoder().decode(Req.self, from: try Data(contentsOf: URL(fileURLWithPath: args[1])))
   let sim = try Sim(req)
+  sim.rec = args.count == 5
   let t0 = Date()
   try sim.run()
   let secs = Date().timeIntervalSince(t0)
@@ -570,6 +582,13 @@ do {
   o += "\"tRows\": [" + sim.tRows.map(num).joined(separator: ", ") + "],\n"
   o += "\"f3\": [" + sim.f3.map { "[" + $0.map { "\"\($0)\"" }.joined(separator: ", ") + "]" }.joined(separator: ",\n") + "]}\n"
   try o.write(toFile: args[2], atomically: true, encoding: .utf8)
+  if sim.rec {
+    let nm = req.netNames.map(str)
+    var c = "{\"per\": \(num(req.per)), \"init\": {"
+    c += nm.indices.map { "\(nm[$0]): \(sim.chInit[$0])" }.joined(separator: ", ") + "},\n\"events\": ["
+    c += sim.chEv.map { "[\($0.0), \($0.1), \(nm[$0.2]), \(num($0.3))]" }.joined(separator: ",\n") + "]}\n"
+    try c.write(toFile: args[4], atomically: true, encoding: .utf8)
+  }
 } catch let e as SimError {
   print("\(e.kind): \(e.msg)"); exit(1)
 } catch {
