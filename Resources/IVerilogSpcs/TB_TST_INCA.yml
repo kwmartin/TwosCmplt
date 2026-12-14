@@ -1,0 +1,57 @@
+module: TST_INCA
+generated: true
+Constants:
+    PER: 1
+FinishTime: 8*PER
+ResetRelease: 0.1*PER
+TimeSpcs:
+  - tm: 0
+    vls:
+      -   - VDD
+          - 1
+      -   - VSS
+          - 0
+      -   - A
+          - '0xffff'
+      -   - INC
+          - 0
+  - tm: 1*PER
+    vls:
+      -   - INC
+          - 1
+  - tm: 2*PER
+    vls:
+      -   - INC
+          - 0
+  - tm: 3*PER
+    vls:
+      -   - INC
+          - 1
+  - tm: 4*PER
+    vls:
+      -   - INC
+          - 0
+  - tm: 5*PER
+    vls:
+      -   - INC
+          - 1
+  - tm: 6*PER
+    vls:
+      -   - INC
+          - 0
+  - tm: 7*PER
+    vls:
+      -   - INC
+          - 1
+Signals:
+    A: 16
+    INC: 1
+SaveNds:
+  - name: S
+    format: h
+Classifications:
+    VDD: power
+    VSS: power
+    A: data_inputs
+    INC: data_inputs
+    S: outputs

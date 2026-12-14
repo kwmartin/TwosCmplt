@@ -76,6 +76,20 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
+        name: INV_2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: CI1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
         name: CO0
         signed: 'False'
         width:
@@ -225,7 +239,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: CO0
+            name: CI1
     -   port: None
         node:
             kind: slice
@@ -243,6 +257,58 @@ behav_blcks:
         node:
             kind: ident
             name: PN1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INV2
+    module: DG_INV2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: PN0
+    -   port: None
+        node:
+            kind: ident
+            name: INV_2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AND1
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INC
+    -   port: None
+        node:
+            kind: ident
+            name: INV_2
+    -   port: None
+        node:
+            kind: ident
+            name: CI1
     -   port: None
         node:
             kind: concat
