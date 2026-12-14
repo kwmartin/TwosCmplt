@@ -107,14 +107,14 @@ public final class ArchStruct {
     // expression for expression (`model`, `seqOut`, `seqNext`).
     typealias P = [String: Int]
     enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
-                     rec, dx, ler, dr, regs, csa_a3, csa_a2s1, csa_a2s1e, cla }
+                     rec, dx, ler, dr, regs, csa_a3, csa_a2s1, csa_a2s1e, cla, inc, lut }
     static let INROLES = ["A", "B", "C", "ENBL", "E", "IN", "D", "S", "SL", "INIT", "D0", "R", "SET_", "IN_", "K", "J", "T",
-                          "L", "CI"]
+                          "L", "CI", "INC"]
     static let rA = 0, rB = 1, rC = 2, rENBL = 3, rE = 4, rIN = 5, rD = 6, rS = 7, rSL = 8, rINIT = 9, rD0 = 10, rR = 11,
-               rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18
-    static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA"]
+               rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19
+    static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN"]
     static let oOUT = 0, oO = 1, oSUM = 2, oCRY = 3, oS = 4, oCO = 5, oG = 6, oP = 7, oQP = 8, oQN = 9, oOUTP = 10,
-               oOUTN = 11, oDAT = 12, oDATA = 13
+               oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14
     /// The output roles each model gives (Python: the keys of its result dict).
     static func gives(_ k: K) -> Set<Int> {
         switch k {
@@ -126,6 +126,8 @@ public final class ArchStruct {
         case .rec: return [oDAT, oDATA]
         case .csa_a3, .csa_a2s1, .csa_a2s1e: return [oSUM, oCRY]
         case .cla: return [oS, oCO, oG, oP]
+        case .inc: return [oS, oCO, oPN]
+        case .lut: return Set(0..<OUTROLES.count)     // the outputs its table names (checked in compile)
         }
     }
     static let NONE = Int.min                      // a key absent from Python's dict
@@ -136,7 +138,7 @@ public final class ArchStruct {
     struct IC {
         var kind: K = .buf, isSub = false, n = 0, key0 = 0, nIn = 0, nOut = 0
         var inBase = 0, outBase = 0, subInBase = 0, subOutBase = 0     // indices into rr
-        var riBase = 0, orBase = 0, dIdxBase = 0, flagBase = 0         // indices into tab (flags: 1 main clock, 2 mid clock)
+        var riBase = 0, orBase = 0, dIdxBase = 0, flagBase = 0, lutBase = 0         // indices into tab (flags: 1 main clock, 2 mid clock)
         var clk = -1, clr = -1, ld = -1, ldVal = -1, dOff = 0
         var wA = 0, wQP = 0, wIN_ = 0, wOut = 0, muxOut = 0
     }
@@ -186,6 +188,15 @@ public final class ArchStruct {
             let t = p(Self.rA) + p(Self.rB)
             o[Self.oG] = t >> n; o[Self.oP] = (p(Self.rA) | p(Self.rB)) == m ? 1 : 0
             o[Self.oS] = (t + p(Self.rCI)) & m; o[Self.oCO] = (t + p(Self.rCI)) >> n
+        case .inc:                                                 // _inc
+            let n = c.wA, m = (1 << n) - 1, a = p(Self.rA)
+            let t = a + (ri[Self.rCI] >= 0 ? p(Self.rCI) : pd(Self.rINC, 0))
+            o[Self.oS] = t & m; o[Self.oCO] = t >> n; o[Self.oPN] = a != m ? 1 : 0
+        case .lut:                                                 // _lut: tab = [nIn, inPins positions..., nOut, (role, table)...]
+            let L = tab + c.lutBase, ni = L[0]
+            var idx = 0
+            for j in 0..<ni { idx |= pv[L[1 + j]] << j }
+            for k in 0..<L[1 + ni] { o[L[2 + ni + 2 * k]] = (L[3 + ni + 2 * k] >> idx) & 1 }
         }
     }
     /// SEQ[model][0] (lines 277-292): the outputs from the stored value.
@@ -265,7 +276,8 @@ public final class ArchStruct {
         // compiled
         var kind: K = .buf
         var isSub = false                          // evaluated by stepping its sub-cell file
-        var ri = [Int](repeating: -1, count: 19)   // input role -> position in inPins (-1: no such pin)
+        var ri = [Int](repeating: -1, count: 20)   // input role -> position in inPins (-1: no such pin)
+        var lutTab: [Int] = []                     // lut: [nIn, inPins positions (cell's inputs order)..., nOut, (role, table)...]
         var outRole: [Int] = []                    // per out pin: its output role
         var inRuns: [[Runs]] = [], outRuns: [[Runs]] = []   // [pin][instance index]
         var subIn: [Runs] = [], subOut: [Runs] = []         // per instance index: parent bits <-> sub-cell bits
@@ -662,6 +674,22 @@ public final class ArchStruct {
                     while let j = it.inPins.firstIndex(of: "D[\(q)]") { it.dIdx.append(j); q += 1 }
                 }
             }
+            if k == .lut {                        // the cell's `inputs` order and `table` (arch_netlist.py _lut)
+                let cy = cellsY[it.cell]!
+                let ins = (cy["inputs"] as? [Any] ?? []).map { Self.str($0) }
+                let tbl = Self.dict(cy["table"])
+                it.lutTab = [ins.count] + ins.map { nm in
+                    guard let j = it.inPins.firstIndex(of: nm) else { preconditionFailure("\(it.name): lut input \(nm) is not a pin") }
+                    return j
+                }
+                it.lutTab.append(it.outPins.count)
+                for pin in it.outPins {
+                    guard let r = Self.OUTROLES.firstIndex(of: pin), let t = tbl[pin] else {
+                        preconditionFailure("\(it.name): lut has no table for output \(pin)")
+                    }
+                    it.lutTab += [r, (t as? Int) ?? Int(Self.str(t))!]
+                }
+            }
             it.outRole = it.outPins.map { pin in
                 guard let r = Self.OUTROLES.firstIndex(of: pin), gives.contains(r) else {
                     preconditionFailure("\(it.name): model \(m) gives no \(pin)")
@@ -739,6 +767,7 @@ public final class ArchStruct {
             c.riBase = tabA.count; tabA += it.ri
             c.orBase = tabA.count; tabA += it.outRole
             c.dIdxBase = tabA.count; tabA += it.dIdx
+            c.lutBase = tabA.count; tabA += it.lutTab
             c.flagBase = tabA.count
             for i in 0..<it.n {
                 tabA.append(i < it.clkMain.count ? (it.clkMain[i] ? 1 : 0) | (it.clkMid[i] ? 2 : 0) : 0)

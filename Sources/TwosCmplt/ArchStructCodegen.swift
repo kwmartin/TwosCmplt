@@ -170,6 +170,16 @@ extension ArchStruct {
                 body.append("let t = \(a) + \(b)")
                 o[Self.oG] = "t >> \(n)"; o[Self.oP] = "(\(a) | \(b)) == \(m) ? 1 : 0"
                 o[Self.oS] = "(t + \(ci)) & \(m)"; o[Self.oCO] = "(t + \(ci)) >> \(n)"
+            case .inc:                             // _inc
+                let n = c.wA, m = (1 << n) - 1, a = P(Self.rA)
+                let ci = has(Self.rCI) ? P(Self.rCI) : (has(Self.rINC) ? P(Self.rINC) : "0")
+                body.append("let t = \(a) + \(ci)")
+                o[Self.oS] = "t & \(m)"; o[Self.oCO] = "t >> \(n)"; o[Self.oPN] = "\(a) != \(m) ? 1 : 0"
+            case .lut:                             // _lut
+                let L = tab + c.lutBase, ni = L[0]
+                let idx = (0..<ni).map { j in "(\(pj(L[1 + j])) << \(j))" }.joined(separator: " | ")
+                body.append("let ix = \(ni > 0 ? idx : "0")")
+                for k in 0..<L[1 + ni] { o[L[2 + ni + 2 * k]] = "(\(L[3 + ni + 2 * k]) >> ix) & 1" }
             }
             for j in 0..<c.nOut {
                 guard let e = o[ro[j]] else { preconditionFailure("\(iname): model \(c.kind) gives no role \(ro[j])") }
