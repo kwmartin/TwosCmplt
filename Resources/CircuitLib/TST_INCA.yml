@@ -79,6 +79,13 @@ decls:
           - 0
         length: []
   -   - kind: Wire
+        name: NOR_3
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
         name: COB0
         signed: 'False'
         width:
@@ -156,6 +163,27 @@ decls:
           - 0
         length: []
   -   - kind: Wire
+        name: COE0
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: COE1
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: COE2
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
         name: SC
         signed: 'False'
         width:
@@ -174,6 +202,17 @@ decls:
             width:
               - kind: int
                 value: 15
+              - kind: int
+                value: 0
+        length: []
+  -   - kind: Wire
+        name: SE
+        signed: 'False'
+        width:
+            kind: width
+            width:
+              - kind: int
+                value: 14
               - kind: int
                 value: 0
         length: []
@@ -255,6 +294,27 @@ decls:
           - 0
         length: []
   -   - kind: Wire
+        name: PEN0
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: PEN1
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: PEN2
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
         name: INV_0
         signed: 'False'
         width:
@@ -270,6 +330,13 @@ decls:
         length: []
   -   - kind: Wire
         name: INV_2
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: INV_4
         signed: 'False'
         width:
           - 0
@@ -333,6 +400,20 @@ decls:
         length: []
   -   - kind: Wire
         name: CID3
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: CIE1
+        signed: 'False'
+        width:
+          - 0
+          - 0
+        length: []
+  -   - kind: Wire
+        name: CIE2
         signed: 'False'
         width:
           - 0
@@ -1253,6 +1334,252 @@ behav_blcks:
         node:
             kind: ident
             name: N291
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: INC_13
+    module: KM_INC8
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+              - kind: int
+                value: 7
+              - kind: int
+                value: 0
+      - port: None
+        node:
+            kind: ident
+            name: INC
+      - port: None
+        node:
+            kind: slice
+            name: SE
+            sgmnts:
+              - kind: int
+                value: 7
+              - kind: int
+                value: 0
+      - port: None
+        node:
+            kind: ident
+            name: COE0
+      - port: None
+        node:
+            kind: ident
+            name: PEN0
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: INC_14
+    module: KM_INC3
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+              - kind: int
+                value: 14
+              - kind: int
+                value: 12
+      - port: None
+        node:
+            kind: ident
+            name: CIE2
+      - port: None
+        node:
+            kind: slice
+            name: SE
+            sgmnts:
+              - kind: int
+                value: 14
+              - kind: int
+                value: 12
+      - port: None
+        node:
+            kind: ident
+            name: COE2
+      - port: None
+        node:
+            kind: ident
+            name: PEN2
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: INC_15
+    module: KM_INC4
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: slice
+            name: A
+            sgmnts:
+              - kind: int
+                value: 11
+              - kind: int
+                value: 8
+      - port: None
+        node:
+            kind: ident
+            name: CIE1
+      - port: None
+        node:
+            kind: slice
+            name: SE
+            sgmnts:
+              - kind: int
+                value: 11
+              - kind: int
+                value: 8
+      - port: None
+        node:
+            kind: ident
+            name: COE1
+      - port: None
+        node:
+            kind: ident
+            name: PEN1
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: INV4
+    module: DG_INV2_1X1
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: PEN0
+      - port: None
+        node:
+            kind: ident
+            name: INV_4
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: AND6
+    module: DG_AND2_2X1
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: INC
+      - port: None
+        node:
+            kind: ident
+            name: INV_4
+      - port: None
+        node:
+            kind: ident
+            name: CIE1
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: AND7
+    module: DG_AND2_2X1
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: INC
+      - port: None
+        node:
+            kind: ident
+            name: NOR_3
+      - port: None
+        node:
+            kind: ident
+            name: CIE2
+      - port: None
+        node:
+            kind: concat
+            sgmnts:
+              - kind: ident
+                name: VDD
+              - kind: ident
+                name: VSS
+  - kind: async
+    name: NOR3
+    module: DG_NOR2_2X1
+    params:
+      - kind: str
+        value: async
+        name: circuit
+    ports:
+      - port: None
+        node:
+            kind: ident
+            name: PEN0
+      - port: None
+        node:
+            kind: ident
+            name: PEN1
+      - port: None
+        node:
+            kind: ident
+            name: NOR_3
       - port: None
         node:
             kind: concat
