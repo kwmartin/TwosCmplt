@@ -48,6 +48,10 @@ io_ports:
       - kind: int
         value: 0
   - kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
     name: CLK
     direct: 'Input:'
     signed: 'False'
@@ -177,6 +181,10 @@ behav_blcks:
                 value: 19
               - kind: int
                 value: 0
+      - port: None
+        node:
+            kind: ident
+            name: INIT
       - port: None
         node:
             kind: ident

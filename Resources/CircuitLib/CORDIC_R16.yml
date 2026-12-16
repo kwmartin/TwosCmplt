@@ -48,6 +48,10 @@ io_ports:
     -   kind: int
         value: 0
 -   kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
     name: CLK
     direct: 'Input:'
     signed: 'False'
@@ -136,6 +140,17 @@ decls:
             width:
             -   kind: int
                 value: 11
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: INF
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 13
             -   kind: int
                 value: 0
         length: []
@@ -563,6 +578,13 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
+        name: INB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
         name: REV1
         signed: 'False'
         width:
@@ -927,6 +949,394 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: async
+    name: INR
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_13
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_12
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_11
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_10
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_9
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_8
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_7
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_6
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_5
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_4
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_3
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_2
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_1
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INBF_0
+    module: DG_BUF20_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INB
+    -   port: None
+        node:
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
     name: ANG
     module: CORDIC_ANGLE
     params:
@@ -1018,8 +1428,10 @@ behav_blcks:
             name: INVX
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -1060,8 +1472,10 @@ behav_blcks:
             name: INVY
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -1102,8 +1516,10 @@ behav_blcks:
             name: REV
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -1144,8 +1560,10 @@ behav_blcks:
             name: A_NBX
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1186,8 +1604,10 @@ behav_blcks:
             name: A_NAX
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1228,8 +1648,10 @@ behav_blcks:
             name: A_S16
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1272,8 +1694,10 @@ behav_blcks:
             name: A_S4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1316,8 +1740,10 @@ behav_blcks:
             name: A_S1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1360,8 +1786,10 @@ behav_blcks:
             name: A_SB2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1404,8 +1832,10 @@ behav_blcks:
             name: A_SB1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1448,8 +1878,10 @@ behav_blcks:
             name: A_SA4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1492,8 +1924,10 @@ behav_blcks:
             name: A_SA2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1536,8 +1970,10 @@ behav_blcks:
             name: A_SA1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -1582,8 +2018,10 @@ behav_blcks:
             - 13
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1630,8 +2068,10 @@ behav_blcks:
             - 12
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1678,8 +2118,10 @@ behav_blcks:
             - 11
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1726,8 +2168,10 @@ behav_blcks:
             - 10
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1774,8 +2218,10 @@ behav_blcks:
             - 9
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1822,8 +2268,10 @@ behav_blcks:
             - 8
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1870,8 +2318,10 @@ behav_blcks:
             - 7
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1918,8 +2368,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -1966,8 +2418,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -2014,8 +2468,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -2062,8 +2518,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -2110,8 +2568,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -2158,8 +2618,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -2206,8 +2668,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -2476,8 +2940,10 @@ behav_blcks:
             - 19
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2524,8 +2990,10 @@ behav_blcks:
             - 18
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2572,8 +3040,10 @@ behav_blcks:
             - 17
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2620,8 +3090,10 @@ behav_blcks:
             - 16
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2668,8 +3140,10 @@ behav_blcks:
             - 15
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2716,8 +3190,10 @@ behav_blcks:
             - 14
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2764,8 +3240,10 @@ behav_blcks:
             - 13
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2812,8 +3290,10 @@ behav_blcks:
             - 12
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2860,8 +3340,10 @@ behav_blcks:
             - 11
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2908,8 +3390,10 @@ behav_blcks:
             - 10
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 4
     -   port: None
         node:
             kind: ident
@@ -2956,8 +3440,10 @@ behav_blcks:
             - 9
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3004,8 +3490,10 @@ behav_blcks:
             - 8
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3052,8 +3540,10 @@ behav_blcks:
             - 7
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3100,8 +3590,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3148,8 +3640,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3196,8 +3690,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3244,8 +3740,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3292,8 +3790,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3340,8 +3840,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3388,8 +3890,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -3436,8 +3940,10 @@ behav_blcks:
             - 19
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3484,8 +3990,10 @@ behav_blcks:
             - 18
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3532,8 +4040,10 @@ behav_blcks:
             - 17
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3580,8 +4090,10 @@ behav_blcks:
             - 16
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3628,8 +4140,10 @@ behav_blcks:
             - 15
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3676,8 +4190,10 @@ behav_blcks:
             - 14
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3724,8 +4240,10 @@ behav_blcks:
             - 13
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3772,8 +4290,10 @@ behav_blcks:
             - 12
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3820,8 +4340,10 @@ behav_blcks:
             - 11
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3868,8 +4390,10 @@ behav_blcks:
             - 10
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 6
     -   port: None
         node:
             kind: ident
@@ -3916,8 +4440,10 @@ behav_blcks:
             - 9
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -3964,8 +4490,10 @@ behav_blcks:
             - 8
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4012,8 +4540,10 @@ behav_blcks:
             - 7
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4060,8 +4590,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4108,8 +4640,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4156,8 +4690,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4204,8 +4740,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4252,8 +4790,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4300,8 +4840,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4348,8 +4890,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 5
     -   port: None
         node:
             kind: ident
@@ -4394,8 +4938,10 @@ behav_blcks:
             name: INVX1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -4436,8 +4982,10 @@ behav_blcks:
             name: INVY1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -4480,8 +5028,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -4528,8 +5078,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4576,8 +5128,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4624,8 +5178,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4672,8 +5228,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4720,8 +5278,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4768,8 +5328,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4816,8 +5378,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4864,8 +5428,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4912,8 +5478,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -4960,8 +5528,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 8
     -   port: None
         node:
             kind: ident
@@ -5008,8 +5578,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5056,8 +5628,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5104,8 +5678,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5152,8 +5728,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5200,8 +5778,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5248,8 +5828,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5296,8 +5878,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5344,8 +5928,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5392,8 +5978,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5440,8 +6028,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 7
     -   port: None
         node:
             kind: ident
@@ -5636,8 +6226,10 @@ behav_blcks:
             - 20
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 11
     -   port: None
         node:
             kind: ident
@@ -5684,8 +6276,10 @@ behav_blcks:
             - 19
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -5732,8 +6326,10 @@ behav_blcks:
             - 18
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -5780,8 +6376,10 @@ behav_blcks:
             - 17
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -5828,8 +6426,10 @@ behav_blcks:
             - 16
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -5876,8 +6476,10 @@ behav_blcks:
             - 15
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -5924,8 +6526,10 @@ behav_blcks:
             - 14
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -5972,8 +6576,10 @@ behav_blcks:
             - 13
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -6020,8 +6626,10 @@ behav_blcks:
             - 12
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -6068,8 +6676,10 @@ behav_blcks:
             - 11
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -6116,8 +6726,10 @@ behav_blcks:
             - 10
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 10
     -   port: None
         node:
             kind: ident
@@ -6164,8 +6776,10 @@ behav_blcks:
             - 9
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6212,8 +6826,10 @@ behav_blcks:
             - 8
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6260,8 +6876,10 @@ behav_blcks:
             - 7
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6308,8 +6926,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6356,8 +6976,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6404,8 +7026,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6452,8 +7076,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6500,8 +7126,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6548,8 +7176,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6596,8 +7226,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 9
     -   port: None
         node:
             kind: ident
@@ -6644,8 +7276,10 @@ behav_blcks:
             - 20
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 11
     -   port: None
         node:
             kind: ident
@@ -6692,8 +7326,10 @@ behav_blcks:
             - 19
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -6740,8 +7376,10 @@ behav_blcks:
             - 18
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -6788,8 +7426,10 @@ behav_blcks:
             - 17
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -6836,8 +7476,10 @@ behav_blcks:
             - 16
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -6884,8 +7526,10 @@ behav_blcks:
             - 15
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -6932,8 +7576,10 @@ behav_blcks:
             - 14
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -6980,8 +7626,10 @@ behav_blcks:
             - 13
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -7028,8 +7676,10 @@ behav_blcks:
             - 12
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -7076,8 +7726,10 @@ behav_blcks:
             - 11
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -7124,8 +7776,10 @@ behav_blcks:
             - 10
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 13
     -   port: None
         node:
             kind: ident
@@ -7172,8 +7826,10 @@ behav_blcks:
             - 9
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7220,8 +7876,10 @@ behav_blcks:
             - 8
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7268,8 +7926,10 @@ behav_blcks:
             - 7
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7316,8 +7976,10 @@ behav_blcks:
             - 6
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7364,8 +8026,10 @@ behav_blcks:
             - 5
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7412,8 +8076,10 @@ behav_blcks:
             - 4
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7460,8 +8126,10 @@ behav_blcks:
             - 3
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7508,8 +8176,10 @@ behav_blcks:
             - 2
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7556,8 +8226,10 @@ behav_blcks:
             - 1
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
@@ -7604,8 +8276,10 @@ behav_blcks:
             - 0
     -   port: None
         node:
-            kind: ident
-            name: Z
+            kind: bit
+            name: INF
+            sgmnts:
+            - 12
     -   port: None
         node:
             kind: ident
