@@ -1,0 +1,1242 @@
+kind: verilog
+module: CORDIC_RECODE
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: R
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 13
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: REV
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: ONE
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 6
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: TWO
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 6
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: NEGX
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 6
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Wire
+        name: ONEN
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 6
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: REVB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: DIF
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 6
+            -   kind: int
+                value: 0
+        length: []
+behav_blcks:
+-   kind: async
+    name: BRV
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: REV
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: B0
+    module: DG_BUF2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XO_6
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 12
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XO_5
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 10
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XO_4
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 8
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XO_3
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XO_2
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XO_1
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_6
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_5
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_4
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_3
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_2
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_1
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: IO_0
+    module: DG_INV1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ONE
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_6
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 13
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 12
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_5
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 10
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_4
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 8
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_3
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_2
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_1
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XT_0
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_6
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_5
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_4
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_3
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_2
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_1
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT_0
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: DIF
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: ONEN
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: TWO
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_6
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 13
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_5
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_4
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_3
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_2
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_1
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XN_0
+    module: DG_EXNOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: R
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: ident
+            name: REVB
+    -   port: None
+        node:
+            kind: bit
+            name: NEGX
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+

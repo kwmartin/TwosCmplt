@@ -1,0 +1,139 @@
+kind: verilog
+module: BSEL2
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: S1
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: D1
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: S2
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: D2
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: OUT
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Wire
+        name: N1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: N2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+behav_blcks:
+-   kind: async
+    name: NA1
+    module: DG_NAND1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: S1
+    -   port: None
+        node:
+            kind: ident
+            name: D1
+    -   port: None
+        node:
+            kind: ident
+            name: N1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: NA2
+    module: DG_NAND1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: S2
+    -   port: None
+        node:
+            kind: ident
+            name: D2
+    -   port: None
+        node:
+            kind: ident
+            name: N2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: NAO
+    module: DG_NAND1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: N1
+    -   port: None
+        node:
+            kind: ident
+            name: N2
+    -   port: None
+        node:
+            kind: ident
+            name: OUT
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+
