@@ -22,6 +22,14 @@ io_ports:
     direct: 'Input:'
     signed: 'False'
 -   kind: Wire
+    name: INVX
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: INVY
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
     name: X0
     direct: 'Input:'
     signed: 'False'
@@ -49,7 +57,7 @@ io_ports:
     signed: 'False'
     width:
     -   kind: int
-        value: 19
+        value: 20
     -   kind: int
         value: 0
 -   kind: Wire
@@ -58,7 +66,7 @@ io_ports:
     signed: 'False'
     width:
     -   kind: int
-        value: 19
+        value: 20
     -   kind: int
         value: 0
 -   kind: Wire
@@ -116,7 +124,7 @@ decls:
             kind: width
             width:
             -   kind: int
-                value: 19
+                value: 20
             -   kind: int
                 value: 0
         length: []
@@ -202,7 +210,7 @@ decls:
             kind: width
             width:
             -   kind: int
-                value: 19
+                value: 20
             -   kind: int
                 value: 0
         length: []
@@ -246,7 +254,7 @@ decls:
             kind: width
             width:
             -   kind: int
-                value: 19
+                value: 20
             -   kind: int
                 value: 0
         length: []
@@ -257,7 +265,7 @@ decls:
             kind: width
             width:
             -   kind: int
-                value: 19
+                value: 20
             -   kind: int
                 value: 0
         length: []
@@ -308,6 +316,20 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
+        name: INVX1N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: INVX2N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
         name: NEGY
         signed: 'False'
         width:
@@ -317,6 +339,20 @@ decls:
                 value: 6
             -   kind: int
                 value: 0
+        length: []
+-   -   kind: Wire
+        name: INVY1N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: INVY2N
+        signed: 'False'
+        width:
+        - 0
+        - 0
         length: []
 -   -   kind: Wire
         name: R
@@ -353,6 +389,34 @@ decls:
         length: []
 -   -   kind: Wire
         name: Z
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: INVX1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: INVX2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: INVY1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: INVY2
         signed: 'False'
         width:
         - 0
@@ -932,6 +996,90 @@ behav_blcks:
                 value: 13
             -   kind: int
                 value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: RC_12
+    module: DG_DX_4X2
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INVX
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: bit
+            name: CKF
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: ident
+            name: INVX1
+    -   port: None
+        node:
+            kind: ident
+            name: INVX1N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: RC_11
+    module: DG_DX_4X2
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INVY
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: bit
+            name: CKF
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: ident
+            name: INVY1
+    -   port: None
+        node:
+            kind: ident
+            name: INVY1N
     -   port: None
         node:
             kind: concat
@@ -4233,6 +4381,90 @@ behav_blcks:
             -   kind: ident
                 name: VSS
 -   kind: sync
+    name: RB_22
+    module: DG_DX_4X2
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INVX1
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: bit
+            name: CKF
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: ident
+            name: INVX2
+    -   port: None
+        node:
+            kind: ident
+            name: INVX2N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: RB_21
+    module: DG_DX_4X2
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: INVY1
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: bit
+            name: CKF
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: ident
+            name: INVY2
+    -   port: None
+        node:
+            kind: ident
+            name: INVY2N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
     name: RB_20
     module: DG_DX_4X2
     params:
@@ -4739,7 +4971,7 @@ behav_blcks:
             kind: bit
             name: CKF
             sgmnts:
-            - 7
+            - 6
     -   port: None
         node:
             kind: bit
@@ -5295,11 +5527,15 @@ behav_blcks:
                 value: 0
     -   port: None
         node:
+            kind: ident
+            name: INVX2
+    -   port: None
+        node:
             kind: slice
             name: X2D
             sgmnts:
             -   kind: int
-                value: 19
+                value: 20
             -   kind: int
                 value: 0
     -   port: None
@@ -5365,13 +5601,65 @@ behav_blcks:
                 value: 0
     -   port: None
         node:
+            kind: ident
+            name: INVY2
+    -   port: None
+        node:
             kind: slice
             name: Y2D
             sgmnts:
             -   kind: int
-                value: 19
+                value: 20
             -   kind: int
                 value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: RX2_20
+    module: DG_DX_4X2
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: X2D
+            sgmnts:
+            - 20
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: bit
+            name: CKF
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: bit
+            name: X
+            sgmnts:
+            - 20
+    -   port: None
+        node:
+            kind: bit
+            name: XN
+            sgmnts:
+            - 20
     -   port: None
         node:
             kind: concat
@@ -6332,6 +6620,54 @@ behav_blcks:
             name: XN
             sgmnts:
             - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: sync
+    name: RY2_20
+    module: DG_DX_4X2
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: Y2D
+            sgmnts:
+            - 20
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: bit
+            name: CKF
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: bit
+            name: Y
+            sgmnts:
+            - 20
+    -   port: None
+        node:
+            kind: bit
+            name: YN
+            sgmnts:
+            - 20
     -   port: None
         node:
             kind: concat

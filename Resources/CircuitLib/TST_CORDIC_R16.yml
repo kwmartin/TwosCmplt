@@ -22,6 +22,14 @@ io_ports:
     direct: 'Input:'
     signed: 'False'
   - kind: Wire
+    name: INVX
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
+    name: INVY
+    direct: 'Input:'
+    signed: 'False'
+  - kind: Wire
     name: X0
     direct: 'Input:'
     signed: 'False'
@@ -77,7 +85,7 @@ decls:
             kind: width
             width:
               - kind: int
-                value: 19
+                value: 20
               - kind: int
                 value: 0
         length: []
@@ -88,7 +96,7 @@ decls:
             kind: width
             width:
               - kind: int
-                value: 19
+                value: 20
               - kind: int
                 value: 0
         length: []
@@ -145,6 +153,14 @@ behav_blcks:
             name: REV
       - port: None
         node:
+            kind: ident
+            name: INVX
+      - port: None
+        node:
+            kind: ident
+            name: INVY
+      - port: None
+        node:
             kind: slice
             name: X0
             sgmnts:
@@ -171,7 +187,7 @@ behav_blcks:
             name: X
             sgmnts:
               - kind: int
-                value: 19
+                value: 20
               - kind: int
                 value: 0
       - port: None
@@ -180,7 +196,7 @@ behav_blcks:
             name: Y
             sgmnts:
               - kind: int
-                value: 19
+                value: 20
               - kind: int
                 value: 0
       - port: None
@@ -289,14 +305,22 @@ behav_blcks:
         name: __concat_BS24_0_0
     rvalue:
         concats:
-          - kind: ident
-            name: Z
-          - kind: ident
-            name: Z
-          - kind: ident
-            name: Z
-          - kind: ident
-            name: Z
+          - kind: bit
+            name: X
+            sgmnts:
+              - 20
+          - kind: bit
+            name: X
+            sgmnts:
+              - 20
+          - kind: bit
+            name: X
+            sgmnts:
+              - 20
+          - kind: bit
+            name: X
+            sgmnts:
+              - 20
           - kind: bit
             name: X
             sgmnts:
@@ -384,14 +408,22 @@ behav_blcks:
         name: __concat_BS24_1_0
     rvalue:
         concats:
-          - kind: ident
-            name: Z
-          - kind: ident
-            name: Z
-          - kind: ident
-            name: Z
-          - kind: ident
-            name: Z
+          - kind: bit
+            name: Y
+            sgmnts:
+              - 20
+          - kind: bit
+            name: Y
+            sgmnts:
+              - 20
+          - kind: bit
+            name: Y
+            sgmnts:
+              - 20
+          - kind: bit
+            name: Y
+            sgmnts:
+              - 20
           - kind: bit
             name: Y
             sgmnts:
