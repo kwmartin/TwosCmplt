@@ -818,7 +818,10 @@ public func setNodeRefs(_ circ: Circuit) {
 /// Records node indx's change: its current value at its updTm, or (value, tm)
 /// when given (a bit written for an earlier time, Circuit.mergeBits).
 public func saveChng(_ circ: Circuit, indx: Int, value: Int? = nil, tm: Int? = nil) {
-    let saved = circ.savedNodes?.contains(indx) ?? true
+    var saved = circ.savedNodes?.contains(indx) ?? true
+    if saved && Glbls.chngsStopTm >= 0 && (tm ?? circ.nodes[indx].updTm) > Glbls.chngsStopTm {
+        saved = circ.keptNodes.contains(indx) && SaveList.keepAfterStop(tm ?? circ.nodes[indx].updTm)
+    }
     if !saved && !Glbls.debugOn {               // only counted (the debug log below names every change)
         circ.capacTrns += circ.nodes[indx].capac
         Glbls.chngCount &+= 1
@@ -841,12 +844,11 @@ public func saveChng(_ circ: Circuit, indx: Int, value: Int? = nil, tm: Int? = n
     Glbls.chngCount &+= 1
     if !saved { return }
     // The saving limit (Glbls.maxSavedChngs): once reached, save to the end of that period (k*per, (k+1)*per]
-    // and no later, so the saved changes are whole periods.
+    // and no later (`saved` above), so the saved changes are whole periods.
     if Glbls.chngsStopTm < 0 && Glbls.maxSavedChngs > 0 && Glbls.nodeChngs.count >= Glbls.maxSavedChngs {
         let per = Glbls.period
         Glbls.chngsStopTm = per > 0 ? ((updTm + per - 1) / per) * per : updTm
     }
-    if Glbls.chngsStopTm >= 0 && updTm > Glbls.chngsStopTm { return }
     Glbls.nodeChngs.append(ndChng)
     Glbls.allChngs.append((ndStr, (updTm, val)))
 }
@@ -934,6 +936,8 @@ public final class Circuit {
     var hasLoop: Bool = false
     /// The nodes whose changes are saved; nil: all of them (SaveList).
     var savedNodes: Set<Int>? = nil
+    /// Nodes that go on being saved after the saving limit (SaveList: the top circuit's and the listed nodes).
+    var keptNodes: Set<Int> = []
     /// Latest updTm of any node read by the assign block now running (reset
     /// by runAssignBlck, raised by Context.readNode). An assign's output
     /// arrives at that time plus its delays, as a gate's does -- so e.g.

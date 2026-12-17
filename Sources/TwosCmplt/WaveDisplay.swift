@@ -42,6 +42,7 @@ public func saveNodeChngs() {
     if let paths = SaveList.paths {             // absent: every node was saved
         info["save_only"] = paths
         info["not_found"] = SaveList.notFound
+        if SaveList.keptStopTm >= 0 && per > 0 { info["kept_stop_period"] = SaveList.keptStopTm / per }
     }
     if stopped {
         info["stop_ps"] = Glbls.chngsStopTm
