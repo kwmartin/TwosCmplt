@@ -27,31 +27,21 @@ io_ports:
     -   kind: int
         value: 3
 -   kind: Wire
-    name: QP
+    name: Q_P
     direct: 'Output:'
     signed: 'False'
 -   kind: Wire
-    name: QN
-    direct: 'Input:'
-    signed: 'False'
-    width:
-    -   kind: int
-        value: 0
-    -   kind: int
-        value: 3
--   kind: Wire
-    name: RP
+    name: Q_N
     direct: 'Output:'
     signed: 'False'
 -   kind: Wire
-    name: RN
-    direct: 'Input:'
+    name: R_P
+    direct: 'Output:'
     signed: 'False'
-    width:
-    -   kind: int
-        value: 0
-    -   kind: int
-        value: 3
+-   kind: Wire
+    name: R_N
+    direct: 'Output:'
+    signed: 'False'
 -   kind: Wire
     name: VDD
     direct: 'Input:'
@@ -71,104 +61,6 @@ decls:
                 value: 2
             -   kind: int
                 value: 0
-        length: []
--   -   kind: Wire
-        name: PH0
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: PH1
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: PH2
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: PH3
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: RN1
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: RN2
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: RP1
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: RP2
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: SN0
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: SN1
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: SN2
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: SP0
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: SP1
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: SP2
-        signed: 'False'
-        width:
-        - 0
-        - 0
         length: []
 -   -   kind: Wire
         name: RN
@@ -410,12 +302,16 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: SP0
+            kind: bit
+            name: SP
+            sgmnts:
+            - 0
     -   port: None
         node:
-            kind: ident
-            name: SN0
+            kind: bit
+            name: SN
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -426,12 +322,16 @@ behav_blcks:
             name: B2N
     -   port: None
         node:
-            kind: ident
-            name: PH1
+            kind: bit
+            name: PH
+            sgmnts:
+            - 1
     -   port: None
         node:
-            kind: ident
-            name: PH3
+            kind: bit
+            name: PH
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
@@ -458,12 +358,16 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: SP0
+            kind: bit
+            name: SP
+            sgmnts:
+            - 0
     -   port: None
         node:
-            kind: ident
-            name: SN0
+            kind: bit
+            name: SN
+            sgmnts:
+            - 0
     -   port: None
         node:
             kind: ident
@@ -474,12 +378,16 @@ behav_blcks:
             name: A2N
     -   port: None
         node:
-            kind: ident
-            name: PH0
+            kind: bit
+            name: PH
+            sgmnts:
+            - 0
     -   port: None
         node:
-            kind: ident
-            name: PH2
+            kind: bit
+            name: PH
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -624,12 +532,16 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: SP1
+            kind: bit
+            name: SP
+            sgmnts:
+            - 1
     -   port: None
         node:
-            kind: ident
-            name: SN1
+            kind: bit
+            name: SN
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -672,12 +584,16 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: SP1
+            kind: bit
+            name: SP
+            sgmnts:
+            - 1
     -   port: None
         node:
-            kind: ident
-            name: SN1
+            kind: bit
+            name: SN
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -720,20 +636,24 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: SP2
-    -   port: None
-        node:
-            kind: ident
-            name: SN2
-    -   port: None
-        node:
-            kind: concat
+            kind: bit
+            name: SP
             sgmnts:
-            -   kind: ident
-                name: VSS
-            -   kind: ident
-                name: VDD
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: SN
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: ident
+            name: VSS
+    -   port: None
+        node:
+            kind: ident
+            name: VDD
     -   port: None
         node:
             kind: ident
@@ -768,20 +688,24 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: SP2
-    -   port: None
-        node:
-            kind: ident
-            name: SN2
-    -   port: None
-        node:
-            kind: concat
+            kind: bit
+            name: SP
             sgmnts:
-            -   kind: ident
-                name: VSS
-            -   kind: ident
-                name: VDD
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: SN
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: ident
+            name: VSS
+    -   port: None
+        node:
+            kind: ident
+            name: VDD
     -   port: None
         node:
             kind: ident
@@ -824,12 +748,16 @@ behav_blcks:
             name: L1P
     -   port: None
         node:
-            kind: ident
-            name: RN1
+            kind: bit
+            name: RN
+            sgmnts:
+            - 1
     -   port: None
         node:
-            kind: ident
-            name: RP1
+            kind: bit
+            name: RP
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -872,12 +800,16 @@ behav_blcks:
             name: L0N
     -   port: None
         node:
-            kind: ident
-            name: RN1
+            kind: bit
+            name: RN
+            sgmnts:
+            - 1
     -   port: None
         node:
-            kind: ident
-            name: RP1
+            kind: bit
+            name: RP
+            sgmnts:
+            - 1
     -   port: None
         node:
             kind: ident
@@ -920,12 +852,16 @@ behav_blcks:
             name: L5P
     -   port: None
         node:
-            kind: ident
-            name: RN2
+            kind: bit
+            name: RN
+            sgmnts:
+            - 2
     -   port: None
         node:
-            kind: ident
-            name: RP2
+            kind: bit
+            name: RP
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -968,12 +904,16 @@ behav_blcks:
             name: L2N
     -   port: None
         node:
-            kind: ident
-            name: RN2
+            kind: bit
+            name: RN
+            sgmnts:
+            - 2
     -   port: None
         node:
-            kind: ident
-            name: RP2
+            kind: bit
+            name: RP
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1016,12 +956,16 @@ behav_blcks:
             name: L3N
     -   port: None
         node:
-            kind: ident
-            name: RN2
+            kind: bit
+            name: RN
+            sgmnts:
+            - 2
     -   port: None
         node:
-            kind: ident
-            name: RP2
+            kind: bit
+            name: RP
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1064,12 +1008,16 @@ behav_blcks:
             name: L4N
     -   port: None
         node:
-            kind: ident
-            name: RN2
+            kind: bit
+            name: RN
+            sgmnts:
+            - 2
     -   port: None
         node:
-            kind: ident
-            name: RP2
+            kind: bit
+            name: RP
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1259,11 +1207,11 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: RP
+            name: R_P
     -   port: None
         node:
             kind: ident
-            name: RN
+            name: R_N
     -   port: None
         node:
             kind: concat
@@ -1291,11 +1239,11 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: QP
+            name: Q_P
     -   port: None
         node:
             kind: ident
-            name: QN
+            name: Q_N
     -   port: None
         node:
             kind: concat
@@ -1314,12 +1262,16 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: PH0
+            kind: bit
+            name: PH
+            sgmnts:
+            - 0
     -   port: None
         node:
-            kind: ident
-            name: PH2
+            kind: bit
+            name: PH
+            sgmnts:
+            - 2
     -   port: None
         node:
             kind: ident
@@ -1346,12 +1298,16 @@ behav_blcks:
     ports:
     -   port: None
         node:
-            kind: ident
-            name: PH1
+            kind: bit
+            name: PH
+            sgmnts:
+            - 1
     -   port: None
         node:
-            kind: ident
-            name: PH3
+            kind: bit
+            name: PH
+            sgmnts:
+            - 3
     -   port: None
         node:
             kind: ident
