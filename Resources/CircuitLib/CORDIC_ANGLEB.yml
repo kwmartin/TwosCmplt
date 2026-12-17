@@ -1,0 +1,3508 @@
+kind: verilog
+module: CORDIC_ANGLEB
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: ZP
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 16
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: REV
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: SA1
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: SA2
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: SA4
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: SB1
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: SB2
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: S1
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: S4
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: S16
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: NAX
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: NBX
+    direct: 'Output:'
+    signed: 'False'
+-   kind: Wire
+    name: R
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 13
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Wire
+        name: SA
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: CC
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: CA
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: MSB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: MSU
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: NEG
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: SB
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: POS
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: CB
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: RF
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 9
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: T2N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T3N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T3U
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T4N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T6N
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: SC
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: CO
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: G5
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: NEGB
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: K1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: K2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: MS
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: P3
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: P5
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T1
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T2
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T3
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T4
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T5
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: T6
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: SD
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: CD
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: M1A0
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: M1O0
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: M2O0
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: G
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: O
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: P
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: Z
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: ZB
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 15
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: MU
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 5
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: G14
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: G15
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: G25
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: GE4
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: GE8
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: H46
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: K13
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Wire
+        name: M
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 5
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CSA_A_0
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CSA_A_1
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CSA_A_3
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CSA_B_3
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CSA_C_3
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: __concat_CPA_6
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+behav_blcks:
+-   kind: async
+    name: TILO
+    module: DG_TILO
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: TIHI
+    module: DG_TIHI
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: O
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_15
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 15
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 15
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_14
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 14
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 14
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_13
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 13
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 13
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_12
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 12
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 12
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_11
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_10
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 10
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 10
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_9
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 9
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_8
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 8
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 8
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_7
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 7
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_6
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_5
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_4
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_3
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_2
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_1
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFZ_0
+    module: DG_BUF6_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: ZB
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFP
+    module: DG_BUF8_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 16
+    -   port: None
+        node:
+            kind: ident
+            name: POS
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INVN
+    module: DG_INV4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 16
+    -   port: None
+        node:
+            kind: ident
+            name: NEG
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFN
+    module: DG_BUF8_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: NEG
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XM_5
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 15
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XM_4
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 14
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XM_3
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 13
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XM_2
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 12
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XM_1
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 11
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XM_0
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: ZP
+            sgmnts:
+            - 10
+    -   port: None
+        node:
+            kind: ident
+            name: NEGB
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFM_5
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFM_4
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFM_3
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFM_2
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFM_1
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BUFM_0
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: MU
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: O01
+    module: DG_OR2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: M1O0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: A201
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: ident
+            name: M1O0
+    -   port: None
+        node:
+            kind: ident
+            name: G5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: O345
+    module: DG_OR2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: ident
+            name: GE8
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: OT1
+    module: DG_OR2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: GE8
+    -   port: None
+        node:
+            kind: ident
+            name: G5
+    -   port: None
+        node:
+            kind: ident
+            name: T1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: A01
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: M1A0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: A32
+    module: DG_AND2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: ident
+            name: M1A0
+    -   port: None
+        node:
+            kind: ident
+            name: G15
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: OT2
+    module: DG_OR2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: ident
+            name: G15
+    -   port: None
+        node:
+            kind: ident
+            name: T2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: O012
+    module: DG_OR2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 0
+    -   port: None
+        node:
+            kind: ident
+            name: M2O0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: A43
+    module: DG_AND2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: ident
+            name: M2O0
+    -   port: None
+        node:
+            kind: ident
+            name: G25
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: OT3
+    module: DG_OR2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: ident
+            name: G25
+    -   port: None
+        node:
+            kind: ident
+            name: T3U
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BT3
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T3U
+    -   port: None
+        node:
+            kind: ident
+            name: T3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: O432
+    module: DG_OR2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: ident
+            name: GE4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT4
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: ident
+            name: GE4
+    -   port: None
+        node:
+            kind: ident
+            name: T4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: A321
+    module: DG_AND2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 2
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: ident
+            name: G14
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: O414
+    module: DG_OR2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: ident
+            name: G14
+    -   port: None
+        node:
+            kind: ident
+            name: H46
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT5
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: ident
+            name: H46
+    -   port: None
+        node:
+            kind: ident
+            name: T5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AT6
+    module: DG_AND2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 5
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 4
+    -   port: None
+        node:
+            kind: bit
+            name: M
+            sgmnts:
+            - 3
+    -   port: None
+        node:
+            kind: ident
+            name: T6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INT2
+    module: DG_INV2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T2
+    -   port: None
+        node:
+            kind: ident
+            name: T2N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INT3
+    module: DG_INV2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T3
+    -   port: None
+        node:
+            kind: ident
+            name: T3N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INT4
+    module: DG_INV2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T4
+    -   port: None
+        node:
+            kind: ident
+            name: T4N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: INT6
+    module: DG_INV2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T6
+    -   port: None
+        node:
+            kind: ident
+            name: T6N
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: D1
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T1
+    -   port: None
+        node:
+            kind: ident
+            name: T2N
+    -   port: None
+        node:
+            kind: ident
+            name: SA1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: D2
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T2
+    -   port: None
+        node:
+            kind: ident
+            name: T3N
+    -   port: None
+        node:
+            kind: ident
+            name: SA2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: D3
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T3
+    -   port: None
+        node:
+            kind: ident
+            name: T4N
+    -   port: None
+        node:
+            kind: ident
+            name: P3
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: D5
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T5
+    -   port: None
+        node:
+            kind: ident
+            name: T6N
+    -   port: None
+        node:
+            kind: ident
+            name: P5
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BSA4
+    module: DG_BUF2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T3
+    -   port: None
+        node:
+            kind: ident
+            name: SA4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BSB2
+    module: DG_BUF2_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T6
+    -   port: None
+        node:
+            kind: ident
+            name: SB2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: OSB1
+    module: DG_OR2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: P3
+    -   port: None
+        node:
+            kind: ident
+            name: P5
+    -   port: None
+        node:
+            kind: ident
+            name: SB1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: OS1
+    module: DG_OR2_3X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: SA1
+    -   port: None
+        node:
+            kind: ident
+            name: P3
+    -   port: None
+        node:
+            kind: ident
+            name: P5
+    -   port: None
+        node:
+            kind: ident
+            name: S1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: OS4
+    module: DG_OR2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: SA2
+    -   port: None
+        node:
+            kind: ident
+            name: T6
+    -   port: None
+        node:
+            kind: ident
+            name: S4
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AS16
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T4
+    -   port: None
+        node:
+            kind: ident
+            name: T6N
+    -   port: None
+        node:
+            kind: ident
+            name: S16
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XNA
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: POS
+    -   port: None
+        node:
+            kind: ident
+            name: REV
+    -   port: None
+        node:
+            kind: ident
+            name: NAX
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XNB
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: NAX
+    -   port: None
+        node:
+            kind: ident
+            name: T4N
+    -   port: None
+        node:
+            kind: ident
+            name: NBX
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: AMS
+    module: DG_AND2_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T3
+    -   port: None
+        node:
+            kind: ident
+            name: POS
+    -   port: None
+        node:
+            kind: ident
+            name: MSU
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BMS
+    module: DG_BUF4_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: MSU
+    -   port: None
+        node:
+            kind: ident
+            name: MSB
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: BMSA
+    module: DG_BUF16_1X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: MSU
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XK1
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: P5
+    -   port: None
+        node:
+            kind: ident
+            name: MSB
+    -   port: None
+        node:
+            kind: ident
+            name: K1
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XK2
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: T6
+    -   port: None
+        node:
+            kind: ident
+            name: MSB
+    -   port: None
+        node:
+            kind: ident
+            name: K2
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: XK13
+    module: DG_EXOR1_2X1
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: S1
+    -   port: None
+        node:
+            kind: ident
+            name: MSB
+    -   port: None
+        node:
+            kind: ident
+            name: K13
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CSA_A
+    module: CSA24_A3
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CSA_A_0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CSA_A_1
+    -   port: None
+        node:
+            kind: slice
+            name: CA
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CSA_A_3
+    -   port: None
+        node:
+            kind: slice
+            name: SA
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CSA_B
+    module: CSA24_A3
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: SA
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CA
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CB
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CSA_B_3
+    -   port: None
+        node:
+            kind: slice
+            name: SB
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CSA_C
+    module: CSA24_A3
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: SB
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CB
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CC
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CSA_C_3
+    -   port: None
+        node:
+            kind: slice
+            name: SC
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CSA_D
+    module: CSA24_A3
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: SC
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CC
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CD
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: K13
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: MS
+    -   port: None
+        node:
+            kind: ident
+            name: K2
+    -   port: None
+        node:
+            kind: ident
+            name: K1
+    -   port: None
+        node:
+            kind: ident
+            name: T3
+    -   port: None
+        node:
+            kind: ident
+            name: O
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: slice
+            name: SD
+            sgmnts:
+            -   kind: int
+                value: 24
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: CPA
+    module: CLA24
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: SD
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CD
+            sgmnts:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: Z
+    -   port: None
+        node:
+            kind: ident
+            name: CO
+    -   port: None
+        node:
+            kind: ident
+            name: G
+    -   port: None
+        node:
+            kind: ident
+            name: P
+    -   port: None
+        node:
+            kind: ident
+            name: __concat_CPA_6
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CSA_A_0
+    rvalue:
+        concats:
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 0
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CSA_A_1
+    rvalue:
+        concats:
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 0
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CSA_A_3
+    rvalue:
+        concats:
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: POS
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 0
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CSA_B_3
+    rvalue:
+        concats:
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: POS
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 0
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CSA_C_3
+    rvalue:
+        concats:
+        -   kind: ident
+            name: O
+        -   kind: ident
+            name: O
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: O
+        -   kind: ident
+            name: O
+        -   kind: ident
+            name: POS
+        -   kind: ident
+            name: NEGB
+        -   kind: ident
+            name: NEGB
+        -   kind: ident
+            name: NEGB
+        -   kind: ident
+            name: NEGB
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 15
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 14
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: ZB
+            sgmnts:
+            - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CPA_6
+    rvalue:
+        concats:
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 13
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 12
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 11
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 10
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: R
+            sgmnts:
+            - 0
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 9
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 8
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 7
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 6
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 5
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 4
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 3
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 2
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 1
+        -   kind: bit
+            name: RF
+            sgmnts:
+            - 0
+    delay: 0
+
