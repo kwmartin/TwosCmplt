@@ -968,8 +968,8 @@ public func genExpr(_ expr: Expr, ctx: inout Context) {
                 ctx.code.append(.init(op: .loadConstInt(intVal)))
             case .dbl(let d):
                 ctx.code.append(.init(op: .loadConstReal(d)))
-            case .str:
-                ctx.code.append(.init(op: .loadConstInt(0)))
+            case .str(let text):
+                ctx.code.append(.init(op: .loadConstInt(verilogTextValue(text))))
             }
         } else {
             ctx.code.append(.init(op: .loadSignal(name)))
@@ -992,8 +992,7 @@ public func genExpr(_ expr: Expr, ctx: inout Context) {
 
     case .syscall(let name, let args):
         // args: [ExprId]. Only the syscalls in syscallsUsingArgs read their arguments (Sim.swift Context.syscall);
-        // the others ($fopen, $fdisplay, ...) do nothing here, so their arguments are not evaluated: a string
-        // literal argument is decoded as a node name (ExprYAML .str) and would stop the run as an unknown node
+        // the others ($fopen, $fdisplay, ...) do nothing here, so their arguments are not evaluated
         // (OUT_BUS24's $fopen(FILENAME, "w"), 2026-12-06).
         let used = syscallsUsingArgs.contains(name) ? args : []
         for a in used {

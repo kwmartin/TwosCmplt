@@ -29,6 +29,17 @@ private struct GatePayload: Decodable {
     let args: [ExprYAML]
 }
 
+/// A text's value in an expression, as in Verilog: its characters' 8-bit codes,
+/// the last one lowest ("ab" = 0x6162), so that equal texts compare equal. A
+/// text of more than 7 characters does not fit in an Int: it gets a negative
+/// value made from all its characters (FNV-1a), the same for the same text.
+public func verilogTextValue(_ text: String) -> Int {
+    let codes = Array(text.utf8)
+    if codes.count <= 7 { return codes.reduce(0) { ($0 << 8) | Int($1) } }
+    let h = codes.reduce(UInt64(0xcbf2_9ce4_8422_2325)) { ($0 ^ UInt64($1)) &* 0x100_0000_01b3 }
+    return -1 - Int(h >> 1)
+}
+
 public indirect enum ExprYAML: Decodable {
     case int(Int)
     case float(Double)
@@ -103,8 +114,10 @@ public indirect enum ExprYAML: Decodable {
             self = .float(v)
 
         case .str:
-            let name = try c.decode(String.self, forKey: .value)
-            self = .node(name)
+            // A text constant, not a net: OUT_BUS24's `if (term == "true")`
+            // stopped the run as an unknown node "true" (2026-12-17).
+            let text = try c.decode(String.self, forKey: .value)
+            self = .int(verilogTextValue(text))
 
         case .node:
             let name = try c.decode(String.self, forKey: .node)
