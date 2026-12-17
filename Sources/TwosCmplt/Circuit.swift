@@ -930,6 +930,8 @@ public final class Circuit {
     /// arrives at that time plus its delays, as a gate's does -- so e.g.
     /// `assign QP = STATE` follows STATE's clock-edge time, not the sweep time.
     var asgnReadTm: Int = Int.min
+    /// Whether a node changed at asgnReadTm was launched by a register (Nod.launched).
+    var asgnReadLaunched: Bool = false
     var loopCapWarned: Bool = false
     static let loopIterCap = 16
     var sortArry: [CmpRef] = []
@@ -1198,17 +1200,17 @@ public final class Circuit {
     /// dependency order, not time order). TST_CNTRM8's DG_TDER_6X2: L0_IN =
     /// 1 at 70 ps (T rose, L read as 0) was recorded before L0_IN = 0 at 65
     /// ps (L rose at 65), and the dump read 1 from 70 on (2026-10-28).
-    func setNode(_ ndNm: String, val: Int, tm: Int, supersede: Bool = false) {
+    func setNode(_ ndNm: String, val: Int, tm: Int, supersede: Bool = false, launched: Bool = false) {
         guard let ndIndx = self.nodeLU[ndNm] else {
             print("⚠️ setNode: node '\(ndNm)' not found in circuit '\(self.module)' — skipping")
             return
         }
         if supersede && tm < self.nodes[ndIndx].updTm {
-            self.mergeBits(ndIndx, mask: -1, bits: val, tm: tm, overwriteLater: true)
+            self.mergeBits(ndIndx, mask: -1, bits: val, tm: tm, overwriteLater: true, launched: launched)
             return
         }
         if self.nodes[ndIndx].node.value != val {
-            self.nodes[ndIndx].commit(val, tm: tm)
+            self.nodes[ndIndx].commit(val, tm: tm, launched: launched)
             self.fireWatches(ndIndx, newVal: val, tm: tm)
             saveChng(self, indx: ndIndx)
         }
@@ -1216,23 +1218,23 @@ public final class Circuit {
 
     // Merge a single bit into a multi-bit node without disturbing other bits.
     // Used when a gate drives only one bit of a wider bus (e.g. b1_15 → QD_[15]).
-    func setNodeBit(_ ndNm: String, bitIndex: Int, bitVal: Int, tm: Int) {
+    func setNodeBit(_ ndNm: String, bitIndex: Int, bitVal: Int, tm: Int, launched: Bool = false) {
         guard let ndIndx = self.nodeLU[ndNm] else {
             preconditionFailure("Node not found: '\(ndNm)' in circuit '\(self.module)'")
         }
-        self.mergeBits(ndIndx, mask: 1 << bitIndex, bits: (bitVal & 1) << bitIndex, tm: tm)
+        self.mergeBits(ndIndx, mask: 1 << bitIndex, bits: (bitVal & 1) << bitIndex, tm: tm, launched: launched)
     }
 
     // Merges `val` into bits [msb:lsb] of node `ndNm`, preserving the node's other
     // bits — the multi-bit-slice counterpart of setNodeBit(_:bitIndex:bitVal:tm:),
     // used when an output port drives a range (e.g. "S[3:2]") of a wider parent node.
-    func setNodeBits(_ ndNm: String, msb: Int, lsb: Int, val: Int, tm: Int) {
+    func setNodeBits(_ ndNm: String, msb: Int, lsb: Int, val: Int, tm: Int, launched: Bool = false) {
         guard let ndIndx = self.nodeLU[ndNm] else {
             preconditionFailure("Node not found: '\(ndNm)' in circuit '\(self.module)'")
         }
         let width = msb - lsb + 1
         let mask = ((1 << width) - 1) << lsb
-        self.mergeBits(ndIndx, mask: mask, bits: (val << lsb) & mask, tm: tm)
+        self.mergeBits(ndIndx, mask: mask, bits: (val << lsb) & mask, tm: tm, launched: launched)
     }
 
     // Sets the `mask` bits of node ndIndx to `bits` from time tm on. Children
@@ -1245,14 +1247,15 @@ public final class Circuit {
     /// overwriteLater (setNode's supersede): rewrite the later values and
     /// records even when the value at tm doesn't change -- they were
     /// computed before this write's input had arrived.
-    func mergeBits(_ ndIndx: Int, mask: Int, bits: Int, tm: Int, overwriteLater: Bool = false) {
+    func mergeBits(_ ndIndx: Int, mask: Int, bits: Int, tm: Int, overwriteLater: Bool = false,
+                   launched: Bool = false) {
         let merge = { (v: Int) in (v & ~mask) | bits }
         let nd = self.nodes[ndIndx]
         if tm >= nd.updTm {
             let oldVal = nd.node.value
             let newVal = merge(oldVal)
             if oldVal != newVal {
-                self.nodes[ndIndx].commit(newVal, tm: tm)
+                self.nodes[ndIndx].commit(newVal, tm: tm, launched: launched)
                 self.fireWatches(ndIndx, newVal: newVal, tm: tm)
                 saveChng(self, indx: ndIndx)
             }
@@ -1270,7 +1273,7 @@ public final class Circuit {
         // The value from tm until the next later change.
         var hist = self.nodes[ndIndx].hist
         let at = hist.firstIndex(where: { $0.tm > tm }) ?? hist.count
-        hist.insert((tm: tm, value: newAt), at: at)
+        hist.insert((tm: tm, value: newAt, launched: launched), at: at)
         if hist.count > Nod.histDepth { hist.removeFirst(hist.count - Nod.histDepth) }
         self.nodes[ndIndx].hist = hist
         // The later recorded changes (recent: a gate delay or so ahead).
@@ -1353,7 +1356,7 @@ public final class Circuit {
                 } else {
                     portVal = extlNd.node.value
                 }
-                self.setNode(prt.port, val: portVal, tm: extlNd.updTm)
+                self.setNode(prt.port, val: portVal, tm: extlNd.updTm, launched: extlNd.launched)
             }
         }
 
@@ -1549,11 +1552,13 @@ public final class Circuit {
             for prt in self.oPrts {
                 let nd = self.nodes[prt.intlIndx]
                 if let range = prt.extlBitRange {
-                    self.parent!.setNodeBits(prt.node, msb: range.msb, lsb: range.lsb, val: nd.node.value, tm: nd.updTm)
+                    self.parent!.setNodeBits(prt.node, msb: range.msb, lsb: range.lsb, val: nd.node.value, tm: nd.updTm,
+                                             launched: nd.launched)
                 } else if let bitIdx = prt.extlBitIndex {
-                    self.parent!.setNodeBit(prt.node, bitIndex: bitIdx, bitVal: nd.node.value, tm: nd.updTm)
+                    self.parent!.setNodeBit(prt.node, bitIndex: bitIdx, bitVal: nd.node.value, tm: nd.updTm,
+                                            launched: nd.launched)
                 } else {
-                    self.parent!.setNode(prt.node, val: nd.node.value, tm: nd.updTm)
+                    self.parent!.setNode(prt.node, val: nd.node.value, tm: nd.updTm, launched: nd.launched)
                 }
             }
         }
@@ -1809,6 +1814,7 @@ extension Circuit {
         ctx.code  = assgnBlk.code
         ctx.stack = []
         self.asgnReadTm = Int.min
+        self.asgnReadLaunched = false
         run(ctx: &ctx)
         ctx.code  = savedCode
         ctx.stack = savedStack
@@ -1884,6 +1890,8 @@ extension Circuit {
             return false
         }) ?? false
         ctx.isEdgeTriggered = hasClockEdge
+        self.asgnReadTm = Int.min
+        self.asgnReadLaunched = false
         // A clocked block acts at the clock edge: run it at the time its
         // trigger changed, so readNode returns every input as it was at the
         // edge (Nod.value(at:)) and its non-blocking updates are scheduled
@@ -1904,7 +1912,9 @@ extension Circuit {
 
         alwysSt.stack = ctx.stack
         ctx.behavIdx = nil
+        ctx.writingRegister = hasClockEdge
         writeNonBlocking(ctx: &ctx)
+        ctx.writingRegister = false
     }
 }
 

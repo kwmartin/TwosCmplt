@@ -738,6 +738,9 @@ public struct Context {
     // True only while executing an edge-triggered always block; used by readNode
     // to gate the prevValue check so combinational assign blocks are unaffected.
     public var isEdgeTriggered: Bool = false
+    /// True while the non-blocking updates of a clocked block are written
+    /// (Circuit.runAlwysBlck): those changes are launched by a register.
+    var writingRegister: Bool = false
     // Codegen: indices of the `disable` branches of the block being compiled (Compile.swift patchDisableJumps)
     public var disableJumps: [Int] = []
 
@@ -906,6 +909,24 @@ public struct Context {
 }
 
 extension Context {
+    /// Whether `name` is in the sensitivity list of the always block running.
+    func isEdgeSignal(_ name: String) -> Bool {
+        guard case .alwaysBlock(let i) = behavIdx else { return false }
+        return circDef.alwaysBlcks[i].snstvs?.contains(where: {
+            switch $0 {
+            case .edgePos(let n), .edgeNeg(let n), .all(let n), .level(let n): return n == name
+            }
+        }) ?? false
+    }
+
+    /// Whether a write stamped tm is launched by a register: a clocked block's
+    /// non-blocking update, or zero-delay logic that read such a change.
+    func isLaunched(at tm: Int) -> Bool {
+        if writingRegister { return true }
+        guard let c = circ, !isEdgeTriggered else { return false }
+        return c.asgnReadLaunched && tm == c.asgnReadTm
+    }
+
     // Low-level nod access using Circuit’s nodes / nodeLU
     public func readNode(_ name: String) -> SmallNod {
         guard let ckt = circ else {
@@ -936,16 +957,27 @@ extension Context {
         precondition(idx >= 0 && idx < ckt.nodes.count,
                      "nodeLU[\(name)] = \(idx) out of bounds for nodes.count \(ckt.nodes.count)")
 
-        if nd.updTm > ckt.asgnReadTm { ckt.asgnReadTm = nd.updTm }
+        if nd.updTm > ckt.asgnReadTm {
+            ckt.asgnReadTm = nd.updTm
+            ckt.asgnReadLaunched = nd.launched
+        } else if nd.updTm == ckt.asgnReadTm && nd.launched {
+            ckt.asgnReadLaunched = true
+        }
 
         // In a clocked block simTime is the clock-edge time (runAlwysBlck). A
         // node changed after it -- later in this sweep, or by a gate whose
         // propagation delay lands past the edge -- is read as it was at the
         // edge, from its value history.
-        if isEdgeTriggered && nd.updTm > simTime {
-            var prevNode = nd.node
-            prevNode.value = nd.value(at: simTime)
-            return SmallNod(name: name, node: prevNode, updTm: nd.updTm)
+        // So is one changed exactly at the edge by another register: RB_22
+        // after RC_12 in CORDIC_R16B, both clocked at 35036 ps, captured
+        // RC_12's new value one clock early (TST_CORDIC4, 2026-12-17). Not the
+        // block's own edge signals: `if (INIT)` must see the edge that woke it.
+        if isEdgeTriggered && nd.updTm >= simTime {
+            if nd.updTm > simTime || (nd.launched && !isEdgeSignal(name)) {
+                var prevNode = nd.node
+                prevNode.value = isEdgeSignal(name) ? nd.value(at: simTime) : nd.edgeValue(at: simTime)
+                return SmallNod(name: name, node: prevNode, updTm: nd.updTm)
+            }
         }
 
         return SmallNod(name: name, node: nd.node, updTm: nd.updTm)
@@ -1051,25 +1083,26 @@ public func writeNd(_ ckt: Circuit, _ name: String, _ v: Value, updTm: Int) {
 // relative to ctx.simTime) and how strictly each checks the node exists
 // first — both of those remain the caller's own responsibility.
 private func applySliceWrite(_ lhs: LValueAST, val: Int, updTm: Int, ctx: inout Context) {
+    let launched = ctx.isLaunched(at: updTm)
     switch lhs {
     case .bitSelect(let name, let n1):
         var tc = ctx.readNode(name).node
         let newval = tc.setBit(val & 1, n1: n1).value
-        ctx.circ!.setNode(name, val: newval, tm: updTm)
+        ctx.circ!.setNode(name, val: newval, tm: updTm, launched: launched)
 
     case .partSelect(let name, let n1, let n2):
         var tc = ctx.readNode(name).node
         let nbits = n1 - n2 + 1
         let msk = (1 << nbits) - 1
         let newval = tc.setBits(val & msk, n1: n1, n2: n2).value
-        ctx.circ!.setNode(name, val: newval, tm: updTm)
+        ctx.circ!.setNode(name, val: newval, tm: updTm, launched: launched)
 
     case .indexedPartSelect(let name, let n2, let nbits):
         let n1 = n2 + nbits - 1
         var tc = ctx.readNode(name).node
         let msk = (1 << nbits) - 1
         let newval = tc.setBits(val & msk, n1: n1, n2: n2).value
-        ctx.circ!.setNode(name, val: newval, tm: updTm)
+        ctx.circ!.setNode(name, val: newval, tm: updTm, launched: launched)
 
     case .net, .concat:
         preconditionFailure("applySliceWrite only handles bitSelect/partSelect/indexedPartSelect")
@@ -1087,7 +1120,8 @@ public func assignToLValue(_ lhs: LValueAST, rhs: Value, tm: Int, ctx: inout Con
         let arcDelay = ctx.circDef.timingArcs.first(where: { $0.dst == name })?.delay ?? 0
         let val = rhs.asInt
         if ctx.circ?.nodeLU[name] != nil {
-            ctx.circ!.setNode(name, val: val, tm: tm + arcDelay)
+            ctx.circ!.setNode(name, val: val, tm: tm + arcDelay,
+                              launched: arcDelay == 0 && ctx.isLaunched(at: tm))
         } else {
             ctx.vars[name] = .int(val)
         }
@@ -1319,7 +1353,8 @@ public func setLeftNet(lvalue: LValueAST,
     case .net(let name):
         let arcDelay = ctx.circDef.timingArcs.first(where: { $0.dst == name })?.delay ?? 0
         if ctx.circ?.nodeLU[name] != nil {
-            ctx.circ!.setNode(name, val: val, tm: updTm + arcDelay, supersede: combinational)
+            ctx.circ!.setNode(name, val: val, tm: updTm + arcDelay, supersede: combinational,
+                              launched: ctx.isLaunched(at: updTm + arcDelay))
         } else {
             ctx.vars[name] = .int(val)
         }

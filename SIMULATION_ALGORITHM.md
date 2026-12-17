@@ -419,12 +419,18 @@ All times are integers in ps. A write is stamped as follows.
   otherwise at the pass time (`Circuit.swift:1836–1837`).
 - **Reads in an edge block** see each node as it was at the block's time:
   a node changed later is read from its history (`Sim.swift:939–946`).
+  A node changed **at exactly that time by another register** (its
+  non-blocking update, directly or through zero-delay assigns and pins:
+  `Nod.launched`) is also read as it was before (`Nod.edgeValue(at:)`), except
+  the block's own sensitivity signals. Added 2026-12-17: RB_22 after RC_12 in
+  CORDIC_R16B, clocked at the same ps, took the new value one clock early.
 - **Blocking writes** (`=`) are stamped with the block's time (+ specify
   delay).
 - **Non-blocking writes** (`<= #d`) are stamped with the block's time + d,
   held while the block runs, and committed as soon as it finishes
   (`writeNonBlocking`, `Sim.swift:1197`). They are not deferred to a later
-  region as in Verilog.
+  region as in Verilog; the `launched` mark above gives registers clocked at
+  the same time Verilog's result.
 - **Blocks woken while blocks run** (by a non-blocking update) run in the same
   call (`simVrlgAlwys`, `Circuit.swift:1698`; at most 1000 runs).
 

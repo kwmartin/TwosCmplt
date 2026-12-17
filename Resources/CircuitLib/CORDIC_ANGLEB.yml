@@ -526,6 +526,17 @@ decls:
                 value: 0
         length: []
 -   -   kind: Wire
+        name: __concat_CSA_D_3
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 23
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
         name: __concat_CPA_6
         signed: 'False'
         width:
@@ -2809,99 +2820,7 @@ behav_blcks:
     -   port: None
         node:
             kind: ident
-            name: K13
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: MS
-    -   port: None
-        node:
-            kind: ident
-            name: K2
-    -   port: None
-        node:
-            kind: ident
-            name: K1
-    -   port: None
-        node:
-            kind: ident
-            name: T3
-    -   port: None
-        node:
-            kind: ident
-            name: O
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
-    -   port: None
-        node:
-            kind: ident
-            name: Z
+            name: __concat_CSA_D_3
     -   port: None
         node:
             kind: slice
@@ -3401,6 +3320,61 @@ behav_blcks:
             name: ZB
             sgmnts:
             - 2
+    delay: 0
+-   kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_CSA_D_3
+    rvalue:
+        concats:
+        -   kind: ident
+            name: K13
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: MS
+        -   kind: ident
+            name: K2
+        -   kind: ident
+            name: K1
+        -   kind: ident
+            name: T3
+        -   kind: ident
+            name: O
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
+        -   kind: ident
+            name: Z
     delay: 0
 -   kind: assign
     lvalue:
