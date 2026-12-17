@@ -818,6 +818,12 @@ public func setNodeRefs(_ circ: Circuit) {
 /// Records node indx's change: its current value at its updTm, or (value, tm)
 /// when given (a bit written for an earlier time, Circuit.mergeBits).
 public func saveChng(_ circ: Circuit, indx: Int, value: Int? = nil, tm: Int? = nil) {
+    let saved = circ.savedNodes?.contains(indx) ?? true
+    if !saved && !Glbls.debugOn {               // only counted (the debug log below names every change)
+        circ.capacTrns += circ.nodes[indx].capac
+        Glbls.chngCount &+= 1
+        return
+    }
     var ndStr: String = ""
     let indxs = getIndxs(circ)
     let nd = circ.nodes[indx]
@@ -833,6 +839,7 @@ public func saveChng(_ circ: Circuit, indx: Int, value: Int? = nil, tm: Int? = n
     circ.capacTrns += nd.capac
 
     Glbls.chngCount &+= 1
+    if !saved { return }
     // The saving limit (Glbls.maxSavedChngs): once reached, save to the end of that period (k*per, (k+1)*per]
     // and no later, so the saved changes are whole periods.
     if Glbls.chngsStopTm < 0 && Glbls.maxSavedChngs > 0 && Glbls.nodeChngs.count >= Glbls.maxSavedChngs {
@@ -925,6 +932,8 @@ public final class Circuit {
     /// register breaks; see drivesOrdering and PortDeps): the async pass is
     /// repeated until nothing changes.
     var hasLoop: Bool = false
+    /// The nodes whose changes are saved; nil: all of them (SaveList).
+    var savedNodes: Set<Int>? = nil
     /// Latest updTm of any node read by the assign block now running (reset
     /// by runAssignBlck, raised by Context.readNode). An assign's output
     /// arrives at that time plus its delays, as a gate's does -- so e.g.

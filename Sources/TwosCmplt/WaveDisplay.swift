@@ -39,6 +39,10 @@ public func saveNodeChngs() {
     let per = Glbls.period
     var info: [String: Any] = ["limit": Glbls.maxSavedChngs, "saved": Glbls.nodeChngs.count,
                                "recorded": Glbls.chngCount, "stopped": stopped, "period_ps": per]
+    if let paths = SaveList.paths {             // absent: every node was saved
+        info["save_only"] = paths
+        info["not_found"] = SaveList.notFound
+    }
     if stopped {
         info["stop_ps"] = Glbls.chngsStopTm
         if per > 0 { info["stop_period"] = Glbls.chngsStopTm / per }

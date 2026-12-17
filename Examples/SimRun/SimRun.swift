@@ -44,8 +44,22 @@ struct SimRun {
             rawArgs.removeSubrange(idx...(idx + 1))
         }
 
+        // Optional --save-list FILE: a YAML list of instances and nodes; only their changes and the top circuit's
+        // are saved (SaveList). Without it, every node's.
+        var saveList: [String]? = nil
+        if let idx = rawArgs.firstIndex(of: "--save-list"), idx + 1 < rawArgs.count {
+            let path = rawArgs[idx + 1]
+            do {
+                saveList = try YAMLDecoder().decode([String].self, from: String(contentsOfFile: path, encoding: .utf8))
+            } catch {
+                errPrint("SimRun: --save-list \(path) is not a YAML list of names: \(error)")
+                exit(1)
+            }
+            rawArgs.removeSubrange(idx...(idx + 1))
+        }
+
         guard rawArgs.count >= 2 else {
-            errPrint("Usage: SimRun <CircuitName> [/path/to/Config.yaml] [--spec /path/to/spec.yml] [--rebuild] [--debug] [--max-chngs N]")
+            errPrint("Usage: SimRun <CircuitName> [/path/to/Config.yaml] [--spec /path/to/spec.yml] [--rebuild] [--debug] [--max-chngs N] [--save-list FILE]")
             exit(1)
         }
         let circuitName = rawArgs[1]
@@ -65,6 +79,13 @@ struct SimRun {
         }
 
         let circuit = circDef.toCircuit()
+        if let list = saveList {
+            SaveList.apply(circuit, list)
+            print("SimRun: saving only the top circuit's nodes and \(list.count - SaveList.notFound.count) listed instances and nodes")
+            if !SaveList.notFound.isEmpty {
+                print("SimRun: not in the circuit, so not saved: \(SaveList.notFound.joined(separator: ", "))")
+            }
+        }
         saveDefMap()
 
         if rebuildOnly {
