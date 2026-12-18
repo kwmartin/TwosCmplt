@@ -1,0 +1,30 @@
+Constants:
+    PER: 1000
+Clock:
+  - clkNm: CLK
+    per: PER
+FinishTime: 524*PER
+TimeSpcs:
+  - tm: 0
+    vls:
+      -   - CLK
+          - 0
+      -   - VDD
+          - 1
+      -   - VSS
+          - 0
+      -   - INIT
+          - 1
+      -   - FRQ
+          - '0x20010000'
+  - tm: 0.1*PER
+    vls:
+      -   - INIT
+          - 0
+SaveNds:
+  - name: X0_
+    format: h
+  - name: Y0_
+    format: h
+generated: true
+module: TST_CORDIC4
