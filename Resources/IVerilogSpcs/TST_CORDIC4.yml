@@ -1,29 +1,24 @@
 module: TST_CORDIC4
 generated: true
 Constants:
-    PER: 1000
+    PER: 400
 Clock:
   - clkNm: CLK
     per: PER
+    initVal: 0
 FinishTime: 524*PER
 ResetRelease: 0.1*PER
 TimeSpcs:
   - tm: 0
     vls:
-      -   - CLK
-          - 0
-      -   - VDD
-          - 1
-      -   - VSS
-          - 0
-      -   - INIT
-          - 1
-      -   - FRQ
-          - '0x20010000'
+      - [CLK, 0]
+      - [VDD, 1]
+      - [VSS, 0]
+      - [INIT, 1]
+      - [FRQ, '0x20010000']
   - tm: 0.1*PER
     vls:
-      -   - INIT
-          - 0
+      - [INIT, 0]
 Signals:
     CLK: 1
     INIT: 1
