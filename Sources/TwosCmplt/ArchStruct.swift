@@ -106,19 +106,20 @@ public final class ArchStruct {
     // writes (output roles), resolved once before the simulation. The two's complement operations are Python's,
     // expression for expression (`model`, `seqOut`, `seqNext`).
     typealias P = [String: Int]
-    enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
+    enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, dtct_zero, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
                      rec, dx, ler, dr, regs, csa_a3, csa_a2s1, csa_a2s1e, cla, inc, lut }
     static let INROLES = ["A", "B", "C", "ENBL", "E", "IN", "D", "S", "SL", "INIT", "D0", "R", "SET_", "IN_", "K", "J", "T",
                           "L", "CI", "INC"]
     static let rA = 0, rB = 1, rC = 2, rENBL = 3, rE = 4, rIN = 5, rD = 6, rS = 7, rSL = 8, rINIT = 9, rD0 = 10, rR = 11,
                rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19
-    static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN"]
+    static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN", "ZERO"]
     static let oOUT = 0, oO = 1, oSUM = 2, oCRY = 3, oS = 4, oCO = 5, oG = 6, oP = 7, oQP = 8, oQN = 9, oOUTP = 10,
-               oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14
+               oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14, oZERO = 15
     /// The output roles each model gives (Python: the keys of its result dict).
     static func gives(_ k: K) -> Set<Int> {
         switch k {
         case .xor3, .maj3, .xor2, .buf, .inv, .tilo, .tihi, .xnor2, .nand2, .nor2: return [oOUT]
+        case .dtct_zero: return [oZERO]
         case .mux: return [oOUT, oO]
         case .reg, .rg: return [oQP]
         case .jk, .der, .ter, .dx, .ler, .dr, .regs: return [oQP, oQN]
@@ -160,6 +161,7 @@ public final class ArchStruct {
         case .inv: o[Self.oOUT] = ~p(Self.rIN) & 1
         case .tilo: o[Self.oOUT] = 0
         case .tihi: o[Self.oOUT] = 1
+        case .dtct_zero: o[Self.oZERO] = p(Self.rD) == 0 ? 1 : 0   // KM_DTCT_ZERO: ZERO = 1 when D == 0
         case .mux:                                                 // _mux
             let sel = ri[Self.rS] >= 0 ? p(Self.rS) : p(Self.rSL)
             if ri[Self.rD] >= 0 { o[c.muxOut] = (p(Self.rD) >> (sel * c.wOut)) & ((1 << c.wOut) - 1) }

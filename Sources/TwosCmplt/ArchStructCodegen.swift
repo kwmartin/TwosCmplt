@@ -130,6 +130,7 @@ extension ArchStruct {
             case .inv: o[Self.oOUT] = "~\(P(Self.rIN)) & 1"
             case .tilo: o[Self.oOUT] = "0"
             case .tihi: o[Self.oOUT] = "1"
+            case .dtct_zero: o[Self.oZERO] = "\(P(Self.rD)) == 0 ? 1 : 0"
             case .mux:
                 let sel = has(Self.rS) ? P(Self.rS) : P(Self.rSL)
                 if has(Self.rD) {
