@@ -55,6 +55,14 @@ Designer, 2026-12-04:
    faster, ask for each other port: (a) could it be applied there, and (b) might it make a large difference
    (more than 10 %)? Record the answer in the checklist of section 2.10 of SimLib `docs/Fast_Simulation.md`;
    "not checked" there is an open item, not a no.
+11) **A slow time is never only written down: find its cause** (designer, 2026-12-22). A step that is not a simulation
+   and takes over 60 s is explained by a measurement of where the time goes, before the time goes into a document
+   or an estimate. In SimLib the programs report this themselves (SimLib `docs/run_watch.md`): run `vy run_watch.py`
+   there after measuring or running anything in SimLib, and follow up each finding.
+   **When such a fault is fixed, look for it in every other program**, not only in the one that showed it. Learned
+   when the capacitance table of TST_CMPLX_FLTR5 took 384 s, because one file per instance was read again for
+   62,540 instances: SimLib `docs/Power_Estimation.md` already gave 3.5 minutes for another bench as if it were normal, and
+   the same fault had been fixed in the Activity Report without checking the other programs.
 
 ## 3. Commands
 
