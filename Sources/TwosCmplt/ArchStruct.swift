@@ -109,9 +109,9 @@ public final class ArchStruct {
     enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, dtct_zero, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
                      rec, dx, ler, dr, regs, csa_a3, csa_a2s1, csa_a2s1e, cla, inc, lut }
     static let INROLES = ["A", "B", "C", "ENBL", "E", "IN", "D", "S", "SL", "INIT", "D0", "R", "SET_", "IN_", "K", "J", "T",
-                          "L", "CI", "INC"]
+                          "L", "CI", "INC", "BS"]
     static let rA = 0, rB = 1, rC = 2, rENBL = 3, rE = 4, rIN = 5, rD = 6, rS = 7, rSL = 8, rINIT = 9, rD0 = 10, rR = 11,
-               rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19
+               rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19, rBS = 20
     static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN", "ZERO"]
     static let oOUT = 0, oO = 1, oSUM = 2, oCRY = 3, oS = 4, oCO = 5, oG = 6, oP = 7, oQP = 8, oQN = 9, oOUTP = 10,
                oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14, oZERO = 15
@@ -175,7 +175,7 @@ public final class ArchStruct {
             let e = pd(Self.rENBL, pd(Self.rE, 1))
             o[Self.oOUTP] = e != 0 ? p(Self.rIN) : 0; o[Self.oOUTN] = e != 0 ? (~p(Self.rIN) & 1) : 1
         case .der, .dx, .ler, .dr: o[Self.oQP] = p(Self.rD); o[Self.oQN] = ~p(Self.rD) & 1
-        case .rec: o[Self.oDAT] = 0; o[Self.oDATA] = 0
+        case .rec: let b = pd(Self.rBS, 0); o[Self.oDAT] = b; o[Self.oDATA] = b   // a recorder: its output mirrors the recorded bus
         case .regs: o[Self.oQP] = p(Self.rIN_); o[Self.oQN] = ~p(Self.rIN_) & ((1 << c.wIN_) - 1)
         case .csa_a3, .csa_a2s1, .csa_a2s1e:                      // _csa(p, w, inv, cin, enbl)
             let n = c.wA, m = (1 << n) - 1
@@ -278,7 +278,7 @@ public final class ArchStruct {
         // compiled
         var kind: K = .buf
         var isSub = false                          // evaluated by stepping its sub-cell file
-        var ri = [Int](repeating: -1, count: 20)   // input role -> position in inPins (-1: no such pin)
+        var ri = [Int](repeating: -1, count: ArchStruct.INROLES.count)   // input role -> position in inPins (-1: no such pin)
         var lutTab: [Int] = []                     // lut: [nIn, inPins positions (cell's inputs order)..., nOut, (role, table)...]
         var outRole: [Int] = []                    // per out pin: its output role
         var inRuns: [[Runs]] = [], outRuns: [[Runs]] = []   // [pin][instance index]

@@ -154,7 +154,7 @@ extension ArchStruct {
                 let a = P(Self.rIN)
                 o[Self.oOUTP] = "\(e) != 0 ? \(a) : 0"; o[Self.oOUTN] = "\(e) != 0 ? (~\(a) & 1) : 1"
             case .der, .dx, .ler, .dr: let d = P(Self.rD); o[Self.oQP] = d; o[Self.oQN] = "~\(d) & 1"
-            case .rec: o[Self.oDAT] = "0"; o[Self.oDATA] = "0"
+            case .rec: let b = has(Self.rBS) ? P(Self.rBS) : "0"; o[Self.oDAT] = b; o[Self.oDATA] = b
             case .regs: let d = P(Self.rIN_); o[Self.oQP] = d; o[Self.oQN] = "~\(d) & \((1 << c.wIN_) - 1)"
             case .csa_a3, .csa_a2s1, .csa_a2s1e:   // _csa(p, w, inv, cin, enbl)
                 let n = c.wA, m = (1 << n) - 1
