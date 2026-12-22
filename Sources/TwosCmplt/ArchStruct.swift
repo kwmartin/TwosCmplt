@@ -14,11 +14,11 @@ public final class ArchStruct {
     // ---- arch_netlist.py lines 173-176, 294-297 ----
     static let std28 = URL(fileURLWithPath: "/home/martin/.xschem/verilogParse/lib/std28_lib")
     static let SUPPLY = "VDD,VSS"
-    static let SEQ: Set<String> = ["dx", "dr", "regs", "reg", "jk", "der", "ter", "rg", "ler"]
+    static let SEQ: Set<String> = ["dx", "dr", "regs", "reg", "jk", "der", "ter", "rg", "ler", "rec"]
     static let CLEAR: [String: String] = ["dr": "R", "der": "R", "ter": "R", "rg": "INIT", "reg": "INIT", "jk": "R"]
     static let ALOAD: [String: (String, String)] = ["dx": ("INIT", "D0"), "regs": ("INIT", "SET_"), "ler": ("R", "D")]
     static let CLOCK: [String: String] = ["ler": "CLK", "dx": "CLK", "dr": "CLK", "regs": "CLK", "reg": "CLK", "jk": "CLK",
-                                          "der": "CP", "ter": "CP", "rg": "CLK"]
+                                          "der": "CP", "ter": "CP", "rg": "CLK", "rec": "CLK"]
     nonisolated(unsafe) static var cache: [String: ArchStruct] = [:]
 
     // ---- YAML helpers ----
@@ -175,7 +175,7 @@ public final class ArchStruct {
             let e = pd(Self.rENBL, pd(Self.rE, 1))
             o[Self.oOUTP] = e != 0 ? p(Self.rIN) : 0; o[Self.oOUTN] = e != 0 ? (~p(Self.rIN) & 1) : 1
         case .der, .dx, .ler, .dr: o[Self.oQP] = p(Self.rD); o[Self.oQN] = ~p(Self.rD) & 1
-        case .rec: let b = pd(Self.rBS, 0); o[Self.oDAT] = b; o[Self.oDATA] = b   // a recorder: its output mirrors the recorded bus
+        case .rec: let b = pd(Self.rBS, 0); o[Self.oDAT] = b; o[Self.oDATA] = b   // a recorder without state: true (with it: seqOut, seqNext)
         case .regs: o[Self.oQP] = p(Self.rIN_); o[Self.oQN] = ~p(Self.rIN_) & ((1 << c.wIN_) - 1)
         case .csa_a3, .csa_a2s1, .csa_a2s1e:                      // _csa(p, w, inv, cin, enbl)
             let n = c.wA, m = (1 << n) - 1
@@ -203,6 +203,7 @@ public final class ArchStruct {
     }
     /// SEQ[model][0] (lines 277-292): the outputs from the stored value.
     @inline(__always) func seqOut(_ c: IC, _ st: Int, _ o: UnsafeMutablePointer<Int>) {
+        if c.kind == .rec { o[Self.oDAT] = st; o[Self.oDATA] = st; return }   // recorder: the bus stored at the clock edge
         o[Self.oQP] = st
         o[Self.oQN] = c.kind == .regs ? ~st & ((1 << c.wQP) - 1) : ~st & 1
     }
@@ -215,6 +216,7 @@ public final class ArchStruct {
         case .dr, .der: return g(Self.rR) != 0 ? 0 : g(Self.rD)
         case .regs: return g(Self.rINIT) != 0 ? g(Self.rSET) : g(Self.rIN_)
         case .reg, .rg: return g(Self.rINIT) != 0 ? 0 : g(Self.rD)
+        case .rec: return g(Self.rBS)
         case .jk: return g(Self.rR) != 0 ? 0 : (st != 0 ? (~g(Self.rK) & 1) : g(Self.rJ))
         case .ter: return g(Self.rR) != 0 ? 0 : st ^ g(Self.rT)
         case .ler: return (g(Self.rR) != 0 || g(Self.rL) != 0) ? g(Self.rD) : st

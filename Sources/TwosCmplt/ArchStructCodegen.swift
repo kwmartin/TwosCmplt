@@ -89,7 +89,7 @@ extension ArchStruct {
             for j in 0..<c.nOut {
                 let e: String
                 switch ro[j] {
-                case Self.oQP: e = "q"
+                case Self.oQP, Self.oDAT, Self.oDATA: e = "q"
                 case Self.oQN: e = c.kind == .regs ? "~q & \((1 << c.wQP) - 1)" : "~q & 1"
                 default: preconditionFailure("\(iname): sequential output role \(ro[j])")
                 }
