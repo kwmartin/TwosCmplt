@@ -3,7 +3,7 @@
 #   task_progress.sh start FILE "STEP:MIN" ...   plan (step names, estimated minutes) and start time
 #   task_progress.sh step FILE K                 step K (1-based) starts now; the previous one is done
 #   task_progress.sh done FILE                   the task ended
-#   task_progress.sh watch FILE                  (the Monitor) one line a minute: elapsed, current step,
+#   task_progress.sh watch FILE                  (the Monitor) one line every 4 minutes: elapsed, current step,
 #                                                expected remaining and finish time, until done
 cmd=$1; f=$2; shift 2
 now() { date +%s; }
@@ -13,7 +13,7 @@ case $cmd in
   done)  echo "done $(now)" >> "$f" ;;
   watch)
     while :; do
-      sleep 60
+      sleep 240
       t=$(now); t0=$(awk '$1=="start"{print $2}' "$f")
       if grep -q '^done' "$f"; then
         echo "task done: $(( ($(awk '$1=="done"{print $2}' "$f") - t0) / 60 )) min in all"; exit 0

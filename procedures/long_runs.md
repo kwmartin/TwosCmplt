@@ -35,7 +35,7 @@ Designer, 2026-12-04:
    2026-11-26 and 2026-11-27 in the cnvrtViewDrw and CarrySave memories: "You forgot to add a timing harness to
    report progress"). Any task expected to take more than 4 minutes (writing code, a multi-step check, a batch of
    runs) starts with a table of its steps, each with an estimate, the total and the expected finish time, and gets a
-   reporting Monitor (global requirement) that prints once a minute: elapsed time, current step, expected time
+   reporting Monitor (global requirement) that prints every 4 minutes (240 s): elapsed time, current step, expected time
    remaining. At the end of each step, one line: that step's time, total elapsed, expected remaining. The Monitor
    reads a status file Claude updates at each step (`/home/Dropbox/programming/Swift/TwosCmplt/tools/task_progress.sh`, section 3).
 
@@ -71,7 +71,7 @@ unit; a stack sampler or profiler).
 
 - Task progress (rule 7): `tools/task_progress.sh start FILE "STEP:MIN" ...` writes the plan and start time to
   FILE; `tools/task_progress.sh step FILE K` marks step K started (and the previous one done);
-  `tools/task_progress.sh watch FILE` (the Monitor's command) prints one line a minute: elapsed, current step,
+  `tools/task_progress.sh watch FILE` (the Monitor's command) prints one line every 4 minutes (240 s): elapsed, current step,
   expected remaining (estimates of the steps left, or the current step's overrun), until `... done FILE`.
 - Time per period of a timed run, by difference of two short runs (setup cancels):
   `.build/release/LdiRsntr4 --bitnet-timed 1` and `--bitnet-timed 3` (19 and 21 periods; 2026-12-04: 6.0 s and
