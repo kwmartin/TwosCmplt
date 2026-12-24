@@ -24,7 +24,7 @@ struct LeafJ: Decodable {
   let name: String; let flop: Bool; let type: Int; let ins: [Int]; let outs: [Int]; let pol: [Int]
   let tcq: [[Double?]]; let cl: [Double]; let meanCl: Double?; let sym: String
 }
-struct PeriodJ: Decodable { let a: [Int]; let b: [Int]; let t: [Double?]; let sa: Int; let sb: Int }
+struct PeriodJ: Decodable { let a: [String]; let b: [String]; let t: [Double?]; let sa: Int; let sb: Int }
 struct F3J: Decodable { let name: String; let nets: [Int] }
 struct Req: Decodable {
   let per: Double; let hv2: Double; let nNets: Int; let netNames: [String]; let load: [Double]; let const: [[Int]]
@@ -204,11 +204,22 @@ final class Sim {
     return s
   }
 
-  func setInputs(_ vals: [Int], _ h: Int) {
+  /// A bus value given as hex text, as 64-bit words, the lowest first: a bus may have any width.
+  static func words(_ hex: String) -> [UInt64] {
+    var out: [UInt64] = [], rest = Substring(hex)
+    while !rest.isEmpty {
+      guard let w = UInt64(rest.suffix(16), radix: 16) else { fatalError("input value \(hex): not a hex number") }
+      out.append(w); rest = rest.dropLast(16)
+    }
+    return out
+  }
+
+  func setInputs(_ hex: [String], _ h: Int) {
+    let vals = hex.map(Self.words)
     for i in 0..<nNets { v[i] = 0 }
     for c in r.const { v[c[0]] = UInt8(c[1]) }
     for x in r.inputs {
-      v[x[0]] = x[3] == 1 ? UInt8(h) : UInt8((vals[x[1]] >> x[2]) & 1)
+      v[x[0]] = x[3] == 1 ? UInt8(h) : (x[2] >> 6) < vals[x[1]].count ? UInt8((vals[x[1]][x[2] >> 6] >> UInt64(x[2] & 63)) & 1) : 0
     }
   }
 
@@ -250,7 +261,7 @@ final class Sim {
 
   func endPowerUpHalf() { swap(&v, &old) }
 
-  func powerUp(_ vals: [Int]) throws {
+  func powerUp(_ vals: [String]) throws {
     for h in 0..<2 {
       setInputs(vals, h)
       for li in 0..<nLeaves {
@@ -301,7 +312,7 @@ final class Sim {
     return atLoad(g.dly + k * g.nL, g.loads, g.nL, mx)
   }
 
-  func half(_ vals: [Int], _ tin: [Double?], _ h: Int) throws {
+  func half(_ vals: [String], _ tin: [Double?], _ h: Int) throws {
     let tStart = h == 0 ? 0.0 : per / 2
     setInputs(vals, h)
     halfId += 1; tList.removeAll(keepingCapacity: true)

@@ -12,13 +12,22 @@ public final class ArchStruct {
     public typealias Bits = [UInt8]
 
     // ---- arch_netlist.py lines 173-176, 294-297 ----
-    static let std28 = URL(fileURLWithPath: "/home/martin/.xschem/verilogParse/lib/std28_lib")
+    /// The cell library: the environment variable TWOSCMLTPLIB_STD28, else std28_lib beside this package (a DigRepo
+    /// copy), else the designer's. The Julia and Rust ports use the same rule.
+    static let std28: URL = {
+        if let e = ProcessInfo.processInfo.environment["TWOSCMLTPLIB_STD28"], !e.isEmpty { return URL(fileURLWithPath: e) }
+        var beside = URL(fileURLWithPath: #filePath)
+        for _ in 0..<4 { beside.deleteLastPathComponent() }     // ArchStruct.swift, TwosCmplt, Sources, the package
+        beside.appendPathComponent("std28_lib")
+        if FileManager.default.fileExists(atPath: beside.path) { return beside }
+        return URL(fileURLWithPath: "/home/martin/.xschem/verilogParse/lib/std28_lib")
+    }()
     static let SUPPLY = "VDD,VSS"
-    static let SEQ: Set<String> = ["dx", "dr", "regs", "reg", "jk", "der", "ter", "rg", "ler", "rec"]
-    static let CLEAR: [String: String] = ["dr": "R", "der": "R", "ter": "R", "rg": "INIT", "reg": "INIT", "jk": "R"]
+    static let SEQ: Set<String> = ["dx", "dr", "regs", "reg", "jk", "der", "ter", "tdr", "rg", "ler", "rec"]
+    static let CLEAR: [String: String] = ["dr": "R", "der": "R", "ter": "R", "tdr": "R", "rg": "INIT", "reg": "INIT", "jk": "R"]
     static let ALOAD: [String: (String, String)] = ["dx": ("INIT", "D0"), "regs": ("INIT", "SET_"), "ler": ("R", "D")]
     static let CLOCK: [String: String] = ["ler": "CLK", "dx": "CLK", "dr": "CLK", "regs": "CLK", "reg": "CLK", "jk": "CLK",
-                                          "der": "CP", "ter": "CP", "rg": "CLK", "rec": "CLK"]
+                                          "der": "CP", "ter": "CP", "tdr": "CP", "rg": "CLK", "rec": "CLK"]
     nonisolated(unsafe) static var cache: [String: ArchStruct] = [:]
 
     // ---- YAML helpers ----
@@ -106,12 +115,12 @@ public final class ArchStruct {
     // writes (output roles), resolved once before the simulation. The two's complement operations are Python's,
     // expression for expression (`model`, `seqOut`, `seqNext`).
     typealias P = [String: Int]
-    enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, dtct_zero, mux, reg, jk, xnor2, nand2, nor2, se2diff, der, ter, rg,
+    enum K: String, CaseIterable { case xor3, maj3, xor2, buf, inv, tilo, tihi, dtct_zero, mux, reg, jk, xnor2, nand2, nor2, se2diff, dbuf, der, ter, tdr, rg,
                      rec, dx, ler, dr, regs, csa_a3, csa_a2s1, csa_a2s1e, cla, inc, lut }
     static let INROLES = ["A", "B", "C", "ENBL", "E", "IN", "D", "S", "SL", "INIT", "D0", "R", "SET_", "IN_", "K", "J", "T",
-                          "L", "CI", "INC", "BS"]
+                          "L", "CI", "INC", "BS", "LI", "DP", "DN"]
     static let rA = 0, rB = 1, rC = 2, rENBL = 3, rE = 4, rIN = 5, rD = 6, rS = 7, rSL = 8, rINIT = 9, rD0 = 10, rR = 11,
-               rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19, rBS = 20
+               rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19, rBS = 20, rLI = 21, rDP = 22, rDN = 23
     static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN", "ZERO"]
     static let oOUT = 0, oO = 1, oSUM = 2, oCRY = 3, oS = 4, oCO = 5, oG = 6, oP = 7, oQP = 8, oQN = 9, oOUTP = 10,
                oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14, oZERO = 15
@@ -122,7 +131,7 @@ public final class ArchStruct {
         case .dtct_zero: return [oZERO]
         case .mux: return [oOUT, oO]
         case .reg, .rg: return [oQP]
-        case .jk, .der, .ter, .dx, .ler, .dr, .regs: return [oQP, oQN]
+        case .jk, .der, .ter, .tdr, .dbuf, .dx, .ler, .dr, .regs: return [oQP, oQN]
         case .se2diff: return [oOUTP, oOUTN]
         case .rec: return [oDAT, oDATA]
         case .csa_a3, .csa_a2s1, .csa_a2s1e: return [oSUM, oCRY]
@@ -167,7 +176,8 @@ public final class ArchStruct {
             if ri[Self.rD] >= 0 { o[c.muxOut] = (p(Self.rD) >> (sel * c.wOut)) & ((1 << c.wOut) - 1) }
             else { o[c.muxOut] = pv[tab[c.dIdxBase + sel]] }
         case .reg, .rg: o[Self.oQP] = p(Self.rD)
-        case .jk, .ter: o[Self.oQP] = 0; o[Self.oQN] = 1
+        case .jk, .ter, .tdr: o[Self.oQP] = 0; o[Self.oQN] = 1
+        case .dbuf: o[Self.oQP] = p(Self.rDP); o[Self.oQN] = p(Self.rDN)      // DG_DIFF_BFR
         case .xnor2: o[Self.oOUT] = ~(p(Self.rA) ^ p(Self.rB)) & 1
         case .nand2: o[Self.oOUT] = ~(p(Self.rA) & p(Self.rB)) & 1
         case .nor2: o[Self.oOUT] = ~(p(Self.rA) | p(Self.rB)) & 1
@@ -219,6 +229,7 @@ public final class ArchStruct {
         case .rec: return g(Self.rBS)
         case .jk: return g(Self.rR) != 0 ? 0 : (st != 0 ? (~g(Self.rK) & 1) : g(Self.rJ))
         case .ter: return g(Self.rR) != 0 ? 0 : st ^ g(Self.rT)
+        case .tdr: return g(Self.rR) != 0 ? 0 : (g(Self.rL) != 0 ? g(Self.rLI) : st ^ g(Self.rT))   // DG_TDR_6X2
         case .ler: return (g(Self.rR) != 0 || g(Self.rL) != 0) ? g(Self.rD) : st
         default: preconditionFailure("\(c.kind) is not sequential")
         }
@@ -390,14 +401,18 @@ public final class ArchStruct {
         declare()
         insts = (y["instances"] as? [Any] ?? []).map { connect(Self.dict($0)) }
         if inputs.contains("CLK") { mainclk = ["CLK"] }
+        else if inputs.contains("CP") {                 // clocked by a differential pair: CP is its CLK, CN the complement
+            mainclk = ["CP"]
+            if inputs.contains("CN") { midclk = ["CN"] }
+        }
         for _ in 0..<4 {
             for it in insts {
                 let m = it.model
-                let src: (String, String)? = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : nil
+                let src: (String, String)? = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : m == "dbuf" ? ("DP", "QP") : nil
                 if let src, let ci = it.con[src.0], mainclk.contains(netName(ci[0][0])) {
                     for ch in it.con[src.1]! { mainclk.insert(netName(ch[0])) }
                 }
-                let inv: (String, String)? = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : nil
+                let inv: (String, String)? = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : m == "dbuf" ? ("DP", "QN") : nil
                 if let inv, let ci = it.con[inv.0], mainclk.contains(netName(ci[0][0])) {
                     for ch in it.con[inv.1]! { midclk.insert(netName(ch[0])) }
                 }
