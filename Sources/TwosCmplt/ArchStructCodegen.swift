@@ -146,7 +146,8 @@ extension ArchStruct {
                 }
             case .reg, .rg: o[Self.oQP] = P(Self.rD)
             case .jk, .ter, .tdr: o[Self.oQP] = "0"; o[Self.oQN] = "1"
-            case .dbuf: o[Self.oQP] = P(Self.rDP); o[Self.oQN] = P(Self.rDN)
+            case .dbuf:
+                o[Self.oQP] = P(Self.rDP); o[Self.oQN] = P(Self.rDN); o[Self.oOP] = P(Self.rDP); o[Self.oON] = P(Self.rDN)
             case .xnor2: o[Self.oOUT] = "~(\(P(Self.rA)) ^ \(P(Self.rB))) & 1"
             case .nand2: o[Self.oOUT] = "~(\(P(Self.rA)) & \(P(Self.rB))) & 1"
             case .nor2: o[Self.oOUT] = "~(\(P(Self.rA)) | \(P(Self.rB))) & 1"

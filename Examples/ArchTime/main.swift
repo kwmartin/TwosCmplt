@@ -236,6 +236,7 @@ final class Sim {
       case 0: qq = p[ins[ft.pD]]
       case 1: qq = qq ^ p[ins[ft.pT]]
       case 2: qq = p[ins[ft.pL]] != 0 ? p[ins[ft.pD]] : qq
+      case 4: qq = p[ins[ft.pL]] != 0 ? p[ins[ft.pD]] : qq ^ p[ins[ft.pT]]   // load_toggle
       default: qq = qq != 0 ? (p[ins[ft.pK]] ^ 1) : p[ins[ft.pJ]]   // jk: Q ? ~K : J (lib/tp_sim.py NEXT)
       }
       if ft.clr >= 0 && atEdge(ins[ft.clr]) != 0 { qq = 0 }

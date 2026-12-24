@@ -121,9 +121,9 @@ public final class ArchStruct {
                           "L", "CI", "INC", "BS", "LI", "DP", "DN"]
     static let rA = 0, rB = 1, rC = 2, rENBL = 3, rE = 4, rIN = 5, rD = 6, rS = 7, rSL = 8, rINIT = 9, rD0 = 10, rR = 11,
                rSET = 12, rIN_ = 13, rK = 14, rJ = 15, rT = 16, rL = 17, rCI = 18, rINC = 19, rBS = 20, rLI = 21, rDP = 22, rDN = 23
-    static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN", "ZERO"]
+    static let OUTROLES = ["OUT", "O", "SUM", "CRY", "S", "CO", "G", "P", "QP", "QN", "OUTP", "OUTN", "DAT_BS", "DATA", "PN", "ZERO", "OP", "ON"]
     static let oOUT = 0, oO = 1, oSUM = 2, oCRY = 3, oS = 4, oCO = 5, oG = 6, oP = 7, oQP = 8, oQN = 9, oOUTP = 10,
-               oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14, oZERO = 15
+               oOUTN = 11, oDAT = 12, oDATA = 13, oPN = 14, oZERO = 15, oOP = 16, oON = 17
     /// The output roles each model gives (Python: the keys of its result dict).
     static func gives(_ k: K) -> Set<Int> {
         switch k {
@@ -131,7 +131,8 @@ public final class ArchStruct {
         case .dtct_zero: return [oZERO]
         case .mux: return [oOUT, oO]
         case .reg, .rg: return [oQP]
-        case .jk, .der, .ter, .tdr, .dbuf, .dx, .ler, .dr, .regs: return [oQP, oQN]
+        case .jk, .der, .ter, .tdr, .dx, .ler, .dr, .regs: return [oQP, oQN]
+        case .dbuf: return [oQP, oQN, oOP, oON]
         case .se2diff: return [oOUTP, oOUTN]
         case .rec: return [oDAT, oDATA]
         case .csa_a3, .csa_a2s1, .csa_a2s1e: return [oSUM, oCRY]
@@ -177,7 +178,7 @@ public final class ArchStruct {
             else { o[c.muxOut] = pv[tab[c.dIdxBase + sel]] }
         case .reg, .rg: o[Self.oQP] = p(Self.rD)
         case .jk, .ter, .tdr: o[Self.oQP] = 0; o[Self.oQN] = 1
-        case .dbuf: o[Self.oQP] = p(Self.rDP); o[Self.oQN] = p(Self.rDN)      // DG_DIFF_BFR
+        case .dbuf: o[Self.oQP] = p(Self.rDP); o[Self.oQN] = p(Self.rDN); o[Self.oOP] = p(Self.rDP); o[Self.oON] = p(Self.rDN)   // DG_DIFF_BFR
         case .xnor2: o[Self.oOUT] = ~(p(Self.rA) ^ p(Self.rB)) & 1
         case .nand2: o[Self.oOUT] = ~(p(Self.rA) & p(Self.rB)) & 1
         case .nor2: o[Self.oOUT] = ~(p(Self.rA) | p(Self.rB)) & 1
@@ -229,7 +230,7 @@ public final class ArchStruct {
         case .rec: return g(Self.rBS)
         case .jk: return g(Self.rR) != 0 ? 0 : (st != 0 ? (~g(Self.rK) & 1) : g(Self.rJ))
         case .ter: return g(Self.rR) != 0 ? 0 : st ^ g(Self.rT)
-        case .tdr: return g(Self.rR) != 0 ? 0 : (g(Self.rL) != 0 ? g(Self.rLI) : st ^ g(Self.rT))   // DG_TDR_6X2
+        case .tdr: return g(Self.rR) != 0 ? 0 : (g(Self.rL) != 0 ? g(ri[Self.rLI] >= 0 ? Self.rLI : Self.rD) : st ^ g(Self.rT))   // DG_TDR_6X2
         case .ler: return (g(Self.rR) != 0 || g(Self.rL) != 0) ? g(Self.rD) : st
         default: preconditionFailure("\(c.kind) is not sequential")
         }
@@ -408,11 +409,11 @@ public final class ArchStruct {
         for _ in 0..<4 {
             for it in insts {
                 let m = it.model
-                let src: (String, String)? = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : m == "dbuf" ? ("DP", "QP") : nil
+                let src: (String, String)? = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : m == "dbuf" ? ("DP", it.con["QP"] != nil ? "QP" : "OP") : nil
                 if let src, let ci = it.con[src.0], mainclk.contains(netName(ci[0][0])) {
                     for ch in it.con[src.1]! { mainclk.insert(netName(ch[0])) }
                 }
-                let inv: (String, String)? = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : m == "dbuf" ? ("DP", "QN") : nil
+                let inv: (String, String)? = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : m == "dbuf" ? ("DP", it.con["QN"] != nil ? "QN" : "ON") : nil
                 if let inv, let ci = it.con[inv.0], mainclk.contains(netName(ci[0][0])) {
                     for ch in it.con[inv.1]! { midclk.insert(netName(ch[0])) }
                 }
