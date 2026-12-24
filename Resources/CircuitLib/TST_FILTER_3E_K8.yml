@@ -1,135 +1,136 @@
 kind: verilog
 module: TST_FILTER_3E_K8
 params:
-  - kind: Int
-    name: delay
-    value: 5
-  - kind: str
+-   kind: str
     name: circuit
     value: sync
+-   kind: Int
+    name: delay
+    value: 5
 io_ports:
-  - kind: Wire
+-   kind: Wire
     name: OUT
     direct: 'Output:'
     signed: 'False'
     width:
-      - kind: int
+    -   kind: int
         value: 23
-      - kind: int
+    -   kind: int
         value: 0
-  - kind: Wire
+-   kind: Wire
     name: DATA_OUT
     direct: 'Output:'
     signed: 'False'
     width:
-      - kind: int
+    -   kind: int
         value: 23
-      - kind: int
+    -   kind: int
         value: 0
-  - kind: Wire
+-   kind: Wire
     name: X
     direct: 'Input:'
     signed: 'False'
     width:
-      - kind: int
+    -   kind: int
         value: 23
-      - kind: int
+    -   kind: int
         value: 0
-  - kind: Wire
+-   kind: Wire
     name: CLK
     direct: 'Input:'
     signed: 'False'
-  - kind: Wire
+-   kind: Wire
     name: INIT
     direct: 'Input:'
     signed: 'False'
-  - kind: Wire
+-   kind: Wire
     name: VDD
     direct: 'Input:'
     signed: 'False'
-  - kind: Wire
+-   kind: Wire
     name: VSS
     direct: 'Input:'
     signed: 'False'
 decls: []
 behav_blcks:
-  - kind: sync
+-   kind: sync
     name: DUT
     module: FILTER_3E_K8
     params:
-      - kind: str
+    -   kind: str
         value: sync
         name: circuit
     ports:
-      - port: None
+    -   port: None
         node:
             kind: slice
             name: X
             sgmnts:
-              - kind: int
+            -   kind: int
                 value: 23
-              - kind: int
+            -   kind: int
                 value: 0
-      - port: None
+    -   port: None
         node:
             kind: ident
             name: INIT
-      - port: None
+    -   port: None
         node:
             kind: ident
             name: CLK
-      - port: None
+    -   port: None
         node:
             kind: slice
             name: OUT
             sgmnts:
-              - kind: int
+            -   kind: int
                 value: 23
-              - kind: int
+            -   kind: int
                 value: 0
-      - port: None
+    -   port: None
         node:
             kind: concat
             sgmnts:
-              - kind: ident
+            -   kind: ident
                 name: VDD
-              - kind: ident
+            -   kind: ident
                 name: VSS
-  - kind: sync
+-   kind: sync
     name: BS24
     module: OUT_BUS24
     params:
-      - kind: str
+    -   kind: str
         value: sync
         name: circuit
     ports:
-      - port: None
+    -   port: None
         node:
             kind: slice
             name: OUT
             sgmnts:
-              - kind: int
+            -   kind: int
                 value: 23
-              - kind: int
+            -   kind: int
                 value: 0
-      - port: None
+    -   port: None
         node:
             kind: slice
             name: DATA_OUT
             sgmnts:
-              - kind: int
+            -   kind: int
                 value: 23
-              - kind: int
+            -   kind: int
                 value: 0
-      - port: None
+    -   port: None
         node:
             kind: ident
             name: CLK
-      - port: None
+    -   port: None
         node:
             kind: concat
             sgmnts:
-              - kind: ident
+            -   kind: ident
                 name: VDD
-              - kind: ident
+            -   kind: ident
                 name: VSS
+
