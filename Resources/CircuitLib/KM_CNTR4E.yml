@@ -9,19 +9,7 @@ params:
     value: 5
 io_ports:
 -   kind: Wire
-    name: CNT
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: COUT
-    direct: 'Output:'
-    signed: 'False'
--   kind: Wire
-    name: CP
-    direct: 'Input:'
-    signed: 'False'
--   kind: Wire
-    name: CN
+    name: L
     direct: 'Input:'
     signed: 'False'
 -   kind: Wire
@@ -34,13 +22,30 @@ io_ports:
     -   kind: int
         value: 0
 -   kind: Wire
+    name: CNT
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
     name: INIT
     direct: 'Input:'
     signed: 'False'
 -   kind: Wire
-    name: L
+    name: CP
     direct: 'Input:'
     signed: 'False'
+-   kind: Wire
+    name: CN
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: QP
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 3
+    -   kind: int
+        value: 0
 -   kind: Wire
     name: QN
     direct: 'Output:'
@@ -51,14 +56,9 @@ io_ports:
     -   kind: int
         value: 0
 -   kind: Wire
-    name: QP
+    name: COUT
     direct: 'Output:'
     signed: 'False'
-    width:
-    -   kind: int
-        value: 3
-    -   kind: int
-        value: 0
 -   kind: Wire
     name: VDD
     direct: 'Input:'
