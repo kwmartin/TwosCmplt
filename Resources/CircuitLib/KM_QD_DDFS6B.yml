@@ -1,0 +1,201 @@
+kind: verilog
+module: KM_QD_DDFS6B
+params:
+-   kind: str
+    name: circuit
+    value: sync
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 1
+    -   kind: int
+        value: 4
+-   kind: Wire
+    name: COS
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 20
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: FRQ
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 33
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: SIN
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 20
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Wire
+        name: CSADDR
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 17
+            -   kind: int
+                value: 0
+        length: []
+-   -   kind: Wire
+        name: SNADDR
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 17
+            -   kind: int
+                value: 0
+        length: []
+behav_blcks:
+-   kind: subcirc
+    name: ACCM0
+    module: KM_QDACCUM6
+    params:
+    -   kind: str
+        value: sync
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: bit
+            name: CLK
+            sgmnts:
+            - 1
+    -   port: None
+        node:
+            kind: slice
+            name: FRQ
+            sgmnts:
+            -   kind: int
+                value: 33
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: slice
+            name: CSADDR
+            sgmnts:
+            -   kind: int
+                value: 17
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: SNADDR
+            sgmnts:
+            -   kind: int
+                value: 17
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+-   kind: async
+    name: QD_GNRT
+    module: KM_QD_GNRT6B
+    params:
+    -   kind: str
+        value: async
+        name: circuit
+    ports:
+    -   port: None
+        node:
+            kind: slice
+            name: SNADDR
+            sgmnts:
+            -   kind: int
+                value: 17
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: CSADDR
+            sgmnts:
+            -   kind: int
+                value: 17
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: ident
+            name: INIT
+    -   port: None
+        node:
+            kind: slice
+            name: CLK
+            sgmnts:
+            -   kind: int
+                value: 1
+            -   kind: int
+                value: 4
+    -   port: None
+        node:
+            kind: slice
+            name: COS
+            sgmnts:
+            -   kind: int
+                value: 20
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: slice
+            name: SIN
+            sgmnts:
+            -   kind: int
+                value: 20
+            -   kind: int
+                value: 0
+    -   port: None
+        node:
+            kind: concat
+            sgmnts:
+            -   kind: ident
+                name: VDD
+            -   kind: ident
+                name: VSS
+

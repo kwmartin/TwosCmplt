@@ -1,0 +1,64 @@
+kind: verilog
+module: DG_BUF80_1X1
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   name: IN
+    direct: Input
+-   name: OUT
+    direct: Output
+-   name: VDD
+    direct: Input
+-   name: VSS
+    direct: Input
+decls:
+-   -   kind: Input
+        name: IN
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: VDD
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+    -   kind: Input
+        name: VSS
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+-   -   kind: Output
+        name: OUT
+        signed: 'False'
+        width:
+        - 0
+        - 0
+        length: []
+behav_blcks:
+-   kind: gate
+    name: bfr1
+    gate: buf
+    ports:
+    - OUT
+    - IN
+    delay:
+    -   kind: bexpr
+        oper: 'Times:'
+        args:
+        -   kind: float
+            value: 18.2
+        -   kind: float
+            value: 1.0
+        name: None
+

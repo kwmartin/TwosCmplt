@@ -59,6 +59,17 @@ decls:
           - 0
           - 0
         length: []
+  -   - kind: Wire
+        name: __concat_BS24_0_0
+        signed: 'False'
+        width:
+            kind: width
+            width:
+              - kind: int
+                value: 23
+              - kind: int
+                value: 0
+        length: []
 behav_blcks:
   - kind: subcirc
     name: DUT
@@ -130,99 +141,7 @@ behav_blcks:
       - port: None
         node:
             kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: Z
-      - port: None
-        node:
-            kind: ident
-            name: ON
-      - port: None
-        node:
-            kind: ident
-            name: OP
+            name: __concat_BS24_0_0
       - port: None
         node:
             kind: slice
@@ -244,3 +163,58 @@ behav_blcks:
                 name: VDD
               - kind: ident
                 name: VSS
+  - kind: assign
+    lvalue:
+        kind: ident
+        name: __concat_BS24_0_0
+    rvalue:
+        concats:
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: Z
+          - kind: ident
+            name: ON
+          - kind: ident
+            name: OP
+    delay: 0

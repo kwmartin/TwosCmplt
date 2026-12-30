@@ -1,0 +1,74 @@
+kind: verilog
+module: CONCAT20
+params:
+-   kind: str
+    name: circuit
+    value: sync
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: IN
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Reg
+        name: BS
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+behav_blcks:
+-   kind: initial
+    stmnts:
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: BS
+        rvalue:
+            kind: int
+            value: 0
+-   kind: always
+    onlyif:
+    -   edge: negedge
+        node: CLK
+    stmnts:
+    -   kind: noblckst
+        lvalue:
+            kind: ident
+            name: BS
+        rvalue:
+            kind: ident
+            name: IN
+    -   kind: ifst
+        cmpr_expr:
+            kind: cmpr_int
+            arg:
+                kind: int
+                value: 0
+        iftrue:
+        -   kind: syscall
+            name: display
+            value:
+            -   kind: str
+                value: 'BTime: %t, at negedge CLK: BS: %05x'
+            -   kind: sys_rltm
+                name: realtime
+            -   kind: ident
+                name: BS
+

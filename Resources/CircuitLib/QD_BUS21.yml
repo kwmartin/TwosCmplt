@@ -1,0 +1,152 @@
+kind: verilog
+module: QD_BUS21
+params:
+-   kind: str
+    name: circuit
+    value: sync
+-   kind: str
+    name: FILENAME
+    value: qdOut.dat
+-   kind: int
+    name: OFF_TIME
+    value: 8000
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: RL
+    direct: 'Input:'
+    signed: 'True'
+    width:
+    -   kind: int
+        value: 20
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: QD
+    direct: 'Input:'
+    signed: 'True'
+    width:
+    -   kind: int
+        value: 20
+    -   kind: int
+        value: 0
+-   kind: Reg
+    name: DATA
+    direct: 'Output:'
+    signed: 'True'
+    width:
+    -   kind: int
+        value: 20
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Integer
+        name: pout_file
+        signed: integer
+        width:
+        -   kind: int
+            value: 31
+        -   kind: int
+            value: 0
+behav_blcks:
+-   kind: initial
+    stmnts:
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: DATA
+        rvalue:
+            kind: int
+            value: 21'h0F0F
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: pout_file
+        rvalue:
+            kind: syscall
+            name: fopen
+            value:
+            -   kind: ident
+                name: FILENAME
+            -   kind: str
+                value: w
+    -   kind: ifst
+        cmpr_expr:
+            kind: cmpr_expr
+            oper: 'BEq:'
+            args:
+            -   kind: ident
+                name: pout_file
+            -   kind: int
+                value: 0
+        iftrue:
+        -   kind: syscall
+            name: display
+            value:
+            -   kind: str
+                value: 'QD_BUS21: %s could not be opened'
+            -   kind: ident
+                name: FILENAME
+-   kind: always
+    onlyif:
+    -   edge: negedge
+        node: CLK
+    stmnts:
+    -   kind: noblckst
+        lvalue:
+            kind: ident
+            name: DATA
+        rvalue:
+            kind: ident
+            name: QD
+    -   kind: ifst
+        cmpr_expr:
+            kind: cmpr_expr
+            oper: 'BLand:'
+            args:
+            -   kind: cmpr_expr
+                oper: 'BNotEq:'
+                args:
+                -   kind: ident
+                    name: pout_file
+                -   kind: int
+                    value: 0
+            -   kind: cmpr_expr
+                oper: 'BGreaterEq:'
+                args:
+                -   kind: sys_tm
+                    name: time
+                -   kind: ident
+                    name: OFF_TIME
+        iftrue:
+        -   kind: syscall
+            name: fdisplay
+            value:
+            -   kind: ident
+                name: pout_file
+            -   kind: str
+                value: '%0d %0d'
+            -   kind: ident
+                name: RL
+            -   kind: ident
+                name: QD
+        -   kind: syscall
+            name: fflush
+            value:
+            -   kind: ident
+                name: pout_file
+
