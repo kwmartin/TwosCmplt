@@ -191,8 +191,11 @@ class LabelEdit(QLineEdit):
 class ValueEditDialog(QDialog):
     """Dialog to set the value of a multi-bit segment (or promote a 1-bit signal)."""
 
-    def __init__(self, signal_name: str, current_value: int, nbits: int, parent=None):
+    def __init__(self, signal_name: str, current_value: int, nbits: int, parent=None,
+                 declared_bits: int | None = None):
         super().__init__(parent)
+        self.signal_name = signal_name
+        self.declared_bits = declared_bits      # the width in the specs' Signals section: larger values are refused
         self.setWindowTitle("Set Segment Value")
         self.setModal(True)
         self.result_value: int | None = None
@@ -260,6 +263,10 @@ class ValueEditDialog(QDialog):
             if value < 0:
                 raise ValueError("value must be non-negative")
             nbits = self._bits_from_literal(text)
+            if self.declared_bits is not None and value.bit_length() > self.declared_bits:
+                top = (1 << self.declared_bits) - 1
+                raise ValueError(f"{self.signal_name} has {self.declared_bits} bit"
+                                 f"{'s' if self.declared_bits != 1 else ''}: the largest value is {top} ({hex(top)})")
             self.result_value = value
             self.result_nbits = nbits
             self.accept()
@@ -954,15 +961,19 @@ class WaveformCanvas(QWidget):
 
     def _open_value_dialog(self, wave: DigitalWaveRow, seg_index: int):
         self.current_action_key = None
+        declared = self._signal_nbits.get(wave.label_text)
         dlg = ValueEditDialog(
             wave.label_text,
             wave.segments[seg_index].value,
             wave.nbits,
             self.window(),
+            declared,
         )
         if dlg.exec() == QDialog.Accepted and dlg.result_value is not None:
             self._push_undo()
-            nbits = max(1, dlg.result_nbits)
+            # The declared width stays; without one, a longer literal widens the signal, a short one never
+            # narrows it (typing 0 made an 8-bit bus a 1-bit signal, 2026-12-30).
+            nbits = declared or max(wave.nbits, dlg.result_nbits)
             wave.nbits = nbits
             wave.segments[seg_index].value = _mask_to_nbits(dlg.result_value, nbits)
             self.clear_selection()
@@ -1341,7 +1352,7 @@ class WaveformCanvas(QWidget):
                     for j in range(i + 2, len(wave.segments)):
                         wave.segments[j].value = 1 - wave.segments[j - 1].value
                 else:
-                    new_value = old_value + 1
+                    new_value = _mask_to_nbits(old_value + 1, wave.nbits)
                     wave.segments.insert(i + 1, Segment(t, old_end, new_value))
                 self.normalize_segments(wave)
                 self.update()
@@ -1468,6 +1479,21 @@ class WaveformCanvas(QWidget):
             return
 
         self.press_wave = None
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent):
+        """Double-click a segment of a bus: set its value, as v + click does."""
+        pos = event.position().toPoint()
+        wave = self.wave_at(pos)
+        if (event.button() == Qt.LeftButton and event.modifiers() == Qt.NoModifier
+                and self.current_action_key is None and pos.x() >= self.waveform_left_x()
+                and isinstance(wave, DigitalWaveRow) and wave.editable and wave.nbits > 1):
+            t = self.x_to_time(pos.x())
+            for idx, seg in enumerate(wave.segments):
+                if seg.start <= t < seg.end:
+                    self._open_value_dialog(wave, idx)
+                    break
+            return
+        self.mousePressEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent):
         pos = event.position().toPoint()

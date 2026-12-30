@@ -80,9 +80,9 @@ Editing operations:
 
 | Action | Method |
 |---|---|
-| Add an edge | Hold **Shift** and click, or hold the **a** key and click |
+| Add an edge | Hold **Alt** and click, or hold the **a** key and click |
 | Delete an edge | Hold **Ctrl** and click the edge, or hold the **d** key and click the edge |
-| Set segment value (multi-bit) | Hold **v** and click the segment, then enter a Python integer literal |
+| Set segment value (multi-bit) | **Double-click** the segment, or hold **v** and click it, then type the value: `26`, `0x1A` or `0b11010`. A value too large for the signal's width is refused |
 | Invert a 1-bit waveform | Hold **t** and click the waveform |
 | Duplicate selected signal | **Ctrl+Shift+D** |
 | Generate counting sequence | **Wave → Generate Counting Sequence…** or **Count Sequence** button |
@@ -266,11 +266,12 @@ The default pattern is high (`1`) for the first CLK period and low (`0`) for the
 
 | Shortcut | Action |
 |---|---|
-| Shift + click | Add a transition edge at the clicked time |
+| Alt + click | Add a transition edge at the clicked time |
 | a (hold) + click | Add a transition edge at the clicked time |
 | Ctrl + click edge | Delete the edge at the clicked position |
 | d (hold) + click edge | Delete the edge at the clicked position |
-| v (hold) + click segment | Open the **Set Segment Value** dialog for that segment |
+| Double-click bus segment | Open the **Set Segment Value** dialog for that segment |
+| v (hold) + click segment | The same, also for a 1-bit signal |
 | t (hold) + click waveform | Invert all values of a 1-bit waveform |
 | Ctrl+Shift+D | Duplicate the selected signal |
 | (menu / button) | Generate Counting Sequence… — open the counting-sequence generator |
