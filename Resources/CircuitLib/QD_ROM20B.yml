@@ -1,0 +1,2767 @@
+kind: verilog
+module: QD_ROM20B
+params:
+-   kind: str
+    name: circuit
+    value: async
+-   kind: Int
+    name: delay
+    value: 5
+io_ports:
+-   kind: Wire
+    name: ADDR
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 7
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: ADDQ
+    direct: 'Input:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 7
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: INIT
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: CLK
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Reg
+    name: DATR
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Reg
+    name: DATQ
+    direct: 'Output:'
+    signed: 'False'
+    width:
+    -   kind: int
+        value: 19
+    -   kind: int
+        value: 0
+-   kind: Wire
+    name: VDD
+    direct: 'Input:'
+    signed: 'False'
+-   kind: Wire
+    name: VSS
+    direct: 'Input:'
+    signed: 'False'
+decls:
+-   -   kind: Reg
+        name: rom
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length:
+        -   kind: length
+            value:
+            -   kind: int
+                value: 0
+            -   kind: int
+                value: 255
+-   -   kind: Reg
+        name: R1
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+    -   kind: Reg
+        name: Q1
+        signed: 'False'
+        width:
+            kind: width
+            width:
+            -   kind: int
+                value: 19
+            -   kind: int
+                value: 0
+        length: []
+behav_blcks:
+-   kind: initial
+    stmnts:
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: R1
+        rvalue:
+            kind: int
+            value: 0
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: DATR
+        rvalue:
+            kind: int
+            value: 0
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: Q1
+        rvalue:
+            kind: int
+            value: 0
+    -   kind: blckst
+        lvalue:
+            kind: ident
+            name: DATQ
+        rvalue:
+            kind: int
+            value: 0
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 0
+        rvalue:
+            kind: int
+            value: 20'd0
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 1
+        rvalue:
+            kind: int
+            value: 20'd6433
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 2
+        rvalue:
+            kind: int
+            value: 20'd12867
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 3
+        rvalue:
+            kind: int
+            value: 20'd19300
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 4
+        rvalue:
+            kind: int
+            value: 20'd25733
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 5
+        rvalue:
+            kind: int
+            value: 20'd32164
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 6
+        rvalue:
+            kind: int
+            value: 20'd38595
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 7
+        rvalue:
+            kind: int
+            value: 20'd45024
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 8
+        rvalue:
+            kind: int
+            value: 20'd51451
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 9
+        rvalue:
+            kind: int
+            value: 20'd57876
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 10
+        rvalue:
+            kind: int
+            value: 20'd64299
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 11
+        rvalue:
+            kind: int
+            value: 20'd70720
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 12
+        rvalue:
+            kind: int
+            value: 20'd77138
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 13
+        rvalue:
+            kind: int
+            value: 20'd83553
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 14
+        rvalue:
+            kind: int
+            value: 20'd89965
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 15
+        rvalue:
+            kind: int
+            value: 20'd96373
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 16
+        rvalue:
+            kind: int
+            value: 20'd102778
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 17
+        rvalue:
+            kind: int
+            value: 20'd109179
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 18
+        rvalue:
+            kind: int
+            value: 20'd115576
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 19
+        rvalue:
+            kind: int
+            value: 20'd121968
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 20
+        rvalue:
+            kind: int
+            value: 20'd128356
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 21
+        rvalue:
+            kind: int
+            value: 20'd134740
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 22
+        rvalue:
+            kind: int
+            value: 20'd141118
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 23
+        rvalue:
+            kind: int
+            value: 20'd147490
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 24
+        rvalue:
+            kind: int
+            value: 20'd153858
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 25
+        rvalue:
+            kind: int
+            value: 20'd160219
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 26
+        rvalue:
+            kind: int
+            value: 20'd166574
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 27
+        rvalue:
+            kind: int
+            value: 20'd172923
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 28
+        rvalue:
+            kind: int
+            value: 20'd179266
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 29
+        rvalue:
+            kind: int
+            value: 20'd185602
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 30
+        rvalue:
+            kind: int
+            value: 20'd191931
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 31
+        rvalue:
+            kind: int
+            value: 20'd198252
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 32
+        rvalue:
+            kind: int
+            value: 20'd204567
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 33
+        rvalue:
+            kind: int
+            value: 20'd210873
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 34
+        rvalue:
+            kind: int
+            value: 20'd217172
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 35
+        rvalue:
+            kind: int
+            value: 20'd223462
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 36
+        rvalue:
+            kind: int
+            value: 20'd229744
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 37
+        rvalue:
+            kind: int
+            value: 20'd236017
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 38
+        rvalue:
+            kind: int
+            value: 20'd242281
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 39
+        rvalue:
+            kind: int
+            value: 20'd248537
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 40
+        rvalue:
+            kind: int
+            value: 20'd254783
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 41
+        rvalue:
+            kind: int
+            value: 20'd261019
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 42
+        rvalue:
+            kind: int
+            value: 20'd267246
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 43
+        rvalue:
+            kind: int
+            value: 20'd273462
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 44
+        rvalue:
+            kind: int
+            value: 20'd279668
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 45
+        rvalue:
+            kind: int
+            value: 20'd285864
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 46
+        rvalue:
+            kind: int
+            value: 20'd292049
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 47
+        rvalue:
+            kind: int
+            value: 20'd298222
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 48
+        rvalue:
+            kind: int
+            value: 20'd304385
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 49
+        rvalue:
+            kind: int
+            value: 20'd310536
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 50
+        rvalue:
+            kind: int
+            value: 20'd316676
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 51
+        rvalue:
+            kind: int
+            value: 20'd322803
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 52
+        rvalue:
+            kind: int
+            value: 20'd328919
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 53
+        rvalue:
+            kind: int
+            value: 20'd335022
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 54
+        rvalue:
+            kind: int
+            value: 20'd341112
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 55
+        rvalue:
+            kind: int
+            value: 20'd347190
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 56
+        rvalue:
+            kind: int
+            value: 20'd353254
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 57
+        rvalue:
+            kind: int
+            value: 20'd359305
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 58
+        rvalue:
+            kind: int
+            value: 20'd365343
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 59
+        rvalue:
+            kind: int
+            value: 20'd371367
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 60
+        rvalue:
+            kind: int
+            value: 20'd377377
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 61
+        rvalue:
+            kind: int
+            value: 20'd383373
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 62
+        rvalue:
+            kind: int
+            value: 20'd389354
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 63
+        rvalue:
+            kind: int
+            value: 20'd395320
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 64
+        rvalue:
+            kind: int
+            value: 20'd401272
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 65
+        rvalue:
+            kind: int
+            value: 20'd407209
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 66
+        rvalue:
+            kind: int
+            value: 20'd413130
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 67
+        rvalue:
+            kind: int
+            value: 20'd419036
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 68
+        rvalue:
+            kind: int
+            value: 20'd424926
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 69
+        rvalue:
+            kind: int
+            value: 20'd430800
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 70
+        rvalue:
+            kind: int
+            value: 20'd436658
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 71
+        rvalue:
+            kind: int
+            value: 20'd442499
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 72
+        rvalue:
+            kind: int
+            value: 20'd448324
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 73
+        rvalue:
+            kind: int
+            value: 20'd454131
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 74
+        rvalue:
+            kind: int
+            value: 20'd459922
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 75
+        rvalue:
+            kind: int
+            value: 20'd465695
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 76
+        rvalue:
+            kind: int
+            value: 20'd471451
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 77
+        rvalue:
+            kind: int
+            value: 20'd477189
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 78
+        rvalue:
+            kind: int
+            value: 20'd482909
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 79
+        rvalue:
+            kind: int
+            value: 20'd488611
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 80
+        rvalue:
+            kind: int
+            value: 20'd494295
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 81
+        rvalue:
+            kind: int
+            value: 20'd499960
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 82
+        rvalue:
+            kind: int
+            value: 20'd505606
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 83
+        rvalue:
+            kind: int
+            value: 20'd511233
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 84
+        rvalue:
+            kind: int
+            value: 20'd516841
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 85
+        rvalue:
+            kind: int
+            value: 20'd522429
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 86
+        rvalue:
+            kind: int
+            value: 20'd527998
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 87
+        rvalue:
+            kind: int
+            value: 20'd533547
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 88
+        rvalue:
+            kind: int
+            value: 20'd539075
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 89
+        rvalue:
+            kind: int
+            value: 20'd544584
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 90
+        rvalue:
+            kind: int
+            value: 20'd550072
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 91
+        rvalue:
+            kind: int
+            value: 20'd555539
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 92
+        rvalue:
+            kind: int
+            value: 20'd560985
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 93
+        rvalue:
+            kind: int
+            value: 20'd566410
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 94
+        rvalue:
+            kind: int
+            value: 20'd571814
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 95
+        rvalue:
+            kind: int
+            value: 20'd577197
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 96
+        rvalue:
+            kind: int
+            value: 20'd582557
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 97
+        rvalue:
+            kind: int
+            value: 20'd587896
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 98
+        rvalue:
+            kind: int
+            value: 20'd593212
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 99
+        rvalue:
+            kind: int
+            value: 20'd598506
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 100
+        rvalue:
+            kind: int
+            value: 20'd603778
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 101
+        rvalue:
+            kind: int
+            value: 20'd609027
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 102
+        rvalue:
+            kind: int
+            value: 20'd614253
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 103
+        rvalue:
+            kind: int
+            value: 20'd619456
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 104
+        rvalue:
+            kind: int
+            value: 20'd624635
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 105
+        rvalue:
+            kind: int
+            value: 20'd629792
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 106
+        rvalue:
+            kind: int
+            value: 20'd634924
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 107
+        rvalue:
+            kind: int
+            value: 20'd640032
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 108
+        rvalue:
+            kind: int
+            value: 20'd645117
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 109
+        rvalue:
+            kind: int
+            value: 20'd650177
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 110
+        rvalue:
+            kind: int
+            value: 20'd655212
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 111
+        rvalue:
+            kind: int
+            value: 20'd660223
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 112
+        rvalue:
+            kind: int
+            value: 20'd665209
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 113
+        rvalue:
+            kind: int
+            value: 20'd670170
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 114
+        rvalue:
+            kind: int
+            value: 20'd675106
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 115
+        rvalue:
+            kind: int
+            value: 20'd680016
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 116
+        rvalue:
+            kind: int
+            value: 20'd684901
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 117
+        rvalue:
+            kind: int
+            value: 20'd689760
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 118
+        rvalue:
+            kind: int
+            value: 20'd694593
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 119
+        rvalue:
+            kind: int
+            value: 20'd699400
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 120
+        rvalue:
+            kind: int
+            value: 20'd704180
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 121
+        rvalue:
+            kind: int
+            value: 20'd708934
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 122
+        rvalue:
+            kind: int
+            value: 20'd713661
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 123
+        rvalue:
+            kind: int
+            value: 20'd718362
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 124
+        rvalue:
+            kind: int
+            value: 20'd723035
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 125
+        rvalue:
+            kind: int
+            value: 20'd727681
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 126
+        rvalue:
+            kind: int
+            value: 20'd732300
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 127
+        rvalue:
+            kind: int
+            value: 20'd736891
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 128
+        rvalue:
+            kind: int
+            value: 20'd741455
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 129
+        rvalue:
+            kind: int
+            value: 20'd745990
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 130
+        rvalue:
+            kind: int
+            value: 20'd750498
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 131
+        rvalue:
+            kind: int
+            value: 20'd754977
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 132
+        rvalue:
+            kind: int
+            value: 20'd759428
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 133
+        rvalue:
+            kind: int
+            value: 20'd763850
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 134
+        rvalue:
+            kind: int
+            value: 20'd768243
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 135
+        rvalue:
+            kind: int
+            value: 20'd772608
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 136
+        rvalue:
+            kind: int
+            value: 20'd776943
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 137
+        rvalue:
+            kind: int
+            value: 20'd781249
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 138
+        rvalue:
+            kind: int
+            value: 20'd785526
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 139
+        rvalue:
+            kind: int
+            value: 20'd789773
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 140
+        rvalue:
+            kind: int
+            value: 20'd793991
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 141
+        rvalue:
+            kind: int
+            value: 20'd798178
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 142
+        rvalue:
+            kind: int
+            value: 20'd802336
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 143
+        rvalue:
+            kind: int
+            value: 20'd806463
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 144
+        rvalue:
+            kind: int
+            value: 20'd810560
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 145
+        rvalue:
+            kind: int
+            value: 20'd814626
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 146
+        rvalue:
+            kind: int
+            value: 20'd818662
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 147
+        rvalue:
+            kind: int
+            value: 20'd822667
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 148
+        rvalue:
+            kind: int
+            value: 20'd826641
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 149
+        rvalue:
+            kind: int
+            value: 20'd830583
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 150
+        rvalue:
+            kind: int
+            value: 20'd834495
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 151
+        rvalue:
+            kind: int
+            value: 20'd838375
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 152
+        rvalue:
+            kind: int
+            value: 20'd842224
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 153
+        rvalue:
+            kind: int
+            value: 20'd846040
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 154
+        rvalue:
+            kind: int
+            value: 20'd849825
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 155
+        rvalue:
+            kind: int
+            value: 20'd853578
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 156
+        rvalue:
+            kind: int
+            value: 20'd857299
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 157
+        rvalue:
+            kind: int
+            value: 20'd860988
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 158
+        rvalue:
+            kind: int
+            value: 20'd864644
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 159
+        rvalue:
+            kind: int
+            value: 20'd868268
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 160
+        rvalue:
+            kind: int
+            value: 20'd871859
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 161
+        rvalue:
+            kind: int
+            value: 20'd875417
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 162
+        rvalue:
+            kind: int
+            value: 20'd878942
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 163
+        rvalue:
+            kind: int
+            value: 20'd882434
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 164
+        rvalue:
+            kind: int
+            value: 20'd885893
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 165
+        rvalue:
+            kind: int
+            value: 20'd889318
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 166
+        rvalue:
+            kind: int
+            value: 20'd892710
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 167
+        rvalue:
+            kind: int
+            value: 20'd896068
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 168
+        rvalue:
+            kind: int
+            value: 20'd899393
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 169
+        rvalue:
+            kind: int
+            value: 20'd902684
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 170
+        rvalue:
+            kind: int
+            value: 20'd905941
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 171
+        rvalue:
+            kind: int
+            value: 20'd909163
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 172
+        rvalue:
+            kind: int
+            value: 20'd912352
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 173
+        rvalue:
+            kind: int
+            value: 20'd915506
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 174
+        rvalue:
+            kind: int
+            value: 20'd918626
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 175
+        rvalue:
+            kind: int
+            value: 20'd921711
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 176
+        rvalue:
+            kind: int
+            value: 20'd924761
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 177
+        rvalue:
+            kind: int
+            value: 20'd927777
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 178
+        rvalue:
+            kind: int
+            value: 20'd930757
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 179
+        rvalue:
+            kind: int
+            value: 20'd933703
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 180
+        rvalue:
+            kind: int
+            value: 20'd936613
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 181
+        rvalue:
+            kind: int
+            value: 20'd939488
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 182
+        rvalue:
+            kind: int
+            value: 20'd942328
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 183
+        rvalue:
+            kind: int
+            value: 20'd945132
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 184
+        rvalue:
+            kind: int
+            value: 20'd947901
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 185
+        rvalue:
+            kind: int
+            value: 20'd950634
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 186
+        rvalue:
+            kind: int
+            value: 20'd953331
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 187
+        rvalue:
+            kind: int
+            value: 20'd955993
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 188
+        rvalue:
+            kind: int
+            value: 20'd958618
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 189
+        rvalue:
+            kind: int
+            value: 20'd961207
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 190
+        rvalue:
+            kind: int
+            value: 20'd963760
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 191
+        rvalue:
+            kind: int
+            value: 20'd966277
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 192
+        rvalue:
+            kind: int
+            value: 20'd968757
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 193
+        rvalue:
+            kind: int
+            value: 20'd971201
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 194
+        rvalue:
+            kind: int
+            value: 20'd973609
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 195
+        rvalue:
+            kind: int
+            value: 20'd975979
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 196
+        rvalue:
+            kind: int
+            value: 20'd978313
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 197
+        rvalue:
+            kind: int
+            value: 20'd980610
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 198
+        rvalue:
+            kind: int
+            value: 20'd982871
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 199
+        rvalue:
+            kind: int
+            value: 20'd985094
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 200
+        rvalue:
+            kind: int
+            value: 20'd987280
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 201
+        rvalue:
+            kind: int
+            value: 20'd989429
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 202
+        rvalue:
+            kind: int
+            value: 20'd991541
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 203
+        rvalue:
+            kind: int
+            value: 20'd993615
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 204
+        rvalue:
+            kind: int
+            value: 20'd995652
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 205
+        rvalue:
+            kind: int
+            value: 20'd997651
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 206
+        rvalue:
+            kind: int
+            value: 20'd999613
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 207
+        rvalue:
+            kind: int
+            value: 20'd1001538
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 208
+        rvalue:
+            kind: int
+            value: 20'd1003424
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 209
+        rvalue:
+            kind: int
+            value: 20'd1005273
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 210
+        rvalue:
+            kind: int
+            value: 20'd1007084
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 211
+        rvalue:
+            kind: int
+            value: 20'd1008857
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 212
+        rvalue:
+            kind: int
+            value: 20'd1010592
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 213
+        rvalue:
+            kind: int
+            value: 20'd1012289
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 214
+        rvalue:
+            kind: int
+            value: 20'd1013948
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 215
+        rvalue:
+            kind: int
+            value: 20'd1015569
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 216
+        rvalue:
+            kind: int
+            value: 20'd1017151
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 217
+        rvalue:
+            kind: int
+            value: 20'd1018695
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 218
+        rvalue:
+            kind: int
+            value: 20'd1020201
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 219
+        rvalue:
+            kind: int
+            value: 20'd1021668
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 220
+        rvalue:
+            kind: int
+            value: 20'd1023097
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 221
+        rvalue:
+            kind: int
+            value: 20'd1024488
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 222
+        rvalue:
+            kind: int
+            value: 20'd1025840
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 223
+        rvalue:
+            kind: int
+            value: 20'd1027153
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 224
+        rvalue:
+            kind: int
+            value: 20'd1028427
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 225
+        rvalue:
+            kind: int
+            value: 20'd1029663
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 226
+        rvalue:
+            kind: int
+            value: 20'd1030860
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 227
+        rvalue:
+            kind: int
+            value: 20'd1032019
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 228
+        rvalue:
+            kind: int
+            value: 20'd1033138
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 229
+        rvalue:
+            kind: int
+            value: 20'd1034218
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 230
+        rvalue:
+            kind: int
+            value: 20'd1035260
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 231
+        rvalue:
+            kind: int
+            value: 20'd1036263
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 232
+        rvalue:
+            kind: int
+            value: 20'd1037226
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 233
+        rvalue:
+            kind: int
+            value: 20'd1038151
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 234
+        rvalue:
+            kind: int
+            value: 20'd1039036
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 235
+        rvalue:
+            kind: int
+            value: 20'd1039883
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 236
+        rvalue:
+            kind: int
+            value: 20'd1040690
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 237
+        rvalue:
+            kind: int
+            value: 20'd1041458
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 238
+        rvalue:
+            kind: int
+            value: 20'd1042186
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 239
+        rvalue:
+            kind: int
+            value: 20'd1042876
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 240
+        rvalue:
+            kind: int
+            value: 20'd1043526
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 241
+        rvalue:
+            kind: int
+            value: 20'd1044137
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 242
+        rvalue:
+            kind: int
+            value: 20'd1044709
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 243
+        rvalue:
+            kind: int
+            value: 20'd1045241
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 244
+        rvalue:
+            kind: int
+            value: 20'd1045734
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 245
+        rvalue:
+            kind: int
+            value: 20'd1046188
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 246
+        rvalue:
+            kind: int
+            value: 20'd1046602
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 247
+        rvalue:
+            kind: int
+            value: 20'd1046977
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 248
+        rvalue:
+            kind: int
+            value: 20'd1047312
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 249
+        rvalue:
+            kind: int
+            value: 20'd1047608
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 250
+        rvalue:
+            kind: int
+            value: 20'd1047865
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 251
+        rvalue:
+            kind: int
+            value: 20'd1048082
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 252
+        rvalue:
+            kind: int
+            value: 20'd1048260
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 253
+        rvalue:
+            kind: int
+            value: 20'd1048398
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 254
+        rvalue:
+            kind: int
+            value: 20'd1048497
+    -   kind: blckst
+        lvalue:
+        - point
+        -   kind: bit
+            name: rom
+            sgmnts:
+            - 255
+        rvalue:
+            kind: int
+            value: 20'd1048556
+-   kind: always
+    onlyif:
+    -   edge: negedge
+        node: CLK
+    -   edge: posedge
+        node: INIT
+    stmnts:
+        kind: ifst
+        cmpr_expr:
+            kind: cmpr_ident
+            node: INIT
+        iftrue:
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: R1
+            rvalue:
+                kind: int
+                value: 0
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: DATR
+            rvalue:
+                kind: int
+                value: 0
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: Q1
+            rvalue:
+                kind: int
+                value: 0
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: DATQ
+            rvalue:
+                kind: int
+                value: 0
+        ifelse:
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: R1
+            rvalue:
+                kind: bit
+                name: rom
+                sgmnts:
+                - ADDR
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: DATR
+            rvalue:
+                kind: ident
+                name: R1
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: Q1
+            rvalue:
+                kind: bit
+                name: rom
+                sgmnts:
+                - ADDQ
+        -   kind: noblckst
+            lvalue:
+                kind: ident
+                name: DATQ
+            rvalue:
+                kind: ident
+                name: Q1
+

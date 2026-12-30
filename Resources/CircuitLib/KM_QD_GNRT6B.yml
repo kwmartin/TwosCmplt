@@ -92,17 +92,6 @@ decls:
         - 0
         length: []
 -   -   kind: Wire
-        name: CMPL0R
-        signed: 'False'
-        width:
-            kind: width
-            width:
-            -   kind: int
-                value: 15
-            -   kind: int
-                value: 0
-        length: []
--   -   kind: Wire
         name: PN0
         signed: 'False'
         width:
@@ -128,17 +117,6 @@ decls:
             width:
             -   kind: int
                 value: 19
-            -   kind: int
-                value: 0
-        length: []
--   -   kind: Wire
-        name: CMPL0Q
-        signed: 'False'
-        width:
-            kind: width
-            width:
-            -   kind: int
-                value: 15
             -   kind: int
                 value: 0
         length: []
@@ -177,20 +155,6 @@ decls:
         length: []
 -   -   kind: Wire
         name: CO0
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: MSBQ
-        signed: 'False'
-        width:
-        - 0
-        - 0
-        length: []
--   -   kind: Wire
-        name: MSBR
         signed: 'False'
         width:
         - 0
@@ -281,43 +245,6 @@ decls:
                 value: 0
         length: []
 behav_blcks:
--   kind: instance
-    name: XCMPL0R
-    module: KM_CMPL16
-    params: null
-    ports:
-    -   port: INVRT
-        node:
-            kind: bit
-            name: REG0R
-            sgmnts:
-            - 16
-    -   port: IN
-        node:
-            kind: slice
-            name: REG0R
-            sgmnts:
-            -   kind: int
-                value: 15
-            -   kind: int
-                value: 0
-    -   port: OUT
-        node:
-            kind: slice
-            name: CMPL0R
-            sgmnts:
-            -   kind: int
-                value: 15
-            -   kind: int
-                value: 0
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
 -   kind: async
     name: BUF_0
     module: DG_BUF80_1X1
@@ -422,43 +349,6 @@ behav_blcks:
                 name: VDD
             -   kind: ident
                 name: VSS
--   kind: instance
-    name: XCMPL0Q
-    module: KM_CMPL16
-    params: null
-    ports:
-    -   port: INVRT
-        node:
-            kind: bit
-            name: REG0Q
-            sgmnts:
-            - 16
-    -   port: IN
-        node:
-            kind: slice
-            name: REG0Q
-            sgmnts:
-            -   kind: int
-                value: 15
-            -   kind: int
-                value: 0
-    -   port: OUT
-        node:
-            kind: slice
-            name: CMPL0Q
-            sgmnts:
-            -   kind: int
-                value: 15
-            -   kind: int
-                value: 0
-    -   port: VDD
-        node:
-            kind: ident
-            name: VDD
-    -   port: VSS
-        node:
-            kind: ident
-            name: VSS
 -   kind: async
     name: BUF_4
     module: DG_BUF16_1X1
@@ -475,50 +365,6 @@ behav_blcks:
         node:
             kind: ident
             name: CLKBB
-    -   port: None
-        node:
-            kind: concat
-            sgmnts:
-            -   kind: ident
-                name: VDD
-            -   kind: ident
-                name: VSS
--   kind: subcirc
-    name: MSBDLY
-    module: KM_MSB_DLY
-    params:
-    -   kind: str
-        value: sync
-        name: circuit
-    ports:
-    -   port: None
-        node:
-            kind: bit
-            name: REG0R
-            sgmnts:
-            - 17
-    -   port: None
-        node:
-            kind: bit
-            name: REG0Q
-            sgmnts:
-            - 17
-    -   port: None
-        node:
-            kind: ident
-            name: INIT
-    -   port: None
-        node:
-            kind: ident
-            name: CLKB
-    -   port: None
-        node:
-            kind: ident
-            name: MSBR
-    -   port: None
-        node:
-            kind: ident
-            name: MSBQ
     -   port: None
         node:
             kind: concat
@@ -612,7 +458,7 @@ behav_blcks:
                 name: VSS
 -   kind: sync
     name: DLY_BTSB
-    module: KM_DLYRG8
+    module: KM_DLYRG8B
     params:
     -   kind: str
         value: sync
@@ -649,7 +495,7 @@ behav_blcks:
                 name: VSS
 -   kind: async
     name: RMQD
-    module: QD_ROM20
+    module: QD_ROM20B
     params:
     -   kind: str
         value: async
@@ -1648,7 +1494,7 @@ behav_blcks:
                 name: VSS
 -   kind: sync
     name: DLY_ADDR
-    module: KM_DLYRG8
+    module: KM_DLYRG8B
     params:
     -   kind: str
         value: sync
@@ -2250,7 +2096,7 @@ behav_blcks:
                 name: VSS
 -   kind: subcirc
     name: DLYQBTS
-    module: KM_QDBTS_DLY
+    module: KM_QDBTS_DLY2
     params:
     -   kind: str
         value: sync
